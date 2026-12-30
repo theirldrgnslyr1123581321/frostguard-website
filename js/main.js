@@ -13,7 +13,7 @@
   const $ = id => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const box = $("order");
+  let ticket = ""; const box = $("order");
   if (box) {
     const form = box.querySelector("form"), field = form.elements, send = $("orderSend"), say = $("orderSay");
     let kind = "home", only = false, busy = false;                  // only = the Care plan without a new unit
@@ -33,6 +33,7 @@
       const stage = b.closest(".stage") || document.querySelector(`.stage [data-order=${kind}]`).closest(".stage");
       field.colour.value = stage.querySelector("[data-tint][aria-pressed=true]").dataset.name;   // the colour they picked on the model
       form.hidden = false; $("orderDone").hidden = true; say.textContent = ""; total(); box.showModal();
+      ticket = "FG-" + [...crypto.getRandomValues(new Uint8Array(5))].map(x => "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[x % 32]).join("");   // kept when a failed order is sent again
     });
     box.querySelectorAll("[data-close]").forEach(b => b.onclick = () => box.close());
     field.units.oninput = field.care.onchange = total;
@@ -42,13 +43,14 @@
       for (const f of form.querySelectorAll("input:not([type=number]),textarea")) { f.value = f.value.trim(); if (!f.checkValidity()) { f.reportValidity(); return; } }
       const { ask, form: id } = ORDER[kind], body = new URLSearchParams();
       for (const k in ask) if (field[k].value) body.append("entry." + ask[k], field[k].value);
-      // the Google Forms have no question for the plan, so it goes at the start of the notes
-      if (field.care.checked) body.set("entry." + ask.notes, `[${only ? "CARE PLAN ONLY, NO NEW UNIT (ignore the colour)" : "FrostGuard Care: YES"}, ₹${ORDER[kind].care}/month per unit] ${field.notes.value}`.trim());
+      // the Google Forms have no question for the order number or the plan, so they go at the start of the notes
+      body.set("entry." + ask.notes, `[Order ${ticket}] ${field.notes.value}`.trim());
+      if (field.care.checked) body.set("entry." + ask.notes, `[Order ${ticket}] [${only ? "CARE PLAN ONLY, NO NEW UNIT (ignore the colour)" : "FrostGuard Care: YES"}, ₹${ORDER[kind].care}/month per unit] ${field.notes.value}`.trim());
       busy = send.disabled = true; send.textContent = T("Sending..."); say.textContent = "";
       try {
         // Google doesn't let a website read its reply, so this can only tell that the order left, not that it was saved
         await fetch(`https://docs.google.com/forms/d/e/${id}/formResponse`, { method: "POST", mode: "no-cors", body, signal: AbortSignal.timeout && AbortSignal.timeout(20000) });
-        form.reset(); form.hidden = true; $("orderDone").hidden = false; $("orderDone").focus();
+        form.reset(); form.hidden = true; $("orderNo").textContent = ticket; $("orderDone").hidden = false; $("orderDone").focus();
       } catch { say.textContent = T("Your order wasn't confirmed as sent. Check your internet and try again, or call 77108 07348."); }
       busy = send.disabled = false; send.textContent = T("Send order");
     };

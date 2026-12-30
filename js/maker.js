@@ -24,13 +24,23 @@ const KINDS = {
 const S = (t, s, p, more) => ({ t, s, p, r: [0, 0, 0], ...more });
 const STARTS = [
   ["Name tag", () => [S("round", [70, 24, 3], [0, 0, 1.5], { c: 6 }), S("cyl", [5, 5, 10], [-29, 0, 2], { h: 1 }), S("text", [44, 11, 3], [4, 0, 4], { x: "NAME" })]],
-  ["Phone stand", () => [S("round", [80, 90, 6], [0, 0, 3], { c: 8 }), S("box", [80, 6, 95], [0, 20, 44], { r: [-20, 0, 0] }), S("box", [80, 6, 16], [0, -26, 8])]],
+  ["Phone stand", () => [S("round", [80, 90, 6], [0, 0, 3], { c: 8 }), S("box", [80, 6, 95], [0, 20, 46.5], { r: [-20, 0, 0] }), S("box", [80, 6, 16], [0, -26, 8])]],
   ["Open box", () => [S("round", [80, 60, 35], [0, 0, 17.5], { c: 6 }), S("round", [75, 55, 35], [0, 0, 20], { c: 4, h: 1 })]],
-  ["Wall hook", () => [S("round", [30, 60, 5], [0, 0, 2.5], { c: 5 }), S("cyl", [5, 5, 12], [0, 20, 3], { h: 1 }), S("box", [14, 6, 30], [0, -18, 18]), S("box", [14, 16, 6], [0, -13, 33])]]
+  ["Wall hook", () => [S("round", [30, 60, 5], [0, 0, 2.5], { c: 5 }), S("cyl", [5, 5, 12], [0, 20, 3], { h: 1 }), S("box", [14, 6, 30], [0, -18, 18]), S("box", [14, 16, 6], [0, -13, 33])]],
+  ["Cable clip", () => [S("round", [40, 16, 3], [0, 0, 1.5], { c: 4 }), S("tube", [13, 13, 16], [8, 0, 8.5], { r: [90, 0, 0], w: 2.4 }), S("box", [5, 20, 8], [8, 0, 15], { h: 1 }), S("cyl", [4.2, 4.2, 12], [-12, 0, 1.5], { h: 1 })]],
+  ["Plant pot", () => [S("prism", [80, 80, 75], [0, 0, 37.5], { n: 40, tp: 130, e: 1, u: 2.4 }), S("cyl", [8, 8, 12], [0, 0, 0], { h: 1 })]],
+  ["Keyring", () => [S("cyl", [36, 36, 3], [0, 0, 1.5]), S("cyl", [5, 5, 12], [0, 13.5, 1.5], { h: 1 }), S("text", [14, 11, 2.5], [0, -3, 4], { x: "HI" })]],
+  ["Drawer divider", () => [S("box", [160, 2.4, 50], [0, 0, 25]), S("box", [2.4, 100, 50], [0, 0, 25])]],
+  ["Pen holder", () => [S("prism", [80, 69.28, 100], [0, 0, 50], { n: 6, e: 1, u: 2.4 })]]
+];
+// ready-made holes with a little room around the metal: [name, shapes inside, from the bottom]
+const HOLES = [
+  ["M3 screw", [S("cyl", [3.4, 3.4, 20], [0, 0, 0]), S("cyl", [6.5, 6.5, 3.5], [0, 0, 8.25])]], ["M4 screw", [S("cyl", [4.5, 4.5, 20], [0, 0, 0]), S("cyl", [8.4, 8.4, 4.5], [0, 0, 7.75])]],
+  ["M3 nut", [S("prism", [6.7, 5.8, 2.8], [0, 0, 0], { n: 6 })], 1], ["M4 nut", [S("prism", [8.4, 7.27, 3.6], [0, 0, 0], { n: 6 })], 1]
 ];
 
 // ---------- the design: a list of shapes, millimetres, z is up ----------
-// e hollow (1 open top, 2 open bottom, 3 both, 4 closed), u wall when hollow
+// g rounded top and bottom edges, e hollow (1 open top, 2 open bottom, 3 both, 4 closed), u wall when hollow
 // t kind, s size, p position, r turn, h hole, m mirrored, v hidden, l locked, q own colour, k shapes inside a group, id added file
 let parts = [], sel = [], tint = 0, undo = [], redo = [], saved = "[]", clip = null, lastCopy = null;
 const files = new Map();                                             // id -> { v, t } triangles of added files
@@ -41,6 +51,7 @@ const hasFile = l => l.some(a => a.t === "mesh" || (a.k && hasFile(a.k)));
 const FLAT = ["box", "round", "cyl", "prism", "star", "heart", "gear", "arrow", "plus", "draw", "text"];
 // ways a shape can be hollow: a cone has no flat top to open, a ball has no flat side at all
 const ways = t => t === "tube" ? [] : ["ball", "ring"].includes(t) ? [4] : ["cone", "pyr", "roof", "wedge", "dome"].includes(t) ? [2, 4] : [1, 2, 3, 4];
+const canEdge = a => FLAT.includes(a.t) && a.t !== "text" && !a.tw && !a.tp;
 const TWIST = ["prism", "star", "heart", "gear", "arrow", "plus", "draw"];
 // a design can come from a link, so every value is checked
 function clean(list, depth = 0, left = { n: LIMIT }) {
@@ -56,6 +67,7 @@ function clean(list, depth = 0, left = { n: LIMIT }) {
     for (const f of ["h", "m", "v", "l"]) if (a[f]) o[f] = 1;
     if (ways(a.t).includes(a.e)) { o.e = a.e; o.u = r2(clamp(a.u, .8, 100, 2)); }
     if (Number.isInteger(a.q) && a.q >= 0 && a.q < TINTS.length) o.q = a.q;
+    if (group && a.x) o.x = String(a.x).slice(0, 40);
     if (group) { o.k = clean(a.k, depth + 1, left); if (!o.k.length) continue; out.push(o); continue; }
     left.n--;
     if (mesh) { o.id = a.id; o.x = String(a.x ?? "").slice(0, 40); }
@@ -65,6 +77,7 @@ function clean(list, depth = 0, left = { n: LIMIT }) {
     if (a.t === "text") { o.x = String(a.x ?? "TEXT").slice(0, 24) || "TEXT"; const f = Math.round(clamp(a.f, 0, 2, 0)); if (f) o.f = f; }
     if (a.t === "draw") { o.d = (Array.isArray(a.d) ? a.d : []).slice(0, 400).map(v => Math.round(clamp(v, 0, 999, 0))); if (o.d.length < 6 || o.d.length % 2) continue; }
     if (TWIST.includes(a.t)) { const w = r2(clamp(a.tw, -720, 720, 0)), e = r2(clamp(a.tp, 5, 300, 100)); if (w) o.tw = w; if (e !== 100) o.tp = e; }
+    if (a.g && canEdge(o)) { const g = r2(clamp(a.g, 0, 100, 0)); if (g) o.g = g; }
     out.push(o);
   }
   return out;
@@ -72,7 +85,7 @@ function clean(list, depth = 0, left = { n: LIMIT }) {
 
 // ---------- solid modelling ----------
 let W, M, CS, fonts = [], bin = [], owner = new Map();
-const k = x => (bin.push(x), x), sweep = () => { bin.forEach(x => x.delete()); bin = []; }, solidFiles = new Map();
+const k = x => (bin.push(x), x), sweep = () => { bin.forEach(x => x.delete()); bin = []; if (spaces.size > 40) { spaces.forEach(x => x.delete()); spaces.clear(); } }, solidFiles = new Map();
 const around = (n, f) => Array.from({ length: n }, (_, i) => f(i / n * Math.PI * 2, i));
 const flat = (pts, a = {}, rule = "NonZero") => { const e = (a.tp || 100) / 100; return k(k(new CS(pts, rule)).extrude(1, a.tw ? Math.ceil(Math.abs(a.tw) / 6) : 0, a.tw || 0, [e, e])); };
 function outline(text, f = 0) {
@@ -109,18 +122,36 @@ function raw(a) {
   }
 }
 // ---------- hollow shapes: the space inside, w mm from every wall ----------
+const slab = (c, from, to) => k(k(c.extrude(to - from)).translate([0, 0, from]));
+// an outline from z0 to z1 with its bottom and top edges rounded by g0 and g1
+function profile(a, c, z0, z1, g0, g1) {
+  const at = v => k(c.offset(-v, "Miter", 10)), fit = g => { g = Math.min(g, (z1 - z0) / 2 - .05); while (g > .05 && at(g).isEmpty()) g *= .8; return g > .05 ? g : 0; }, l = [], convex = ["box", "round", "cyl", "prism"].includes(a.t);
+  g0 = fit(g0); g1 = fit(g1); if (!g0 && !g1) return slab(c, z0, z1);
+  if (!convex) l.push(slab(c, z0 + g0 - (g0 ? .001 : 0), z1 - g1 + (g1 ? .001 : 0)));
+  for (const [g, z, s] of [[g0, z0 + g0, -1], [g1, z1 - g1, 1]]) {
+    const put = (o, p, q) => l.push(s > 0 ? slab(o, z + p, z + q) : slab(o, z - q, z - p));
+    if (convex) for (let i = 0; i <= (g ? 12 : 0); i++) { const q = i / 12 * Math.PI / 2; put(at(g * (1 - Math.cos(q))), g * Math.sin(q) - .002, g * Math.sin(q)); }
+    else if (g) { const n = Math.min(30, Math.ceil(g / .15)); for (let i = 0; i < n; i++) put(at(g * (1 - Math.sqrt(1 - ((i + .5) / n) ** 2))), g * i / n - .001, g * (i + 1) / n); }
+  }
+  return k(convex ? M.hull(l) : M.union(l));
+}
+const opens = a => [a.e === 2 || a.e === 3, a.e === 1 || a.e === 3];       // an open end keeps a straight rim
+function soften(a, m) {
+  const key = "g" + JSON.stringify({ ...a, p: 0, r: 0, h: 0, v: 0, l: 0, q: 0, m: 0, u: 0 }); if (spaces.has(key)) return spaces.get(key);
+  const [low, up] = opens(a), s = profile(a, k(m.slice(0)), -a.s[2] / 2, a.s[2] / 2, low ? 0 : a.g, up ? 0 : a.g).translate([0, 0, 0]); spaces.set(key, s); return s;
+}
 const spaces = new Map(); let thick = false, shut = false;
 function space(a, m) {
   const key = JSON.stringify({ ...a, p: 0, r: 0, h: 0, v: 0, l: 0, q: 0, m: 0 });
-  if (!spaces.has(key)) { if (spaces.size > 40) { spaces.forEach(x => x.delete()); spaces.clear(); } shut = false; const s = carve(a, m).translate([0, 0, 0]); s.shut = shut; spaces.set(key, s); }
+  if (!spaces.has(key)) { shut = false; const s = carve(a, m).translate([0, 0, 0]); s.shut = shut; spaces.set(key, s); }
   return spaces.get(key);
 }
 function carve(a, m) {
-  let up = a.e === 1 || a.e === 3, low = a.e === 2 || a.e === 3;
+  let [low, up] = opens(a);
   const w = a.u, h = a.s[2], z0 = -h / 2 + (low ? 0 : w), z1 = h / 2 - (up ? 0 : w);
-  const slab = (c, from, to) => k(k(c.extrude(to - from)).translate([0, 0, from])), inset = c => k(c.offset(-w, "Round", 2, 32)), none = k(M.cube([0, 0, 0]));
+  const inset = c => k(k(c.offset(-w, "Round", 2, 32)).simplify(.003)), none = k(M.cube([0, 0, 0]));
   if (z1 - z0 < .05) return none;
-  if (FLAT.includes(a.t) && !a.tw && !a.tp) return slab(inset(k(m.slice(0))), z0 - (low ? 1 : 0), z1 + (up ? 1 : 0));
+  if (FLAT.includes(a.t) && !a.tw && !a.tp) { const c = inset(k(m.slice(0))), g = Math.max(0, (a.g || 0) - w); return c.isEmpty() ? none : profile(a, c, z0 - (low ? 1 : 0), z1 + (up ? 1 : 0), low ? 0 : g, up ? 0 : g); }
   if (a.t === "ball" || a.t === "dome") {
     const dome = a.t === "dome", r = [a.s[0] / 2 - w, a.s[1] / 2 - w, (dome ? h : h / 2) - w]; if (Math.min(...r) < .05) return none;
     const b = k(k(k(M.sphere(1, 64)).scale(r)).translate([0, 0, dome ? -h / 2 : 0])); return dome ? k(b.trimByPlane([0, 0, 1], z0 - (low ? 1 : 0))) : b;
@@ -149,6 +180,7 @@ function base(a, colour) {
   const m = raw(a), b = m.boundingBox(), z = [0, 1, 2].map(i => b.max[i] - b.min[i]);
   if (m.isEmpty() || !z.every(v => v > 1e-6 && Number.isFinite(v))) throw Error("empty shape");
   let out = k(k(m.translate([0, 1, 2].map(i => -(b.max[i] + b.min[i]) / 2))).scale(z.map((v, i) => a.s[i] / v)));
+  if (a.g && canEdge(a)) out = soften(a, out);
   if (a.e) { const s = space(a, out); if (s.isEmpty()) thick = true; else { sealed ||= s.shut; out = k(out.subtract(s)); } }
   if (a.m) out = k(out.mirror([1, 0, 0]));
   if (a.t !== "group") { out = k(out.asOriginal()); owner.set(out.originalID(), a.h ? colour : colour ?? a.q); }
@@ -216,12 +248,13 @@ function refresh(mats) {
     const b = m.boundingBox();
     half.constant = (b.min[1] + b.max[1]) / -2;
     info = { size: [0, 1, 2].map(i => b.max[i] - b.min[i]), min: b.min, max: b.max };
-    if (!mats) info.pieces = pieces(m);
+    if (!mats) { info.pieces = pieces(m); const v = m.volume(), skin = Math.min(v, m.surfaceArea()); info.solid = v * .00124; info.grams = (skin + (v - skin) * .15) * .00124; }   // PLA with 1 mm walls and 15% fill
   }
 }
 const say = t => { $("warn").textContent = t; };
 function facts() {
   $("facts").textContent = info ? `${info.size.map(v => r2(v).toFixed(1)).join(" × ")} mm` : "";
+  $("grams").textContent = info?.grams ? T(`About ${Math.max(1, Math.round(info.grams))} g of plastic`) : "";
   say(!info ? (parts.length ? T("Add a solid shape. Holes alone can't be printed.") : "")
     : info.size.some(v => v > MAX) ? T(`Too big to print. Keep each side under ${MAX} mm.`)
     : thick ? T("The wall is too thick, so there is no space inside. Try a thinner wall or a bigger shape.")
@@ -237,6 +270,7 @@ function hold() {
   pivot.scale.copy(ONE); pivot.updateMatrixWorld(true); start0 = pivot.matrix.clone().invert(); start = sel.map(i => place(parts[i])); grip.attach(pivot);
 }
 function redraw(again) {
+  $("checkList").replaceChildren();
   grip.detach(); group.clear();
   try {
     refresh();
@@ -336,13 +370,13 @@ const row = (id, key, lo, hi) => {
 };
 row("size", "s", .1, 600); row("pos", "p", -1000, 1000); row("rot", "r", -360, 360);
 function numbers(a, f = [1, 1, 1]) { [["size", a.s.map((v, i) => v * f[i])], ["pos", a.p], ["rot", a.r]].forEach(([id, v]) => $(id).querySelectorAll("input").forEach((x, i) => x.value = r2(v[i]))); }
-const title = a => a.t === "group" ? T("Group") : a.t === "mesh" ? a.x || T("File") : a.t === "text" ? a.x : T(KINDS[a.t][0]);
+const title = a => a.t === "group" ? T(a.x || "Group") : a.t === "mesh" ? a.x || T("File") : a.t === "text" ? a.x : T(KINDS[a.t][0]);
 function panel() {
   const a = only(), some = sel.length > 0, locked = sel.some(i => parts[i].l);
   $("none").hidden = !!parts.length; $("edit").hidden = !a || !!a.l; $("alignBox").hidden = sel.length < 2 || locked;
   $("list").replaceChildren(...parts.map((p, i) => { const b = document.createElement("button"); b.textContent = `${i + 1} ${title(p)}${p.l ? " 🔒" : ""}`; b.className = (p.h ? "hole " : "") + (p.v ? "off" : ""); b.setAttribute("aria-pressed", sel.includes(i)); b.onclick = e => e.shiftKey || $("several").checked ? toggle(i) : select(sel.length === 1 && sel[0] === i ? [] : [i]); return b; }));
   const on = (id, ok) => { $(id).disabled = !ok; };
-  on("undo", undo.length); on("redo", redo.length); on("save", info); on("openSend", info); on("openSend3", info); on("all", parts.length); on("copy", some); on("clip", some); on("paste", clip); on("hide", some); on("lock", some); on("del", some && !locked);
+  on("undo", undo.length); on("redo", redo.length); on("save", info); on("check", info); on("keep", parts.length); on("openSend", info); on("openSend3", info); on("all", parts.length); on("copy", some); on("clip", some); on("paste", clip); on("hide", some); on("lock", some); on("del", some && !locked);
   on("group", sel.length > 1 && !locked); on("ungroup", !locked && sel.some(i => parts[i].k)); $("showHidden").hidden = !parts.some(p => p.v); $("lock").textContent = T(locked ? "Unlock" : "Lock"); $("many").hidden = parts.length < 2;
   if (!a) return;
   numbers(a); $("asSolid").setAttribute("aria-pressed", !a.h); $("asHole").setAttribute("aria-pressed", !!a.h);
@@ -350,12 +384,12 @@ function panel() {
   show("textBox", a.t === "text"); show("fontBox", a.t === "text"); show("wallBox", a.t === "tube"); show("cornerBox", "c" in a); show("sidesBox", a.n); show("twistBox", TWIST.includes(a.t));
   const w = ways(a.t); show("hollowBox", w.length); show("shellBox", a.e);
   $("hollow").replaceChildren(new Option(T("Filled"), 0), ...w.map(i => new Option(T(["", "Hollow, open top", "Hollow, open bottom", "Hollow, open both ends", "Hollow, closed"][i]), i))); $("hollow").value = a.e || 0; $("shell").value = a.u || "";
-  if (a.t === "text") { $("text").value = a.x; $("font").value = a.f || 0; } $("wall").value = a.w || ""; $("corner").value = a.c ?? ""; $("sides").value = a.n || ""; $("twist").value = a.tw || 0; $("taper").value = a.tp || 100; $("own").value = a.q ?? "";
+  if (a.t === "text") { $("text").value = a.x; $("font").value = a.f || 0; } $("wall").value = a.w || ""; $("corner").value = a.c ?? ""; $("sides").value = a.n || ""; $("twist").value = a.tw || 0; $("taper").value = a.tp || 100; $("own").value = a.q ?? ""; show("edgeBox", canEdge(a)); $("edge").value = a.g || 0;
   $("sidesName").textContent = T(a.t === "star" ? "Points" : a.t === "gear" ? "Teeth" : "Sides");
 }
 const change = f => () => { const a = only(); if (a && !a.l) { f(a); commit(); } }, each = f => () => { const l = sel.filter(i => !parts[i].l); if (l.length) { l.forEach(i => f(parts[i], i)); commit(); } };
 $("asSolid").onclick = change(a => { delete a.h; }); $("asHole").onclick = change(a => { a.h = 1; });
-for (const [id, key] of [["wall", "w"], ["corner", "c"], ["sides", "n"], ["twist", "tw"], ["taper", "tp"]]) $(id).onchange = change(a => { a[key] = $(id).value; });
+for (const [id, key] of [["wall", "w"], ["corner", "c"], ["sides", "n"], ["twist", "tw"], ["taper", "tp"], ["edge", "g"]]) $(id).onchange = change(a => { a[key] = $(id).value; });
 $("hollow").onchange = change(a => { a.e = +$("hollow").value; if (!a.e) { delete a.e; delete a.u; } }); $("shell").onchange = change(a => { a.u = $("shell").value; });
 $("own").replaceChildren(new Option(T("Same as the design"), ""), ...TINTS.map(([n], i) => new Option(T(n), i))); $("own").onchange = change(a => { if ($("own").value === "") delete a.q; else a.q = +$("own").value; });
 const wide = (x, high, f) => { try { const p = outline(x, f).flat(), s = i => Math.max(...p.map(q => q[i])) - Math.min(...p.map(q => q[i])); return p.length ? r2(Math.min(400, high * s(0) / s(1))) : 0; } catch { return 0; } };
@@ -422,6 +456,68 @@ function put(a) {
   parts.push(a); sel = [parts.length - 1]; commit(); if (parts.length === 1) look();
 }
 function add(t, more = {}) { if (!room(1)) return; const a = { t, s: [...KINDS[t][1]], r: [0, 0, 0], ...more }; if (t === "text") { a.x = "TEXT"; a.s[0] = wide("TEXT", a.s[1], 0) || a.s[0]; } put(a); }
+function addHole([name, inside, under]) {
+  if (!room(inside.length)) return; const hit = sel.length ? bounds(sel) : info ? new THREE.Box3(new THREE.Vector3(...info.min), new THREE.Vector3(...info.max)) : new THREE.Box3(new THREE.Vector3(), new THREE.Vector3()), c = hit.getCenter(new THREE.Vector3());
+  const h = Math.max(...inside.map(a => a.s[2])), w = i => Math.max(...inside.map(a => a.s[i]));      // pokes out 0.2 mm so the cut is clean
+  parts.push({ t: "group", x: name, h: 1, s: [w(0), w(1), h], p: [c.x, c.y, under ? hit.min.z + h / 2 - .2 : hit.max.z - h / 2 + .2].map(r4), r: [0, 0, 0], k: structuredClone(inside) }); sel = [parts.length - 1]; commit();
+}
+$("holes").replaceChildren(...HOLES.map(x => { const b = document.createElement("button"); b.textContent = T(x[0]); b.disabled = true; b.onclick = () => addHole(x); return b; }));
+
+// ---------- print check ----------
+const CHECK = {
+  hang: "Some pieces hang in the air. Move them down or join them to the rest.", spot: "It only touches the plate at a tiny spot. Turn it so a flat side is down.", tip: "It could tip over while printing. Turn it, or make the bottom wider.",
+  thin: "Some walls are thinner than 0.8 mm and could break or not print. Make them thicker.", lean: "Some parts lean out over nothing, so we'd print them with supports. They leave small marks.", shut: "There's a closed space inside. We can't put supports in there, so its roof could sag."
+};
+function inspect() {
+  const m = join(parts); if (!m) return []; const b = m.boundingBox(), out = [], c = k(m.translate([-(b.min[0] + b.max[0]) / 2, -(b.min[1] + b.max[1]) / 2, -b.min[2]])), l = c.decompose().map(k);
+  if (l.some(x => x.volume() > 0 && x.boundingBox().min[2] > .2)) out.push("hang");
+  const g = c.getMesh(), n = g.numProp, v = g.vertProperties, t = g.triVerts, com = [0, 0]; let vol = 0, lean = 0;
+  for (let i = 0; i < t.length; i += 3) {
+    const [A, B, C] = [0, 1, 2].map(j => { const o = t[i + j] * n; return [v[o], v[o + 1], v[o + 2]]; }), u = A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0]);
+    vol += u; for (const x of [0, 1]) com[x] += u * (A[x] + B[x] + C[x]) / 4;
+    const p = B.map((q, x) => q - A[x]), q = C.map((w, x) => w - A[x]), f = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], len = Math.hypot(...f);
+    if (f[2] < -.72 * len && Math.min(A[2], B[2], C[2]) > .3) lean += len / 2;
+  }
+  const foot = k(c.slice(.1)); if (foot.area() < Math.min(20, k(c.project()).area() * .1)) out.push("spot");
+  else if (k(k(foot.hull()).intersect(k(k(CS.square([.02, .02], true)).translate(com.map(x => x / vol))))).isEmpty()) out.push("tip");
+  // a wall is thin when shrinking and growing a slice makes it disappear, in two slices next to each other
+  const thin = [[0, 0, 0], [0, -90, 0], [90, 0, 0]].some(r => {
+    const d = k(c.rotate(r)), e = d.boundingBox(), z = e.max[2] - e.min[2], N = Math.min(40, Math.max(3, Math.floor(z / 1.5))); let before = null;
+    for (let i = 0; i < N; i++) {
+      const s = k(d.slice(e.min[2] + (i + .5) * z / N)), rest = k(s.subtract(k(k(s.offset(-.39, "Miter", 10)).offset(.41, "Miter", 10))));
+      if (before && !rest.isEmpty() && k(rest.intersect(before)).decompose().map(k).some(x => x.area() > 1)) return true; before = rest;
+    }
+  });
+  if (thin) out.push("thin"); if (l.some(x => x.volume() < 0)) out.push("shut"); if (lean > 25) out.push("lean"); return out;
+}
+function check() { try { return info ? inspect() : []; } catch (e) { console.warn(e); return []; } finally { sweep(); } }
+$("check").onclick = () => {
+  if (!info) return; if (!info.size.every(v => v <= MAX)) { facts(); return; } const l = check();
+  $("checkList").replaceChildren(...(l.length ? l.map(c => CHECK[c]) : ["Looks good to print."]).map((x, i) => { const e = document.createElement("li"); e.textContent = T(x); e.className = !l.length ? "good" : ["lean", "shut"].includes(l[i]) ? "" : "fix"; return e; }));
+};
+
+// ---------- my designs: kept in this browser ----------
+let mine = []; try { mine = JSON.parse(localStorage.getItem("fgsite.mine")) || []; } catch {} if (!Array.isArray(mine)) mine = [];
+function shelve(l) { try { localStorage.setItem("fgsite.mine", JSON.stringify(l)); } catch { return false; } mine = l; showMine(); return true; }
+function showMine() {
+  $("mine").replaceChildren(...mine.map(d => {
+    const r = document.createElement("div"), o = document.createElement("button"), x = document.createElement("button"), i = new Image(), s = document.createElement("span"); r.className = "saved3"; i.alt = ""; if (/^data:image\//.test(d.pic)) i.src = d.pic; s.textContent = d.name; o.append(i, s);
+    o.onclick = async () => { if (!M) return; await fetchFiles(d.parts); parts = structuredClone(d.parts); sel = []; tint = Math.round(clamp(d.tint, 0, TINTS.length - 1, 0)); commit(); setTint(tint); look(); };
+    x.textContent = "×"; x.setAttribute("aria-label", `${T("Delete")} ${d.name}`); x.onclick = () => { if (confirm(`${T("Delete this saved design?")} ${d.name}`)) shelve(mine.filter(q => q !== d)); }; r.append(o, x); return r;
+  }));
+}
+function picture() {
+  const shown = [group.visible, floor.visible], h = grip.getHelper(), on = h.visible; group.visible = floor.visible = h.visible = false; gl.render(scene, cam);
+  const c = document.createElement("canvas"), n = Math.min(canvas.width, canvas.height); c.width = c.height = 96; const x = c.getContext("2d"); x.fillStyle = "#141412"; x.fillRect(0, 0, 96, 96); x.drawImage(canvas, (canvas.width - n) / 2, (canvas.height - n) / 2, n, n, 0, 0, 96, 96);
+  [group.visible, floor.visible] = shown; h.visible = on; paint(); return c.toDataURL("image/jpeg", .7);
+}
+$("keep").onclick = () => { $("keepSay").textContent = ""; $("keepName").value = ""; $("keepBox").showModal(); };
+$("keepForm").onsubmit = e => {
+  e.preventDefault(); const name = $("keepName").value.trim(); if (!name) return; const others = mine.filter(d => d.name !== name);
+  if (others.length >= 30) { $("keepSay").textContent = T("You can keep up to 30 designs. Delete one first."); return; }
+  if (shelve([{ name, parts: JSON.parse(saved), tint, pic: picture() }, ...others])) $("keepBox").close(); else $("keepSay").textContent = T("This browser couldn't save it. Download the file instead.");
+};
+showMine();
 addEventListener("keydown", e => {
   if (e.target.closest("input,textarea,select,dialog") || !M) return;
   const key = e.key.toLowerCase(), cmd = e.ctrlKey || e.metaKey, run = f => { e.preventDefault(); f(); };
@@ -559,7 +655,7 @@ const wanted = () => [...document.querySelectorAll("[data-part]")].map(f => [f.d
 const fits = () => info && info.size.every(v => v <= MAX);
 const form = $("sendForm"), field = form.elements;
 $("colour").replaceChildren(...TINTS.map(([n], i) => new Option(T(n), i)));
-let bulky = false, print = true;                                                    // false = parts only, even if a design is open
+let ticket = "", found = [], bulky = false, print = true;                                                    // false = parts only, even if a design is open
 async function openSend(withPrint) {
   print = withPrint && !!info; const w = wanted(), p = print;
   if (p && !fits()) { facts(); stage.scrollIntoView({ block: "center" }); return; }
@@ -568,6 +664,8 @@ async function openSend(withPrint) {
   form.querySelectorAll("[data-way]").forEach(b => b.disabled = !p && !w.length);
   $("shareBtn").hidden = !(p && navigator.canShare && navigator.canShare({ files: [new File(["x"], "a.stl", { type: "model/stl" })] }));
   bulky = p && (hasFile(parts) || (await pack()).length > 5000); $("fileNote").hidden = !bulky;
+  found = p ? check() : []; const bad = found.filter(c => !["lean", "shut"].includes(c)); $("sendCheck").textContent = bad.map(c => T(CHECK[c])).join(" "); $("sendCheck").hidden = !bad.length;
+  ticket = "FG-" + [...crypto.getRandomValues(new Uint8Array(5))].map(x => "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[x % 32]).join("");
   $("sendBox").showModal();
 }
 $("openSend").onclick = $("openSend3").onclick = () => openSend(true); $("openSend2").onclick = () => openSend(false);
@@ -575,8 +673,8 @@ const used = l => l.filter(a => !a.v && !a.h).flatMap(a => a.q !== undefined ? [
 const colours = () => { const l = [...new Set(used(parts))].filter(i => i !== +$("colour").value); return l.length ? `, with ${l.map(i => TINTS[i][0]).join(" and ")}` : ""; };
 // the message is in English so the team can read every order
 async function message() {
-  const w = wanted(), l = ["Hi FrostGuard, please send me a price."];
-  if (print) l.push("", `3D print: ${Math.floor(clamp(field.copies.value, 1, 100, 1))} x, ${TINTS[$("colour").value][0]}, ${$("facts").textContent}${info.pieces > 1 ? `, ${info.pieces} pieces` : ""}${colours()}`, bulky ? "Design: I'm attaching the file frostguard-design.stl" : `Design: ${location.origin}${location.pathname}#d=${await pack()}`);
+  const w = wanted(), l = ["Hi FrostGuard, please send me a price.", `Request ${ticket}`];
+  if (print) l.push("", `3D print: ${Math.floor(clamp(field.copies.value, 1, 100, 1))} x, ${TINTS[$("colour").value][0]}, ${$("facts").textContent}${info.pieces > 1 ? `, ${info.pieces} pieces` : ""}${colours()}`, `Weight: about ${Math.max(1, Math.round(info.grams))} g each (${Math.max(1, Math.round(info.solid))} g if solid)`, ...(found.length ? [`Print check: ${found.map(c => ({ hang: "pieces in the air", spot: "tiny contact with the plate", tip: "could tip over", thin: "walls under 0.8 mm", lean: "needs supports", shut: "closed space inside" })[c]).join(", ")}`] : []), bulky ? "Design: I'm attaching the file frostguard-design.stl" : `Design: ${location.origin}${location.pathname}#d=${await pack()}`);
   if (w.length) l.push("", "Parts:", ...w.map(([n, c]) => `- ${n} x ${c}`));
   l.push("", `Name: ${field.name.value.trim()}`); if (field.notes.value.trim()) l.push(`Notes: ${field.notes.value.trim()}`);
   return l.join("\n");
@@ -601,10 +699,11 @@ $("tints").replaceChildren(...TINTS.map(([n, c], i) => { const b = document.crea
 $("shapes").replaceChildren(...Object.entries(KINDS).map(([t, [n, , d]]) => { const b = document.createElement("button"); b.innerHTML = `<svg viewBox="0 0 30 30" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`; b.append(T(n)); b.disabled = true; b.onclick = () => { if (t === "draw") { pts = []; $("padSay").textContent = ""; ink(); $("drawBox").showModal(); } else add(t); }; return b; }));
 $("starts").replaceChildren(...[["Blank", () => []], ...STARTS].map(([n, f]) => { const b = document.createElement("button"); b.textContent = T(n); b.disabled = true; b.onclick = () => { parts = f(); sel = []; floor.userData.on = false; floor.position.set(0, 0, 0); floor.quaternion.identity(); commit(); look(); }; return b; }));
 panel(); mode("translate");
+const ids = (l, d = 0) => Array.isArray(l) && d < 7 ? l.flatMap(a => a?.t === "mesh" ? [a.id] : a?.k ? ids(a.k, d + 1) : []) : [];
+async function fetchFiles(l) { for (const id of new Set(ids(l))) if (!files.has(id)) try { const f = await kept("readonly", d => d.get(id)); if (f) files.set(id, f); } catch {} }
 async function open3D() {
   let mine = {}; try { mine = JSON.parse(localStorage.getItem("fgsite.design")) || {}; } catch {}
-  const ids = (l, d = 0) => Array.isArray(l) && d < 7 ? l.flatMap(a => a?.t === "mesh" ? [a.id] : a?.k ? ids(a.k, d + 1) : []) : [];
-  for (const id of new Set(ids(mine.parts))) if (!files.has(id)) try { const f = await kept("readonly", d => d.get(id)); if (f) files.set(id, f); } catch {}
+  await fetchFiles(mine.parts);
   parts = clean(mine.parts); tint = Math.round(clamp(mine.tint, 0, TINTS.length - 1, 0));
   let bad = false; const link = location.hash.match(/^#d=([\w-]+)$/);
   if (link) {
@@ -619,6 +718,6 @@ try {
   const [wasm, f] = await Promise.all([import(CDN + "manifold-3d@3.0.1/manifold.js").then(m => m.default()), Promise.all(["helvetiker_bold", "optimer_bold", "gentilis_bold"].map(n => new FontLoader().loadAsync(`${CDN}three@0.170.0/examples/fonts/${n}.typeface.json`)))]);
   wasm.setup(); W = wasm; M = wasm.Manifold; CS = wasm.CrossSection; fonts = f;
   await open3D(); $("wait").hidden = true;
-  all("#shapes button,#starts button,#addFile").forEach(b => b.disabled = false);
+  all("#shapes button,#starts button,#holes button,#addFile").forEach(b => b.disabled = false);
   addEventListener("hashchange", () => { if (location.hash.startsWith("#d=")) open3D(); });
 } catch (e) { console.error(e); $("wait").textContent = T("The 3D tools couldn't load. Check your internet and refresh the page."); }
