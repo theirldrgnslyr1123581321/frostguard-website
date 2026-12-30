@@ -16,7 +16,7 @@
   const box = $("order");
   if (box) {
     const form = box.querySelector("form"), field = form.elements, send = $("orderSend"), say = $("orderSay");
-    let kind = "home", busy = false;
+    let kind = "home", only = false, busy = false;                  // only = the Care plan without a new unit
     const total = () => {
       const n = field.units.valueAsNumber, units = n >= 1 && n <= 50 ? Math.floor(n) : 1, rupees = x => "₹" + x.toLocaleString("en-IN");
       $("orderTotal").textContent = rupees(ORDER[kind].price * units);
@@ -24,11 +24,12 @@
     };
     document.querySelectorAll("[data-order]").forEach(b => b.onclick = () => {
       const store = b.dataset.order === "store";
-      kind = b.dataset.order; $("orderTitle").textContent = T(ORDER[kind].title);
-      box.querySelectorAll("[data-store]").forEach(e => e.hidden = !store);
+      kind = b.dataset.order; only = "only" in b.dataset;
+      $("orderTitle").textContent = T(only ? `FrostGuard Care for ${store ? "Stores" : "Homes"}` : ORDER[kind].title);
+      box.querySelectorAll("[data-store],[data-unit]").forEach(e => e.hidden = (!store && "store" in e.dataset) || (only && "unit" in e.dataset));
       field.store.disabled = !store;
-      $("askName").textContent = T(store ? "Contact person" : "Full name"); $("askAddress").textContent = T(store ? "Store address" : "Delivery address");
-      field.care.checked = "care" in b.dataset; $("careAsk").textContent = T(`Add FrostGuard Care, ₹${ORDER[kind].care} a month for each unit`);
+      $("askName").textContent = T(store ? "Contact person" : "Full name"); $("askAddress").textContent = T(store ? "Store address" : only ? "Home address" : "Delivery address");
+      field.care.checked = only || "care" in b.dataset; $("careAsk").textContent = T(`Add FrostGuard Care, ₹${ORDER[kind].care} a month for each unit`);
       const stage = b.closest(".stage") || document.querySelector(`.stage [data-order=${kind}]`).closest(".stage");
       field.colour.value = stage.querySelector("[data-tint][aria-pressed=true]").dataset.name;   // the colour they picked on the model
       form.hidden = false; $("orderDone").hidden = true; say.textContent = ""; total(); box.showModal();
@@ -42,7 +43,7 @@
       const { ask, form: id } = ORDER[kind], body = new URLSearchParams();
       for (const k in ask) if (field[k].value) body.append("entry." + ask[k], field[k].value);
       // the Google Forms have no question for the plan, so it goes at the start of the notes
-      if (field.care.checked) body.set("entry." + ask.notes, `[FrostGuard Care: YES, ₹${ORDER[kind].care}/month per unit] ${field.notes.value}`.trim());
+      if (field.care.checked) body.set("entry." + ask.notes, `[${only ? "CARE PLAN ONLY, NO NEW UNIT (ignore the colour)" : "FrostGuard Care: YES"}, ₹${ORDER[kind].care}/month per unit] ${field.notes.value}`.trim());
       busy = send.disabled = true; send.textContent = T("Sending..."); say.textContent = "";
       try {
         // Google doesn't let a website read its reply, so this can only tell that the order left, not that it was saved

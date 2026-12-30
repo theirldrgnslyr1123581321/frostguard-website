@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#problem">Skip to content</a>
@@ -295,8 +295,10 @@
       <p class="price">₹199 <small>a month for each Homes unit</small></p>
       <p class="price">₹299 <small>a month for each Stores unit</small></p>
       <p>An optional plan for either version. The alarm, app and phone alerts work without it.</p>
-      <div class="btnrow"><button class="pill full" data-order="home" data-care>Order for home with Care</button><button class="pill" data-order="store" data-care>Order for store with Care</button></div>
-      <p class="note">Already have a FrostGuard? Call us to add Care.</p>
+      <p class="ask">Already have a FrostGuard?</p>
+      <div class="btnrow"><button class="pill full" data-order="home" data-only>Get Care for Homes</button><button class="pill full" data-order="store" data-only>Get Care for Stores</button></div>
+      <p class="ask">Need a unit too?</p>
+      <div class="btnrow"><button class="pill" data-order="home" data-care>Order for home with Care</button><button class="pill" data-order="store" data-care>Order for store with Care</button></div>
     </div>
     <div class="offer">
       <ul>
@@ -320,7 +322,7 @@
     <details><summary>Can I choose the colour?</summary><p>Yes. Pick from ten colours in the shop and see it on the 3D model before you order.</p></details>
     <details><summary>How do I pay?</summary><p>You don't pay on this site. Send your order and we'll contact you to confirm it.</p></details>
     <details><summary>Is the Stores version ready?</summary><p>Not yet. The touch screen design is still being made. You can send an order request now, and it may look or work differently when it's finished.</p></details>
-    <details><summary>Do I need FrostGuard Care?</summary><p>No. It's an optional plan, and FrostGuard works without it. If you'd like it, tick the box when you order or call us.</p></details>
+    <details><summary>Do I need FrostGuard Care?</summary><p>No. It's an optional plan, and FrostGuard works without it. You can add it when you order, or get it later for a FrostGuard you already have.</p></details>
     <details><summary>How do I set it up?</summary><p>Follow the <a href="guide.html">setup guide</a>. It covers the door sensors, WiFi, app and phone alerts.</p></details>
   </div>
 </div></section>
@@ -350,14 +352,14 @@
   <button class="shut" data-close aria-label="Close">&times;</button>
   <form>
     <h3 id="orderTitle"></h3>
-    <p class="soon" data-store><b>New design.</b> The touch screen version is still being made, so the finished unit may look or work differently.</p>
+    <p class="soon" data-store data-unit><b>New design.</b> The touch screen version is still being made, so the finished unit may look or work differently.</p>
     <label data-store>Store name<input name="store" required maxlength="100" autocomplete="organization"></label>
     <label><span id="askName">Full name</span><input name="name" required maxlength="100" autocomplete="name"></label>
     <label>Phone or WhatsApp number<input name="phone" type="tel" required pattern="[+]?[0-9 \-]{10,16}" title="Enter a valid phone number, using digits only" autocomplete="tel"></label>
     <label>Email (optional)<input name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Enter a full email address" maxlength="150" autocomplete="email"></label>
     <div class="two">
       <label>Units<input name="units" type="number" required min="1" max="50" step="1" value="1" inputmode="numeric"></label>
-      <label>Case colour<select name="colour" required><option value="FrostGuard red">FrostGuard red</option><option value="Pink">Pink</option><option value="White">White</option><option value="Black">Black</option><option value="Blue">Blue</option><option value="Sky blue">Sky blue</option><option value="Green">Green</option><option value="Mint">Mint</option><option value="Yellow">Yellow</option><option value="Orange">Orange</option></select></label>
+      <label data-unit>Case colour<select name="colour" required><option value="FrostGuard red">FrostGuard red</option><option value="Pink">Pink</option><option value="White">White</option><option value="Black">Black</option><option value="Blue">Blue</option><option value="Sky blue">Sky blue</option><option value="Green">Green</option><option value="Mint">Mint</option><option value="Yellow">Yellow</option><option value="Orange">Orange</option></select></label>
     </div>
     <label><span id="askAddress">Delivery address</span><textarea name="address" required rows="3" maxlength="500" autocomplete="street-address"></textarea></label>
     <div class="two">
@@ -365,8 +367,8 @@
       <label>PIN code<input name="pin" required pattern="[1-9][0-9]{5}" title="Enter a 6-digit PIN code" maxlength="6" inputmode="numeric" autocomplete="postal-code"></label>
     </div>
     <label>Anything else we should know? (optional)<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
-    <label class="check"><input type="checkbox" name="care"><span id="careAsk">Add FrostGuard Care, ₹199 a month for each unit</span></label>
-    <p class="total">Total <b id="orderTotal"></b></p>
+    <label class="check" data-unit><input type="checkbox" name="care"><span id="careAsk">Add FrostGuard Care, ₹199 a month for each unit</span></label>
+    <p class="total" data-unit>Total <b id="orderTotal"></b></p>
     <p class="total" id="careLine" hidden><span>FrostGuard Care, each month</span> <b id="careTotal"></b></p>
     <p class="note">No payment now. We'll contact you to confirm your order. Your answers are sent to the FrostGuard team through Google Forms.</p>
     <button class="pill full" id="orderSend">Send order</button>
@@ -379,9 +381,9 @@
   </div>
 </dialog>
 
-<script src="js/words.js?v=4"></script>
+<script src="js/words.js?v=5"></script>
 <script src="js/lang.js?v=1"></script>
-<script src="js/main.js?v=11"></script>
+<script src="js/main.js?v=12"></script>
 <script src="js/viewer.js?v=6"></script>
 <script src="js/demo.js?v=1"></script>
 </body>

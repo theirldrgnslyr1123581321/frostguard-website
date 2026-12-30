@@ -250,3 +250,4 @@ kbd{display:inline-block;min-width:28px;text-align:center;font:700 15px/1.6 var(
 .care{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:44px;padding:34px 0}.care .price small{font-size:17px;font-weight:500;color:var(--mute)}.care li b{color:var(--ink)}
 .dlg label.check{display:flex;gap:12px;align-items:center;cursor:pointer}.dlg .check input{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--hot)}
 @media(max-width:900px){.care{grid-template-columns:minmax(0,1fr);gap:26px;padding:28px 0}}
+.care .ask{color:var(--ink);font-weight:700;margin-bottom:-6px}
