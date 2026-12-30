@@ -9,7 +9,7 @@ import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 const PHONE = "917710807348", MAX = 250, LIMIT = 60;                 // MAX = biggest print in mm, LIMIT = shapes in one design
 const $ = id => document.getElementById(id), T = window.T || (s => s);
 const TINTS = [["FrostGuard red", "#e2465c"], ["Pink", "#f472a8"], ["White", "#f3f4f2"], ["Black", "#26282b"], ["Blue", "#2456c8"], ["Sky blue", "#7cc4f0"], ["Green", "#1f8a4c"], ["Mint", "#a6e3c8"], ["Yellow", "#f6c90e"], ["Orange", "#f47521"]];
-const PARTS = [["Door sensor with magnet", "Tells if a door is open"], ["Buzzer", "For alarms and beeps"], ["Keypad", "16 keys"], ["Main screen", "Two lines of text"], ["Small status screen", "For text and small pictures"], ["LED matrix", "64 red lights"], ["ESP32 board", "The brain, with WiFi"], ["Jumper wires", "One set"]];
+const PARTS = [["Door sensor with magnet", "Tells if a door is open"], ["Buzzer", "For alarms and beeps"], ["Keypad", "16 keys"], ["Main screen", "Two lines of text"], ["Small status screen", "For text and small pictures"], ["LED matrix", "64 red lights"], ["ESP32 board", "The brain, with WiFi"], ["Jumper wires, male to male", "One set, pins on both ends"], ["Jumper wires, male to female", "One set, a pin and a socket"], ["Jumper wires, female to female", "One set, sockets on both ends"]];
 const KINDS = {
   box: ["Box", [40, 40, 20], "M4 9l11-5 11 5v12l-11 5-11-5z"], round: ["Rounded box", [50, 40, 20], "M9 5h12a5 5 0 015 5v10a5 5 0 01-5 5H9a5 5 0 01-5-5V10a5 5 0 015-5z"],
   cyl: ["Cylinder", [30, 30, 30], "M4 8c0-6 22-6 22 0v14c0 6-22 6-22 0z"], tube: ["Tube", [30, 30, 30], "M15 3a12 12 0 100 24 12 12 0 000-24zm0 6a6 6 0 110 12 6 6 0 010-12z"],
@@ -212,7 +212,7 @@ function panel() {
   const a = parts[pick];
   $("none").hidden = !!parts.length; $("edit").hidden = !a;
   $("list").replaceChildren(...parts.map((p, i) => { const b = document.createElement("button"); b.textContent = `${i + 1} ${T(KINDS[p.t][0])}`; b.className = p.h ? "hole" : ""; b.setAttribute("aria-pressed", i === pick); b.onclick = () => select(i === pick ? -1 : i); return b; }));
-  $("undo").disabled = !undo.length; $("redo").disabled = !redo.length; $("save").disabled = !info; $("openSend").disabled = !info;
+  $("undo").disabled = !undo.length; $("redo").disabled = !redo.length; $("save").disabled = !info; $("openSend").disabled = $("openSend3").disabled = !info;
   if (!a) return;
   numbers(); $("asSolid").setAttribute("aria-pressed", !a.h); $("asHole").setAttribute("aria-pressed", !!a.h);
   $("textBox").hidden = a.t !== "text"; $("text").value = a.x || ""; $("wallBox").hidden = a.t !== "tube"; $("wall").value = a.w || "";
@@ -311,27 +311,28 @@ const wanted = () => [...document.querySelectorAll("[data-part]")].map(f => [f.d
 const fits = () => info && info.size.every(v => v <= MAX);
 const form = $("sendForm"), field = form.elements;
 $("colour").replaceChildren(...TINTS.map(([n], i) => new Option(T(n), i)));
-function openSend() {
-  const w = wanted(), p = !!info;
+let print = true;                                                    // false = parts only, even if a design is open
+function openSend(withPrint) {
+  print = withPrint && !!info; const w = wanted(), p = print;
   if (p && !fits()) { facts(); stage.scrollIntoView({ block: "center" }); return; }
   $("printBits").hidden = !p; field.copies.disabled = !p; $("colour").value = tint; $("sendSay").textContent = "";
-  $("sendWhat").textContent = [p ? `${T("Your 3D design")}: ${$("facts").textContent}` : "", ...w.map(([n, c]) => `${T(n)} × ${c}`)].filter(Boolean).join(", ") || T("Make a design or choose some parts first.");
+  $("sendWhat").textContent = [p ? `${T("Your 3D design")}: ${$("facts").textContent}` : "", ...w.map(([n, c]) => `${T(n)} × ${c}`)].filter(Boolean).join(", ") || T("Choose how many parts you need first.");
   form.querySelectorAll("[data-way]").forEach(b => b.disabled = !p && !w.length);
   $("shareBtn").hidden = !(p && navigator.canShare && navigator.canShare({ files: [new File(["x"], "a.stl", { type: "model/stl" })] }));
   $("sendBox").showModal();
 }
-$("openSend").onclick = $("openSend2").onclick = openSend;
+$("openSend").onclick = $("openSend3").onclick = () => openSend(true); $("openSend2").onclick = () => openSend(false);
 // the message is in English so the team can read every order
 async function message() {
   const w = wanted(), l = ["Hi FrostGuard, please send me a price."];
-  if (info) l.push("", `3D print: ${Math.floor(clamp(field.copies.value, 1, 100, 1))} x, ${TINTS[$("colour").value][0]}, ${$("facts").textContent}${info.pieces > 1 ? `, ${info.pieces} pieces` : ""}`, `Design: ${location.origin}${location.pathname}#d=${await pack()}`);
+  if (print) l.push("", `3D print: ${Math.floor(clamp(field.copies.value, 1, 100, 1))} x, ${TINTS[$("colour").value][0]}, ${$("facts").textContent}${info.pieces > 1 ? `, ${info.pieces} pieces` : ""}`, `Design: ${location.origin}${location.pathname}#d=${await pack()}`);
   if (w.length) l.push("", "Parts:", ...w.map(([n, c]) => `- ${n} x ${c}`));
   l.push("", `Name: ${field.name.value.trim()}`); if (field.notes.value.trim()) l.push(`Notes: ${field.notes.value.trim()}`);
   return l.join("\n");
 }
 form.onsubmit = async e => {
   e.preventDefault(); const way = e.submitter?.dataset.way || "wa"; field.name.value = field.name.value.trim(); if (!form.reportValidity()) return;
-  if (info) setTint(+$("colour").value);
+  if (print) setTint(+$("colour").value);
   // the window has to open straight from the tap, or phones block it
   const tab = way === "wa" ? window.open("", "_blank") : null;
   try {
