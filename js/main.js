@@ -19,11 +19,11 @@
     const total = () => { const n = field.units.valueAsNumber; $("orderTotal").textContent = "₹" + (ORDER[kind].price * (n >= 1 && n <= 50 ? Math.floor(n) : 1)).toLocaleString("en-IN"); };
     document.querySelectorAll("[data-order]").forEach(b => b.onclick = () => {
       const store = b.dataset.order === "store";
-      kind = b.dataset.order; $("orderTitle").textContent = ORDER[kind].title;
+      kind = b.dataset.order; $("orderTitle").textContent = T(ORDER[kind].title);
       box.querySelectorAll("[data-store]").forEach(e => e.hidden = !store);
       field.store.disabled = !store;
-      $("askName").textContent = store ? "Contact person" : "Full name"; $("askAddress").textContent = store ? "Store address" : "Delivery address";
-      field.colour.value = b.closest(".stage").querySelector(".tintname").textContent;   // the colour they picked on the model
+      $("askName").textContent = T(store ? "Contact person" : "Full name"); $("askAddress").textContent = T(store ? "Store address" : "Delivery address");
+      field.colour.value = b.closest(".stage").querySelector("[data-tint][aria-pressed=true]").dataset.name;   // the colour they picked on the model
       form.hidden = false; $("orderDone").hidden = true; say.textContent = ""; total(); box.showModal();
     });
     box.querySelectorAll("[data-close]").forEach(b => b.onclick = () => box.close());
@@ -34,13 +34,13 @@
       for (const f of form.querySelectorAll("input:not([type=number]),textarea")) { f.value = f.value.trim(); if (!f.checkValidity()) { f.reportValidity(); return; } }
       const { ask, form: id } = ORDER[kind], body = new URLSearchParams();
       for (const k in ask) if (field[k].value) body.append("entry." + ask[k], field[k].value);
-      busy = send.disabled = true; send.textContent = "Sending..."; say.textContent = "";
+      busy = send.disabled = true; send.textContent = T("Sending..."); say.textContent = "";
       try {
         // Google doesn't let a website read its reply, so this can only tell that the order left, not that it was saved
         await fetch(`https://docs.google.com/forms/d/e/${id}/formResponse`, { method: "POST", mode: "no-cors", body, signal: AbortSignal.timeout && AbortSignal.timeout(20000) });
         form.reset(); form.hidden = true; $("orderDone").hidden = false; $("orderDone").focus();
-      } catch { say.textContent = "Your order wasn't confirmed as sent. Check your internet and try again."; }
-      busy = send.disabled = false; send.textContent = "Send order";
+      } catch { say.textContent = T("Your order wasn't confirmed as sent. Check your internet and try again, or call 77108 07348."); }
+      busy = send.disabled = false; send.textContent = T("Send order");
     };
   }
 
@@ -54,10 +54,16 @@
       const [name, page] = APPS[b.dataset.app];
       $("appTitle").textContent = name; form.action = "https://theirldrgnslyr1123581321.github.io/fridge-os/" + page; appBox.showModal();
     });
-    id.oninput = () => id.setCustomValidity(id.value.trim().length < 3 ? "Enter the Device ID from your FrostGuard" : "");
+    id.oninput = () => id.setCustomValidity(id.value.trim().length < 3 ? T("Enter the Device ID from your FrostGuard") : "");
     form.onsubmit = () => { id.value = id.value.trim(); setTimeout(() => appBox.close()); };
     appBox.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => appBox.close()));
   }
+
+  const copy = $("copyNumber");
+  if (copy) copy.onclick = async () => {
+    try { await navigator.clipboard.writeText("7710807348"); copy.textContent = T("Copied"); } catch { copy.textContent = "77108 07348"; }
+    setTimeout(() => copy.textContent = T("Copy number"), 2000);
+  };
 
   // ---------- menu, progress line, current section ----------
   const nav = $("nav"), menu = $("menuBtn");
@@ -116,11 +122,11 @@
   const fmt = s => s < 60 ? `${Math.floor(s)}s` : `${Math.floor(s / 60)}m ${String(Math.floor(s % 60)).padStart(2, "0")}s`;
   function push(text, lv) {
     const li = document.createElement("li");
-    li.className = "l" + lv; li.innerHTML = `<small>FrostGuard</small><b></b>`; li.querySelector("b").textContent = text;
+    li.className = "l" + lv; li.innerHTML = `<small>FrostGuard</small><b></b>`; li.querySelector("b").textContent = T(text);
     $("alerts").prepend(li);
     while ($("alerts").children.length > 3) $("alerts").lastChild.remove();
   }
-  function say(title, sub) { if ($("dTitle").textContent !== title) $("dTitle").textContent = title; if ($("dSub").textContent !== sub) $("dSub").textContent = sub; }
+  function say(title, sub) { title = T(title); sub = T(sub); if ($("dTitle").textContent !== title) $("dTitle").textContent = title; if ($("dSub").textContent !== sub) $("dSub").textContent = sub; }
   function step() {
     const now = performance.now(), dt = Math.min(.5, (now - lastT) / 1000); lastT = now;
     const d = doors[open];
@@ -146,7 +152,7 @@
     document.querySelectorAll("[data-door]").forEach(b => {
       const on = b.dataset.door === open;
       b.setAttribute("aria-pressed", on);
-      if (b.classList.contains("pill")) b.textContent = `${on ? "Close" : "Open"} the ${doors[b.dataset.door].name.toLowerCase()}`;
+      if (b.classList.contains("pill")) b.textContent = T(`${on ? "Close" : "Open"} the ${doors[b.dataset.door].name.toLowerCase()}`);
     });
     $("dTime").textContent = "0s"; $("demo").dataset.level = 0; $("demo").dataset.open = open || "";
     if (open) { $("alerts").replaceChildren(); lastT = performance.now(); step(); timer = setInterval(step, 60); }

@@ -11,12 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#sensors">Skip to the steps</a>
 <nav class="stuck" aria-label="Main">
   <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a>
+  <select id="lang" aria-label="Language"><option>English</option></select>
   <a class="pill back" href="index.html">Back to site</a>
 </nav>
 
@@ -115,11 +116,14 @@
       <dt>The test alert doesn't arrive</dt><dd>Check the channel in ntfy, and that ntfy is allowed to send notifications.</dd>
       <dt>The internet is down</dt><dd>The timers, screens and buzzer keep working. Phone alerts need the internet.</dd>
       <dt>A door shows as "not shut"</dt><dd>It opened and closed several times quickly. Push it firmly closed.</dd>
+      <dt>Still stuck?</dt><dd>Call us on <a href="tel:+917710807348">77108 07348</a>.</dd>
     </dl></section>
 
   <p class="limits"><b>Good to know:</b> FrostGuard is a prototype. It detects whether a door is open and doesn't measure temperature.</p>
 </div></main>
 
-<footer><div class="wrap"><a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><span>© 2026 FrostGuard</span></div></footer>
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><div class="foot"><a href="index.html#contact">Contact us</a></div><span>© 2026 FrostGuard</span></div></footer>
+<script src="js/words.js?v=1"></script>
+<script src="js/lang.js?v=1"></script>
 </body>
 </html>

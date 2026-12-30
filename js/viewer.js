@@ -19,8 +19,8 @@ const fgPanel = (TOUCH, upload) => {
   const LIST = TOUCH ? "Restock list" : "Shopping list";
   const MENU = ["Quick add", LIST, "Away mode", "Info"], BRIGHT = [1, .6, .3], BRIGHTNAME = ["High", "Medium", "Low"];
   const SIZE = { lcd: [512, 174], small: TOUCH ? [320, 480] : [256, 173], keys: [256, 256], matrix: [256, 256] };
-  const s = { open: [0, 0], limit: [5, 5], muted: false, sound: false, page: "home", sel: 0, buf: "", list: ["Milk", "Eggs"], opens: 0, away: false, oled: 0, bright: 0, say: "" };
-  const api = { state: s, onchange() {}, seen: () => true };
+  const s = { open: [0, 0], limit: [5, 5], muted: false, sound: false, page: "home", sel: 0, buf: "", list: ["Milk", "Eggs"], opens: 0, away: false, oled: 0, bright: 0, say: "", msg: "" };
+  const api = { state: s, picks: PICKS, listName: LIST, onchange() {}, seen: () => true };
   let timer = 0, note = "", noteUntil = 0, ring = 0;
   const pens = {}, drawn = {};
   for (const k in SIZE) { const c = document.createElement("canvas"); [c.width, c.height] = SIZE[k]; pens[k] = c.getContext("2d"); }
@@ -43,6 +43,7 @@ const fgPanel = (TOUCH, upload) => {
     if (s.page === "picks") return ["1-8 = add item", "*=back"];
     if (s.page === "list") return [LIST, "*=back"];
     if (s.page === "info") return ["FrostGuard demo", "*=back"];
+    if (s.msg && !any()) return ["MSG  key=clear", s.msg];
     return [door(0), door(1)];
   }
   const draw = {
@@ -101,7 +102,7 @@ const fgPanel = (TOUCH, upload) => {
   function paint() {
     for (const k in SIZE) {
       const [w, h] = SIZE[k], g = pens[k], blink = ringing() ? Math.floor(performance.now() / 100) : 0;
-      const sign = k === "keys" ? "keys" : JSON.stringify([s.page, s.sel, s.buf, s.list, s.opens, s.away, s.oled, s.bright, s.muted, s.sound, s.limit, clock(), Math.floor(secs(0) * 5), Math.floor(secs(1) * 5), blink, performance.now() < noteUntil && note]);
+      const sign = k === "keys" ? "keys" : JSON.stringify([s.msg, s.page, s.sel, s.buf, s.list, s.opens, s.away, s.oled, s.bright, s.muted, s.sound, s.limit, clock(), Math.floor(secs(0) * 5), Math.floor(secs(1) * 5), blink, performance.now() < noteUntil && note]);
       if (drawn[k] === sign) continue;
       drawn[k] = sign; draw[k](g, w, h); upload(k, g.canvas);
     }
@@ -135,7 +136,9 @@ const fgPanel = (TOUCH, upload) => {
   function pickMenu(n) {
     if (n === 0) s.page = "picks"; else if (n === 1) s.page = "list"; else if (n === 2) { s.away = !s.away; flash(`Away mode ${s.away ? "ON" : "off"}`); home(); } else if (n === 3) s.page = "info";
   }
+  api.change = f => { f(s); refresh(); };                            // used by the phone in "Try the app"
   api.key = k => {
+    if (s.msg && !any()) { s.msg = ""; beep(1600, .03); refresh(); return; }   // the first key press clears a message
     const n = "1234567890".indexOf(k); beep(1600, .03);
     if (k === "C") mute();
     else if (s.page === "limit") {
@@ -172,7 +175,7 @@ const fgPanel = (TOUCH, upload) => {
   };
   api.run = on => {
     clearInterval(timer);
-    Object.assign(s, { open: [0, 0], limit: [5, 5], muted: false, sound: false, page: "home", buf: "", opens: 0, oled: 0, bright: 0, away: false, list: ["Milk", "Eggs"] }); noteUntil = 0;
+    Object.assign(s, { open: [0, 0], limit: [5, 5], muted: false, sound: false, page: "home", buf: "", opens: 0, oled: 0, bright: 0, away: false, msg: "", list: ["Milk", "Eggs"] }); noteUntil = 0;
     if (on) timer = setInterval(() => {
       if (!api.seen()) return;                                       // quiet while it is scrolled out of view
       if (ringing() && !s.muted && performance.now() - ring > 1000) { ring = performance.now(); beep(); }
@@ -342,13 +345,13 @@ function show3d(canvas) {
     clearTimeout(timer);
     mode = mode === m && !done ? "whole" : m; done = false;
     const spread = mode === "spread", build = mode === "build";
-    bExpand.setAttribute("aria-pressed", spread); bExpand.textContent = spread ? "Close it up" : "Expand";
-    bBuild.setAttribute("aria-pressed", build); bBuild.textContent = build ? "Stop" : "Build mode";
+    bExpand.setAttribute("aria-pressed", spread); bExpand.textContent = T(spread ? "Close it up" : "Expand");
+    bBuild.setAttribute("aria-pressed", build); bBuild.textContent = T(build ? "Stop" : "Build mode");
     stepBox.hidden = !build;
     if (bTry) {
       const trying = mode === "try";
-      bTry.setAttribute("aria-pressed", trying); bTry.textContent = trying ? "Stop trying" : "Try it"; tryBox.hidden = !trying;
-      q(".hint").textContent = trying ? "Press the keys" + (TOUCH ? " and the touch screen" : "") : "Drag to turn it";
+      bTry.setAttribute("aria-pressed", trying); bTry.textContent = T(trying ? "Stop trying" : "Try it"); tryBox.hidden = !trying;
+      q(".hint").textContent = T(trying ? "Press the keys" + (TOUCH ? " and the touch screen" : "") : "Drag to turn it");
       inside = false; panel.run(trying); paintTry();
     }
     camGoal.zoom = spread ? 1.55 : build ? 1.25 : 1; camGoal.shift = spread ? .72 : 0;
@@ -369,8 +372,8 @@ function show3d(canvas) {
       at[g] = fresh && !calm.matches ? 1 : 0; goal[g] = 0;
     });
     if (!held) face(s.yaw);
-    q(".count").textContent = `Step ${i + 1} of ${STEPS.length}`;
-    q(".steps h3").textContent = s.title; q(".steps .what").textContent = s.text;
+    q(".count").textContent = T(`Step ${i + 1} of ${STEPS.length}`);
+    q(".steps h3").textContent = T(s.title); q(".steps .what").textContent = T(s.text);
     q(".bar").style.transform = `scaleX(${(i + 1) / STEPS.length})`;
     wake();
     timer = setTimeout(next, calm.matches ? 2500 : STEP_MS);
@@ -379,31 +382,39 @@ function show3d(canvas) {
     if (!visible) { timer = setTimeout(next, 500); return; }        // waits while it is scrolled out of view
     if (step < STEPS.length - 1) { playStep(step + 1); return; }
     done = true; face(FRONT); camGoal.zoom = 1.18; wake();
-    q(".count").textContent = "Finished"; q(".steps h3").textContent = "FrostGuard is built"; q(".steps .what").textContent = "Drag to look around it.";
-    bBuild.textContent = "Play again"; bBuild.setAttribute("aria-pressed", false);
+    q(".count").textContent = T("Finished"); q(".steps h3").textContent = T("FrostGuard is built"); q(".steps .what").textContent = T("Drag to look around it.");
+    bBuild.textContent = T("Play again"); bBuild.setAttribute("aria-pressed", false);
   }
   // ---------- Try it ----------
   let inside = false;
   function paintTry() {
     const s = panel.state;
-    q("[data-do=fr]").textContent = s.open[0] ? "Close fridge" : "Open fridge"; q("[data-do=fr]").setAttribute("aria-pressed", !!s.open[0]);
-    q("[data-do=fz]").textContent = s.open[1] ? "Close freezer" : "Open freezer"; q("[data-do=fz]").setAttribute("aria-pressed", !!s.open[1]);
-    q("[data-do=sound]").textContent = s.sound ? "Sound: on" : "Sound: off"; q("[data-do=sound]").setAttribute("aria-pressed", s.sound);
-    q("[data-do=inside]").textContent = inside ? "Close the lid" : "Look inside"; q("[data-do=inside]").setAttribute("aria-pressed", inside);
-    if (q(".try .say").textContent !== s.say) q(".try .say").textContent = s.say;
+    q("[data-do=fr]").textContent = T(s.open[0] ? "Close fridge" : "Open fridge"); q("[data-do=fr]").setAttribute("aria-pressed", !!s.open[0]);
+    q("[data-do=fz]").textContent = T(s.open[1] ? "Close freezer" : "Open freezer"); q("[data-do=fz]").setAttribute("aria-pressed", !!s.open[1]);
+    q("[data-do=sound]").textContent = T(s.sound ? "Sound: on" : "Sound: off"); q("[data-do=sound]").setAttribute("aria-pressed", s.sound);
+    q("[data-do=inside]").textContent = T(inside ? "Close the lid" : "Look inside"); q("[data-do=inside]").setAttribute("aria-pressed", inside);
+    const say = T(s.say); if (q(".try .say").textContent !== say) q(".try .say").textContent = say;
   }
   function look() {
     inside = !inside; goal[7] = goal[8] = inside ? 1 : 0; face(inside ? BACK : -.12); camGoal.zoom = inside ? 1.45 : .97; camGoal.shift = inside ? .5 : 0;
     paintTry(); wake();
   }
   if (bExpand) { bExpand.onclick = () => setMode("spread"); bBuild.onclick = () => setMode("build"); }
-  if (bTry) {
-    bTry.onclick = () => setMode("try");
-    panel.onchange = paintTry; panel.seen = () => visible;
+  if (tryBox) {
+    if (bTry) bTry.onclick = () => setMode("try");
+    panel.onchange = () => { paintTry(); if (panel.onpaint) panel.onpaint(); }; panel.seen = () => visible;
     tryBox.addEventListener("click", e => {
       const what = e.target.dataset.do; if (!what) return;
       if (what === "inside") look(); else { if (inside && what !== "sound") look(); panel.act(what); }
     });
+  }
+
+  // "Try the app": always in Try it mode, and it keeps running while the phone beside it is on screen
+  if ("live" in stage.dataset) {
+    let near = false;
+    new IntersectionObserver(es => near = es[es.length - 1].isIntersecting).observe(stage.parentElement);
+    mode = "try"; spin = false; yaw = -.12; pitch = .06; cam.zoom = camGoal.zoom = .97;
+    panel.seen = () => near; stage.fgPanel = panel; panel.run(true);
   }
 
   // ---------- colours: only the printed parts change ----------

@@ -19,15 +19,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#problem">Skip to content</a>
 <nav id="nav" aria-label="Main">
   <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a>
+  <select id="lang" aria-label="Language"><option>English</option></select>
   <button id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
   <div class="links" id="links">
-    <a href="#problem">Problem</a><a href="#alarm">Alarm</a><a href="#process">Process</a><a href="#app">App</a><a href="#features">Features</a><a href="#packaging">Packaging</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="guide.html">Guide</a>
+    <a href="#problem">Problem</a><a href="#alarm">Alarm</a><a href="#process">Process</a><a href="#app">App</a><a href="#tryapp">Try it</a><a href="#features">Features</a><a href="#packaging">Packaging</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="guide.html">Guide</a><a href="#contact">Contact</a>
   </div>
   <div id="progress"></div>
 </nav>
@@ -120,6 +121,45 @@
   <p class="note">Both apps open in your browser on iPhone, Android or a computer. You need the Device ID from your FrostGuard.</p>
 </div></section>
 
+<section id="tryapp"><div class="wrap">
+  <h2>Try the <em>app</em></h2>
+  <p class="lead">Open a door on the FrostGuard and watch the phone. Then use the phone to change the unit.</p>
+  <div class="btnrow picks"><button class="pill" data-pick="home" aria-pressed="true">Homes</button><button class="pill" data-pick="store" aria-pressed="false">Stores</button></div>
+  <div class="grid linked">
+    <div>
+      <div class="card stage" data-live>
+        <div class="view">
+          <canvas class="unit3d" data-model="1" data-yaw="-0.12" tabindex="0" role="img" aria-label="3D model of FrostGuard for Homes. You can press its keys."></canvas>
+          <p class="hint">Press the keys</p>
+          <p class="oops">The 3D model couldn't load. Refresh the page to try again.</p>
+        </div>
+        <div class="try">
+          <p class="say" aria-live="polite"></p>
+          <div class="btnrow"><button class="pill" data-do="fr">Open fridge</button><button class="pill" data-do="fz">Open freezer</button><button class="pill" data-do="inside">Look inside</button><button class="pill" data-do="sound">Sound: off</button></div>
+        </div>
+      </div>
+      <div class="card stage" data-live hidden>
+        <div class="view">
+          <canvas class="unit3d" data-model="2" data-yaw="-0.12" tabindex="0" role="img" aria-label="3D model of FrostGuard for Stores. You can press its keys."></canvas>
+          <p class="hint">Press the keys and the touch screen</p>
+          <p class="oops">The 3D model couldn't load. Refresh the page to try again.</p>
+        </div>
+        <div class="try">
+          <p class="say" aria-live="polite"></p>
+          <div class="btnrow"><button class="pill" data-do="fr">Open fridge</button><button class="pill" data-do="fz">Open freezer</button><button class="pill" data-do="inside">Look inside</button><button class="pill" data-do="sound">Sound: off</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="fg" data-nolang>
+      <div class="fgtoast" role="status"><small>FrostGuard</small><b></b></div>
+      <div class="fgtop"><img src="img/icon-192.png" alt="" width="40" height="40"><div><h4 class="name">FrostGuard Home</h4><small>demo</small></div></div>
+      <div class="fgbody"></div>
+      <div class="fgtabs"><button data-tab="home"><span>Home</span></button><button data-tab="list"><span>Kitchen</span><i></i></button><button data-tab="stats"><span>Stats</span></button><button data-tab="controls"><span>Controls</span></button></div>
+    </div>
+  </div>
+  <p class="note">This is a simple demo with sample data. The real app looks a little different, and nothing here connects to a real fridge. The alarm starts after 5 seconds.</p>
+</div></section>
+
 <section id="features"><div class="wrap">
   <h2>What it <em>does</em></h2>
   <p class="lead">One unit for the doors, the stock and the people using them.</p>
@@ -178,7 +218,7 @@
         <p class="note">This is a demo, not the real firmware.</p>
       </div>
       <div class="btnrow modes"><button class="pill" data-expand aria-pressed="false">Expand</button><button class="pill" data-build aria-pressed="false">Build mode</button><button class="pill" data-try aria-pressed="false">Try it</button></div>
-      <div class="tints"><span>Colour: <b class="tintname">FrostGuard red</b></span><div><button data-tint="" aria-label="FrostGuard red" aria-pressed="true" style="--c:#e2465c"></button><button data-tint="#f472a8" aria-label="Pink" aria-pressed="false" style="--c:#f472a8"></button><button data-tint="#f3f4f2" aria-label="White" aria-pressed="false" style="--c:#f3f4f2"></button><button data-tint="#26282c" aria-label="Black" aria-pressed="false" style="--c:#26282c"></button><button data-tint="#1f55c4" aria-label="Blue" aria-pressed="false" style="--c:#1f55c4"></button><button data-tint="#7cc4ee" aria-label="Sky blue" aria-pressed="false" style="--c:#7cc4ee"></button><button data-tint="#1f8a4c" aria-label="Green" aria-pressed="false" style="--c:#1f8a4c"></button><button data-tint="#a5e0c4" aria-label="Mint" aria-pressed="false" style="--c:#a5e0c4"></button><button data-tint="#f5c518" aria-label="Yellow" aria-pressed="false" style="--c:#f5c518"></button><button data-tint="#f0701f" aria-label="Orange" aria-pressed="false" style="--c:#f0701f"></button></div></div>
+      <div class="tints"><span>Colour: <b class="tintname">FrostGuard red</b></span><div><button data-tint="" data-name="FrostGuard red" aria-label="FrostGuard red" aria-pressed="true" style="--c:#e2465c"></button><button data-tint="#f472a8" data-name="Pink" aria-label="Pink" aria-pressed="false" style="--c:#f472a8"></button><button data-tint="#f3f4f2" data-name="White" aria-label="White" aria-pressed="false" style="--c:#f3f4f2"></button><button data-tint="#26282c" data-name="Black" aria-label="Black" aria-pressed="false" style="--c:#26282c"></button><button data-tint="#1f55c4" data-name="Blue" aria-label="Blue" aria-pressed="false" style="--c:#1f55c4"></button><button data-tint="#7cc4ee" data-name="Sky blue" aria-label="Sky blue" aria-pressed="false" style="--c:#7cc4ee"></button><button data-tint="#1f8a4c" data-name="Green" aria-label="Green" aria-pressed="false" style="--c:#1f8a4c"></button><button data-tint="#a5e0c4" data-name="Mint" aria-label="Mint" aria-pressed="false" style="--c:#a5e0c4"></button><button data-tint="#f5c518" data-name="Yellow" aria-label="Yellow" aria-pressed="false" style="--c:#f5c518"></button><button data-tint="#f0701f" data-name="Orange" aria-label="Orange" aria-pressed="false" style="--c:#f0701f"></button></div></div>
       <div class="offer">
         <h3>FrostGuard for Homes</h3>
         <p class="price">₹5,200</p>
@@ -209,7 +249,7 @@
         <p class="note">This is a demo, not the real firmware.</p>
       </div>
       <div class="btnrow modes"><button class="pill" data-expand aria-pressed="false">Expand</button><button class="pill" data-build aria-pressed="false">Build mode</button><button class="pill" data-try aria-pressed="false">Try it</button></div>
-      <div class="tints"><span>Colour: <b class="tintname">FrostGuard red</b></span><div><button data-tint="" aria-label="FrostGuard red" aria-pressed="true" style="--c:#e2465c"></button><button data-tint="#f472a8" aria-label="Pink" aria-pressed="false" style="--c:#f472a8"></button><button data-tint="#f3f4f2" aria-label="White" aria-pressed="false" style="--c:#f3f4f2"></button><button data-tint="#26282c" aria-label="Black" aria-pressed="false" style="--c:#26282c"></button><button data-tint="#1f55c4" aria-label="Blue" aria-pressed="false" style="--c:#1f55c4"></button><button data-tint="#7cc4ee" aria-label="Sky blue" aria-pressed="false" style="--c:#7cc4ee"></button><button data-tint="#1f8a4c" aria-label="Green" aria-pressed="false" style="--c:#1f8a4c"></button><button data-tint="#a5e0c4" aria-label="Mint" aria-pressed="false" style="--c:#a5e0c4"></button><button data-tint="#f5c518" aria-label="Yellow" aria-pressed="false" style="--c:#f5c518"></button><button data-tint="#f0701f" aria-label="Orange" aria-pressed="false" style="--c:#f0701f"></button></div></div>
+      <div class="tints"><span>Colour: <b class="tintname">FrostGuard red</b></span><div><button data-tint="" data-name="FrostGuard red" aria-label="FrostGuard red" aria-pressed="true" style="--c:#e2465c"></button><button data-tint="#f472a8" data-name="Pink" aria-label="Pink" aria-pressed="false" style="--c:#f472a8"></button><button data-tint="#f3f4f2" data-name="White" aria-label="White" aria-pressed="false" style="--c:#f3f4f2"></button><button data-tint="#26282c" data-name="Black" aria-label="Black" aria-pressed="false" style="--c:#26282c"></button><button data-tint="#1f55c4" data-name="Blue" aria-label="Blue" aria-pressed="false" style="--c:#1f55c4"></button><button data-tint="#7cc4ee" data-name="Sky blue" aria-label="Sky blue" aria-pressed="false" style="--c:#7cc4ee"></button><button data-tint="#1f8a4c" data-name="Green" aria-label="Green" aria-pressed="false" style="--c:#1f8a4c"></button><button data-tint="#a5e0c4" data-name="Mint" aria-label="Mint" aria-pressed="false" style="--c:#a5e0c4"></button><button data-tint="#f5c518" data-name="Yellow" aria-label="Yellow" aria-pressed="false" style="--c:#f5c518"></button><button data-tint="#f0701f" data-name="Orange" aria-label="Orange" aria-pressed="false" style="--c:#f0701f"></button></div></div>
       <div class="offer">
         <h3>FrostGuard for Stores</h3>
         <p class="price">₹6,000</p>
@@ -253,9 +293,16 @@
     <details><summary>How do I set it up?</summary><p>Follow the <a href="guide.html">setup guide</a>. It covers the door sensors, WiFi, app and phone alerts.</p></details>
   </div>
 </div></section>
+<section id="contact"><div class="wrap">
+  <h2>Contact <em>us</em></h2>
+  <div class="card contact">
+    <div><p>Questions about FrostGuard or your order? Call us.</p><a class="number" href="tel:+917710807348">77108 07348</a></div>
+    <div class="btnrow"><a class="pill full" href="tel:+917710807348">Call us</a><button class="pill" id="copyNumber">Copy number</button></div>
+  </div>
+</div></section>
 </main>
 
-<footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><div class="foot"><a href="#shop">Shop</a><button data-app="home">Home app</button><button data-app="store">Store app</button><a href="guide.html">Setup guide</a><a href="#faq">FAQ</a></div><span>© 2026 FrostGuard</span></div></footer>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><div class="foot"><a href="#shop">Shop</a><button data-app="home">Home app</button><button data-app="store">Store app</button><a href="guide.html">Setup guide</a><a href="#faq">FAQ</a><a href="#contact">Contact us</a></div><span>© 2026 FrostGuard</span></div></footer>
 <dialog id="openApp" class="dlg" aria-labelledby="appTitle">
   <button class="shut" data-close aria-label="Close">&times;</button>
   <form method="get" target="_blank" rel="noopener">
@@ -264,7 +311,7 @@
     <label>Device ID<input name="id" required minlength="3" maxlength="31" placeholder="sfos-......" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
     <p class="note">To find it, press <kbd>D</kbd> then <kbd>9</kbd> on your FrostGuard. Keep it private: anyone who has it can see and control your unit.</p>
     <button class="pill full">Open the app</button>
-    <p class="note">No FrostGuard yet? <a href="#shop" data-close>Try one in the shop</a>.</p>
+    <p class="note">No FrostGuard yet? <a href="#tryapp" data-close>Try the demo</a>.</p>
   </form>
 </dialog>
 
@@ -279,7 +326,7 @@
     <label>Email (optional)<input name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Enter a full email address" maxlength="150" autocomplete="email"></label>
     <div class="two">
       <label>Units<input name="units" type="number" required min="1" max="50" step="1" value="1" inputmode="numeric"></label>
-      <label>Case colour<select name="colour" required><option>FrostGuard red</option><option>Pink</option><option>White</option><option>Black</option><option>Blue</option><option>Sky blue</option><option>Green</option><option>Mint</option><option>Yellow</option><option>Orange</option></select></label>
+      <label>Case colour<select name="colour" required><option value="FrostGuard red">FrostGuard red</option><option value="Pink">Pink</option><option value="White">White</option><option value="Black">Black</option><option value="Blue">Blue</option><option value="Sky blue">Sky blue</option><option value="Green">Green</option><option value="Mint">Mint</option><option value="Yellow">Yellow</option><option value="Orange">Orange</option></select></label>
     </div>
     <label><span id="askAddress">Delivery address</span><textarea name="address" required rows="3" maxlength="500" autocomplete="street-address"></textarea></label>
     <div class="two">
@@ -299,7 +346,10 @@
   </div>
 </dialog>
 
-<script src="js/main.js?v=8"></script>
-<script src="js/viewer.js?v=5"></script>
+<script src="js/words.js?v=1"></script>
+<script src="js/lang.js?v=1"></script>
+<script src="js/main.js?v=9"></script>
+<script src="js/viewer.js?v=6"></script>
+<script src="js/demo.js?v=1"></script>
 </body>
 </html>
