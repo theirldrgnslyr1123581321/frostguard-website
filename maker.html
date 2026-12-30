@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css?v=13">
-<link rel="stylesheet" href="css/maker.css?v=1">
+<link rel="stylesheet" href="css/maker.css?v=2">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body class="maker">
@@ -25,36 +25,54 @@
   <header class="top"><h1>3D <em>maker</em></h1><p>Design your own part, then send it to us. We'll reply with the price to print it.</p></header>
   <div class="bench">
     <aside class="panel" aria-label="Add shapes">
+      <h2>Add a file</h2>
+      <button class="pick3" id="addFile" disabled>STL, GLB, OBJ or SVG</button><input type="file" id="file" accept=".stl,.glb,.obj,.svg" hidden>
+      <p class="tiny">You can also drop a file on the plate. It stays on your device until you send it.</p>
       <h2>Add a shape</h2>
       <div class="shapes" id="shapes"></div>
       <h2>Start from</h2>
       <div class="starts" id="starts"></div>
     </aside>
     <section class="plate" aria-label="Your design">
-      <canvas id="view" tabindex="0" aria-label="3D view of your design. Drag to turn it."></canvas>
-      <div class="bar3 modes3" role="group" aria-label="Tool"><button data-mode="translate" aria-pressed="true">Move</button><button data-mode="rotate" aria-pressed="false">Turn</button><button data-mode="scale" aria-pressed="false">Resize</button></div>
-      <div class="bar3 hist3"><button id="undo">Undo</button><button id="redo">Redo</button><button id="fit">Show all</button></div>
-      <p class="wait" id="wait" role="status">Loading the 3D tools...</p>
-      <div class="facts"><span id="facts" aria-live="polite"></span><span id="warn" role="status"></span></div>
+      <div class="stage3">
+        <canvas id="view" tabindex="0" aria-label="3D view of your design. Drag to turn it."></canvas>
+        <div class="bar3 modes3" role="group" aria-label="Tool"><button data-mode="translate" aria-pressed="true">Move</button><button data-mode="rotate" aria-pressed="false">Turn</button><button data-mode="scale" aria-pressed="false">Resize</button></div>
+        <div class="bar3 hist3"><button id="undo">Undo</button><button id="redo">Redo</button><button id="fit">Show all</button></div>
+        <p class="wait" id="wait" role="status">Loading the 3D tools...</p>
+        <div class="facts"><span id="facts" aria-live="polite"></span><span id="warn" role="status"></span></div>
+      </div>
+      <div class="views3">
+        <button data-view="home">Home view</button><button data-view="top">Top</button><button data-view="front">Front</button><button data-view="side">Side</button><button id="flatView" aria-pressed="false">Flat view</button>
+        <button id="ruler" aria-pressed="false">Ruler</button><button id="plane" aria-pressed="false">Workplane</button>
+        <label>Snap (mm)<select id="snap"><option value="0">Off</option><option>0.1</option><option>0.5</option><option selected>1</option><option>2</option><option>5</option></select></label>
+      </div>
     </section>
     <aside class="panel" aria-label="Selected shape">
       <h2>Shapes</h2>
       <p class="none" id="none">Nothing here yet. Add a shape to start.</p>
       <div class="list" id="list"></div>
+      <div class="acts" id="acts"><button id="all">Select all</button><button id="copy">Duplicate</button><button id="group">Group</button><button id="ungroup">Ungroup</button><button id="clip">Copy</button><button id="paste">Paste</button><button id="hide">Hide</button><button id="showHidden">Show hidden</button><button id="lock">Lock</button><button id="del">Delete</button></div>
+      <p class="tiny" id="many">To select several, hold Shift and tap them, or turn on Select several.</p>
+      <label class="multi3"><input type="checkbox" id="several">Select several</label>
+      <div id="alignBox" hidden><p class="cap3">Line up</p><div class="align3" id="align"></div></div>
       <form id="edit" hidden autocomplete="off">
         <div class="seg" role="group" aria-label="Solid or hole"><button type="button" id="asSolid">Solid</button><button type="button" id="asHole">Hole</button></div>
         <p class="tiny">A hole cuts through every solid it touches.</p>
         <label id="textBox">Text<input id="text" maxlength="24"></label>
+        <label id="fontBox">Font<select id="font"><option value="0">Plain</option><option value="1">Curved</option><option value="2">Classic</option></select></label>
         <label id="wallBox">Wall (mm)<input id="wall" type="number" min="0.8" max="100" step="0.2"></label>
         <label id="cornerBox">Corner roundness (mm)<input id="corner" type="number" min="0" max="120" step="0.5"></label>
-        <label id="sidesBox"><span id="sidesName">Sides</span><input id="sides" type="number" min="3" max="24" step="1"></label>
+        <label id="sidesBox"><span id="sidesName">Sides</span><input id="sides" type="number" min="3" max="40" step="1"></label>
+        <div class="pair3" id="twistBox"><label>Twist (degrees)<input id="twist" type="number" min="-720" max="720" step="15"></label><label>Top size (%)<input id="taper" type="number" min="5" max="300" step="5"></label></div>
+        <label>Shape colour<select id="own"></select></label>
         <fieldset><legend>Size (mm)</legend><div class="xyz" id="size"></div></fieldset>
         <fieldset><legend>Position (mm)</legend><div class="xyz" id="pos"></div></fieldset>
         <fieldset><legend>Turn (degrees)</legend><div class="xyz" id="rot"></div></fieldset>
-        <div class="acts"><button type="button" id="drop">Put on plate</button><button type="button" id="centre">Centre</button><button type="button" id="copy">Duplicate</button><button type="button" id="flip">Mirror</button><button type="button" id="del">Delete</button></div>
+<div class="acts"><button type="button" id="drop">Put on plate</button><button type="button" id="centre">Centre</button><button type="button" data-flip="x">Mirror X</button><button type="button" data-flip="y">Mirror Y</button><button type="button" data-flip="z">Mirror Z</button></div>
       </form>
       <div class="send3"><div class="dots" id="tints" role="group" aria-label="Print colour"></div>
-        <button class="pill full" id="openSend">Send for printing</button><button class="pill" id="save">Download print file</button></div>
+        <button class="pill full" id="openSend">Send for printing</button><div class="save3"><button class="pill" id="save">Download</button><select id="format" aria-label="File type"><option value="stl">STL</option><option value="obj">OBJ</option><option value="glb">GLB</option></select></div>
+        <details class="keys3"><summary>Keyboard shortcuts</summary><p><kbd>Ctrl</kbd> <kbd>Z</kbd> undo, <kbd>Ctrl</kbd> <kbd>D</kbd> duplicate and repeat, <kbd>Ctrl</kbd> <kbd>G</kbd> group, <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>G</kbd> ungroup, <kbd>Ctrl</kbd> <kbd>C</kbd> copy, <kbd>Ctrl</kbd> <kbd>V</kbd> paste, <kbd>D</kbd> put on plate, <kbd>F</kbd> show all, arrows move, <kbd>Delete</kbd> removes.</p></details></div>
     </aside>
   </div>
   <section class="wrap3" id="parts">
@@ -80,6 +98,7 @@
   <form id="sendForm">
     <h3 id="sendTitle">Ask for a price</h3>
     <p class="note" id="sendWhat"></p>
+    <p class="soon" id="fileNote" hidden>This design is too big for a link. We'll download the print file for you, so attach it to your message.</p>
     <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
     <div class="two" id="printBits"><label>Copies<input name="copies" type="number" min="1" max="100" value="1" required></label><label>Print colour<select name="colour" id="colour"></select></label></div>
     <label>Anything else we should know? (optional)<textarea name="notes" rows="2" maxlength="400"></textarea></label>
@@ -89,8 +108,8 @@
     <p class="err" id="sendSay" role="alert"></p>
   </form>
 </dialog>
-<script src="js/words.js?v=8"></script>
+<script src="js/words.js?v=9"></script>
 <script src="js/lang.js?v=1"></script>
-<script type="module" src="js/maker.js?v=2"></script>
+<script type="module" src="js/maker.js?v=3"></script>
 </body>
 </html>
