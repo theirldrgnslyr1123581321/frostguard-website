@@ -1,12 +1,14 @@
 (() => {
-  // ---------- SHOP: fill these in to open orders. The link can be an order form, WhatsApp or a payment page ----------
-  const SHOP = { price: "", link: "" };
+  // ---------- SHOP: add a link to open orders for that version. It can be an order form, WhatsApp or a payment page ----------
+  const ORDER = { home: "", store: "" };
 
   const $ = id => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (SHOP.price) $("price").textContent = SHOP.price;
-  if (SHOP.link) { $("order").href = SHOP.link; $("order").hidden = false; $("closed").hidden = true; }
+  document.querySelectorAll("[data-order]").forEach(a => {
+    const link = ORDER[a.dataset.order];
+    if (link) { a.href = link; a.hidden = false; a.nextElementSibling.hidden = true; }
+  });
 
   // ---------- menu, progress line, current section ----------
   const nav = $("nav"), menu = $("menuBtn");

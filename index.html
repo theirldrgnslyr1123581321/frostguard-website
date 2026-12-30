@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#problem">Skip to content</a>
@@ -143,33 +143,55 @@
 </div></section>
 <section id="shop"><div class="wrap">
   <h2>The <em>shop</em></h2>
-  <p class="lead">Get a FrostGuard for your store or your kitchen.</p>
-  <div class="grid pack">
-    <div class="card stage">
+  <p class="lead">Two versions: one for home, one for stores.</p>
+  <div class="grid versions">
+    <article class="card stage">
       <div class="view">
-      <canvas class="unit3d" data-yaw="0.5" tabindex="0" role="img" aria-label="3D model of the FrostGuard unit. Use the arrow keys to turn it."></canvas>
-      <p class="hint">Drag to turn it</p>
-      <p class="oops">The 3D model couldn't load in this browser.</p>
+        <canvas class="unit3d" data-yaw="0.5" tabindex="0" role="img" aria-label="3D model of FrostGuard Home. Use the arrow keys to turn it."></canvas>
+        <p class="hint">Drag to turn it</p>
+        <p class="oops">The 3D model couldn't load in this browser.</p>
       </div>
-    </div>
-    <div class="card offer">
-      <h3>FrostGuard unit</h3>
-      <p id="price" class="price">Price coming soon</p>
-      <ul>
-        <li>Watches one fridge door and one freezer door</li>
-        <li>Alarm, screens and keypad in one case</li>
-        <li>Alerts on Android and iPhone</li>
-        <li>Store mode and home mode</li>
-      </ul>
-      <a id="order" class="pill" hidden>Order now</a>
-      <p id="closed" class="note">Orders aren't open yet. FrostGuard is still a prototype.</p>
-    </div>
+      <div class="offer">
+        <h3>FrostGuard Home</h3>
+        <p class="price">₹5,200</p>
+        <p>For a kitchen fridge and freezer.</p>
+        <ul>
+          <li>Comes set up with the Home firmware</li>
+          <li>Starts at 30 seconds for the fridge and 20 for the freezer</li>
+          <li>Quiet hours silence the buzzer at night, unless a door is left open for 5 minutes</li>
+          <li>Shopping list with everyday kitchen items</li>
+        </ul>
+        <a class="pill" data-order="home" hidden>Order Home</a>
+        <p class="note">Orders aren't open yet.</p>
+      </div>
+    </article>
+    <article class="card stage">
+      <div class="view">
+        <canvas class="unit3d" data-yaw="-0.5" tabindex="0" role="img" aria-label="3D model of FrostGuard Store. Use the arrow keys to turn it."></canvas>
+        <p class="hint">Drag to turn it</p>
+        <p class="oops">The 3D model couldn't load in this browser.</p>
+      </div>
+      <div class="offer">
+        <h3>FrostGuard Store</h3>
+        <p class="price">₹6,000</p>
+        <p>For a shop's fridge and freezer.</p>
+        <ul>
+          <li>Comes set up with the Store firmware</li>
+          <li>Starts at 20 seconds for the fridge and 15 for the freezer</li>
+          <li>Phone alert when a door is opened after closing time, and the buzzer works at all hours</li>
+          <li>Restock list with items shops sell</li>
+        </ul>
+        <a class="pill" data-order="store" hidden>Order Store</a>
+        <p class="note">Orders aren't open yet.</p>
+      </div>
+    </article>
   </div>
+  <p class="note both">Both have the same case, screens, keypad, LED matrix and phone app. FrostGuard is still a prototype.</p>
 </div></section>
 </main>
 
 <footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><span>© 2026 FrostGuard</span></div></footer>
-<script src="js/main.js"></script>
-<script src="js/viewer.js"></script>
+<script src="js/main.js?v=2"></script>
+<script src="js/viewer.js?v=2"></script>
 </body>
 </html>

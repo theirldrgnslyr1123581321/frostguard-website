@@ -116,8 +116,9 @@ h3{font:400 30px/1.2 var(--big);text-transform:uppercase;letter-spacing:.01em}
 .parts{display:grid;gap:14px;align-content:stretch}
 .parts .card{padding:24px 28px}
 
-.offer{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px}
-.offer h3{font-size:clamp(40px,4.6vw,58px)}.offer .price{font-size:24px;font-weight:700;color:var(--ink)}
+.offer{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:4px 32px 34px}
+.versions{grid-template-columns:1fr 1fr}.versions .view{flex:none;height:400px}.both{margin-top:18px}
+.offer h3{font-size:clamp(40px,4.6vw,58px)}.offer .price{font-size:32px;line-height:1.1;font-weight:700;color:var(--ink)}
 .offer ul{display:grid;gap:10px;color:var(--mute)}.offer li{padding-left:20px;position:relative}
 .offer li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--hot)}
 .offer a{text-decoration:none}.offer .note{margin:0}[hidden]{display:none!important}
@@ -136,9 +137,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 }
 @media (max-width:760px){
   main section{padding-top:64px}
-  .problem,.pack,.demo,.feats{grid-template-columns:minmax(0,1fr)}
+  .problem,.pack,.demo,.feats,.versions{grid-template-columns:minmax(0,1fr)}
   .problem .main{grid-row:auto}
-  .stage{min-height:560px}.view{min-height:340px}.steps{min-height:164px}
+  .stage{min-height:560px}.view{min-height:340px}.versions .view{height:340px}.offer{padding:4px 24px 28px}.steps{min-height:164px}
   .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 10px}
   .shots figure{flex:0 0 74%;scroll-snap-align:center}
   .rows li{grid-template-columns:1fr;gap:6px;padding:20px 4px}.rows p{grid-column:1}
