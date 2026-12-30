@@ -647,7 +647,11 @@ window.fgWords = {
   "It could tip over while printing. Turn it, or make the bottom wider.": "प्रिंट होते समय यह गिर सकता है। इसे घुमाएँ या नीचे का हिस्सा चौड़ा करें।",
   "Some walls are thinner than 0.8 mm and could break or not print. Make them thicker.": "कुछ दीवारें 0.8 mm से पतली हैं और टूट सकती हैं या प्रिंट नहीं होंगी। उन्हें मोटा करें।",
   "Some parts lean out over nothing, so we'd print them with supports. They leave small marks.": "कुछ हिस्सों के नीचे सहारा नहीं है, इसलिए हम उन्हें सपोर्ट के साथ प्रिंट करेंगे। इससे छोटे निशान रह जाते हैं।",
-  "There's a closed space inside. We can't put supports in there, so its roof could sag.": "अंदर एक बंद जगह है। हम वहाँ सपोर्ट नहीं लगा सकते, इसलिए उसकी छत झुक सकती है।"
+  "There's a closed space inside. We can't put supports in there, so its roof could sag.": "अंदर एक बंद जगह है। हम वहाँ सपोर्ट नहीं लगा सकते, इसलिए उसकी छत झुक सकती है।",
+  "OLED screen, 1.4 inch": "OLED स्क्रीन, 1.4 इंच",
+  "Bright and easy to read": "चमकदार और पढ़ने में आसान",
+  "Screen, 3.5 inch": "स्क्रीन, 3.5 इंच",
+  "Bigger, for menus and pictures": "बड़ी, मेन्यू और तस्वीरों के लिए"
  },
  "gu": {
   "FrostGuard | Fridge and freezer door alarm": "FrostGuard | ફ્રિજ અને ફ્રીઝરના દરવાજાનું એલાર્મ",
@@ -1296,6 +1300,10 @@ window.fgWords = {
   "It could tip over while printing. Turn it, or make the bottom wider.": "પ્રિન્ટ થતી વખતે તે પડી શકે છે. તેને ફેરવો અથવા નીચેનો ભાગ પહોળો કરો.",
   "Some walls are thinner than 0.8 mm and could break or not print. Make them thicker.": "કેટલીક દીવાલો 0.8 mm થી પાતળી છે અને તૂટી શકે છે અથવા પ્રિન્ટ નહીં થાય. તેમને જાડી કરો.",
   "Some parts lean out over nothing, so we'd print them with supports. They leave small marks.": "કેટલાક ભાગની નીચે ટેકો નથી, તેથી અમે તેમને સપોર્ટ સાથે પ્રિન્ટ કરીશું. તેનાથી નાનાં નિશાન રહે છે.",
-  "There's a closed space inside. We can't put supports in there, so its roof could sag.": "અંદર એક બંધ જગ્યા છે. અમે ત્યાં સપોર્ટ મૂકી શકતા નથી, તેથી તેની છત નમી શકે છે."
+  "There's a closed space inside. We can't put supports in there, so its roof could sag.": "અંદર એક બંધ જગ્યા છે. અમે ત્યાં સપોર્ટ મૂકી શકતા નથી, તેથી તેની છત નમી શકે છે.",
+  "OLED screen, 1.4 inch": "OLED સ્ક્રીન, 1.4 ઇંચ",
+  "Bright and easy to read": "તેજસ્વી અને વાંચવામાં સરળ",
+  "Screen, 3.5 inch": "સ્ક્રીન, 3.5 ઇંચ",
+  "Bigger, for menus and pictures": "મોટી, મેનુ અને ચિત્રો માટે"
  }
 };
