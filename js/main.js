@@ -44,6 +44,21 @@
     };
   }
 
+  // ---------- the two apps ----------
+  // Each app opens with the visitor's own Device ID, so it connects straight to their unit.
+  const APPS = { home: ["FrostGuard Home", "index.html"], store: ["FrostGuard Store", "store.html"] };
+  const appBox = $("openApp");
+  if (appBox) {
+    const form = appBox.querySelector("form"), id = form.elements.id;
+    document.querySelectorAll("button[data-app]").forEach(b => b.onclick = () => {
+      const [name, page] = APPS[b.dataset.app];
+      $("appTitle").textContent = name; form.action = "https://theirldrgnslyr1123581321.github.io/fridge-os/" + page; appBox.showModal();
+    });
+    id.oninput = () => id.setCustomValidity(id.value.trim().length < 3 ? "Enter the Device ID from your FrostGuard" : "");
+    form.onsubmit = () => { id.value = id.value.trim(); setTimeout(() => appBox.close()); };
+    appBox.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => appBox.close()));
+  }
+
   // ---------- menu, progress line, current section ----------
   const nav = $("nav"), menu = $("menuBtn");
   const setMenu = open => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };

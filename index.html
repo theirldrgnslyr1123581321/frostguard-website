@@ -6,12 +6,20 @@
 <title>FrostGuard | Fridge and freezer door alarm</title>
 <meta name="description" content="FrostGuard times your fridge and freezer doors, sounds an alarm when one is left open, and sends the alert to your phone.">
 <meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://theirldrgnslyr1123581321.github.io/frostguard-website/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theirldrgnslyr1123581321.github.io/frostguard-website/">
+<meta property="og:title" content="FrostGuard | Fridge and freezer door alarm">
+<meta property="og:description" content="An alarm when a fridge or freezer door is left open, and an alert on your phone.">
+<meta property="og:image" content="https://theirldrgnslyr1123581321.github.io/frostguard-website/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#problem">Skip to content</a>
@@ -19,13 +27,17 @@
   <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a>
   <button id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
   <div class="links" id="links">
-    <a href="#problem">Problem</a><a href="#alarm">Alarm</a><a href="#process">Process</a><a href="#app">App</a><a href="#features">Features</a><a href="#packaging">Packaging</a><a href="#shop">Shop</a><a href="guide.html">Guide</a>
+    <a href="#problem">Problem</a><a href="#alarm">Alarm</a><a href="#process">Process</a><a href="#app">App</a><a href="#features">Features</a><a href="#packaging">Packaging</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="guide.html">Guide</a>
   </div>
   <div id="progress"></div>
 </nav>
 
 <header class="hero" id="top">
   <h1 class="word" id="word" aria-label="FrostGuard"><span class="out" aria-hidden="true"><span>FROST</span><span>GUARD</span></span><span class="lit" aria-hidden="true"><span>FROST</span><span>GUARD</span></span></h1>
+  <div class="pitch">
+    <p>Know when a fridge or freezer door is left open.</p>
+    <div class="btnrow"><a class="pill full" href="#shop">Order FrostGuard</a><a class="pill" href="#apps">Open the app</a></div>
+  </div>
   <div class="strip"><span>Fridge and freezer door alarm</span><span><b>Alarm on site</b> · alert on your phone</span><span>Prototype 2026</span></div>
 </header>
 
@@ -101,6 +113,11 @@
     <figure><img src="img/app-kitchen.webp" width="780" height="1688" loading="lazy" alt="Shopping list with milk, butter and paneer"><figcaption><b>Lists</b>Shared with the unit's screen.</figcaption></figure>
     <figure><img src="img/app-stats.webp" width="780" height="1688" loading="lazy" alt="Weekly report with opens, time open, alarms and average score"><figcaption><b>Reports</b>This week against last week.</figcaption></figure>
   </div>
+  <div class="grid apps" id="apps">
+    <div class="card"><img src="img/icon-192.png" alt="" width="64" height="64" loading="lazy"><div><h3>FrostGuard Home</h3><p>For FrostGuard for Homes. Shopping list, food expiry and quiet hours.</p><button class="pill full" data-app="home">Open the Home app</button></div></div>
+    <div class="card"><img src="img/store-192.png" alt="" width="64" height="64" loading="lazy"><div><h3>FrostGuard Store</h3><p>For FrostGuard for Stores. Restock list, stock expiry and alerts after closing time.</p><button class="pill full" data-app="store">Open the Store app</button></div></div>
+  </div>
+  <p class="note">Both apps open in your browser on iPhone, Android or a computer. You need the Device ID from your FrostGuard.</p>
 </div></section>
 
 <section id="features"><div class="wrap">
@@ -172,7 +189,7 @@
           <li>Quiet hours silence the buzzer at night, unless a door is left open for 5 minutes</li>
           <li>Shopping list with everyday kitchen items</li>
         </ul>
-        <button class="pill" data-order="home">Order for home</button>
+        <button class="pill full" data-order="home">Order for home</button>
         <p class="note">Orders are open.</p>
       </div>
     </article>
@@ -205,17 +222,53 @@
           <li>Phone alert when a door is opened after closing time, and the buzzer works at all hours</li>
           <li>Restock list with items shops sell</li>
         </ul>
-        <button class="pill" data-order="store">Order for store</button>
+        <button class="pill full" data-order="store">Order for store</button>
         <p class="note">Orders are open.</p>
       </div>
     </article>
   </div>
+  <h3 class="mid">Which one is for you?</h3>
+  <table class="compare"><thead><tr><td></td><th scope="col">Homes</th><th scope="col">Stores</th></tr></thead><tbody>
+    <tr><th scope="row">Second screen</th><td data-for="Homes">Small status screen</td><td data-for="Stores">Large touch screen</td></tr>
+    <tr><th scope="row">Alarm starts after</th><td data-for="Homes">30 seconds for the fridge, 20 for the freezer</td><td data-for="Stores">45 seconds for the fridge, 30 for the freezer</td></tr>
+    <tr><th scope="row">At night</th><td data-for="Homes">Quiet hours silence the buzzer, unless a door is left open for 5 minutes</td><td data-for="Stores">Buzzer works at all hours, with a phone alert if a door opens after closing time</td></tr>
+    <tr><th scope="row">List</th><td data-for="Homes">Shopping list</td><td data-for="Stores">Restock list</td></tr>
+    <tr><th scope="row">App</th><td data-for="Homes">FrostGuard Home</td><td data-for="Stores">FrostGuard Store</td></tr>
+    <tr><th scope="row">Status</th><td data-for="Homes">Prototype</td><td data-for="Stores">New design, still being made</td></tr>
+    <tr><th scope="row">Price</th><td data-for="Homes">₹5,200</td><td data-for="Stores">₹6,000</td></tr>
+  </tbody></table>
+  <p class="note">You can change the alarm times on both.</p>
   <p class="note both">Both have a main screen, keypad, LED matrix and phone app. FrostGuard is still a prototype. New here? See the <a href="guide.html">setup guide</a>.</p>
+</div></section>
+<section id="faq"><div class="wrap">
+  <h2>Common <em>questions</em></h2>
+  <div class="faq">
+    <details><summary>Does it work without internet?</summary><p>Yes. The timer, buzzer and screens run on the unit itself. WiFi is only needed for the app and phone alerts.</p></details>
+    <details><summary>What WiFi do I need?</summary><p>A 2.4 GHz network or phone hotspot. FrostGuard can't use 5 GHz.</p></details>
+    <details><summary>Does it work with an iPhone?</summary><p>Yes. The app opens in your browser, and alerts come through the free ntfy app.</p></details>
+    <details><summary>Does it measure temperature?</summary><p>No. It detects whether each door is open and for how long.</p></details>
+    <details><summary>Can I choose the colour?</summary><p>Yes. Pick from ten colours in the shop and see it on the 3D model before you order.</p></details>
+    <details><summary>How do I pay?</summary><p>You don't pay on this site. Send your order and we'll contact you to confirm it.</p></details>
+    <details><summary>Is the Stores version ready?</summary><p>Not yet. The touch screen design is still being made. You can send an order request now, and it may look or work differently when it's finished.</p></details>
+    <details><summary>How do I set it up?</summary><p>Follow the <a href="guide.html">setup guide</a>. It covers the door sensors, WiFi, app and phone alerts.</p></details>
+  </div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><span>© 2026 FrostGuard</span></div></footer>
-<dialog id="order" aria-labelledby="orderTitle">
+<footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><div class="foot"><a href="#shop">Shop</a><button data-app="home">Home app</button><button data-app="store">Store app</button><a href="guide.html">Setup guide</a><a href="#faq">FAQ</a></div><span>© 2026 FrostGuard</span></div></footer>
+<dialog id="openApp" class="dlg" aria-labelledby="appTitle">
+  <button class="shut" data-close aria-label="Close">&times;</button>
+  <form method="get" target="_blank" rel="noopener">
+    <h3 id="appTitle"></h3>
+    <p>Type your Device ID and the app will open already connected to your FrostGuard.</p>
+    <label>Device ID<input name="id" required minlength="3" maxlength="31" placeholder="sfos-......" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+    <p class="note">To find it, press <kbd>D</kbd> then <kbd>9</kbd> on your FrostGuard. Keep it private: anyone who has it can see and control your unit.</p>
+    <button class="pill full">Open the app</button>
+    <p class="note">No FrostGuard yet? <a href="#shop" data-close>Try one in the shop</a>.</p>
+  </form>
+</dialog>
+
+<dialog id="order" class="dlg" aria-labelledby="orderTitle">
   <button class="shut" data-close aria-label="Close">&times;</button>
   <form>
     <h3 id="orderTitle"></h3>
@@ -236,7 +289,7 @@
     <label>Anything else we should know? (optional)<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
     <p class="total">Total <b id="orderTotal"></b></p>
     <p class="note">No payment now. We'll contact you to confirm your order. Your answers are sent to the FrostGuard team through Google Forms.</p>
-    <button class="pill" id="orderSend">Send order</button>
+    <button class="pill full" id="orderSend">Send order</button>
     <p class="err" id="orderSay" role="alert"></p>
   </form>
   <div id="orderDone" tabindex="-1" hidden>
@@ -246,7 +299,7 @@
   </div>
 </dialog>
 
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=8"></script>
 <script src="js/viewer.js?v=5"></script>
 </body>
 </html>
