@@ -2,10 +2,11 @@
   // ---------- SHOP: where each order goes ----------
   // Orders are typed on this site and sent to these Google Forms, which fill the two orders sheets.
   // The numbers are the forms' own question IDs. If a question is deleted, added or made required in Google Forms, update this too.
+  // price = rupees for one unit, care = rupees a month for each unit on the FrostGuard Care plan.
   const ORDER = {
-    home: { title: "FrostGuard for Homes", price: 5200, form: "1FAIpQLSc4DYhaByHdVAAYeIc-lwBWHVQ6PGzcCxyqwFFHfEpviHDQEw",
+    home: { title: "FrostGuard for Homes", price: 5200, care: 199, form: "1FAIpQLSc4DYhaByHdVAAYeIc-lwBWHVQ6PGzcCxyqwFFHfEpviHDQEw",
       ask: { name: 1528704812, phone: 947756620, email: 584465497, units: 1088549450, colour: 1151115766, address: 78435670, city: 113905201, pin: 245254385, notes: 719251053 } },
-    store: { title: "FrostGuard for Stores", price: 6000, form: "1FAIpQLSeyg7G0wSvELljS26WhmufJnVchdjSrirzYv_46vxW7Zip_8w",
+    store: { title: "FrostGuard for Stores", price: 6000, care: 299, form: "1FAIpQLSeyg7G0wSvELljS26WhmufJnVchdjSrirzYv_46vxW7Zip_8w",
       ask: { store: 1811738998, name: 1436074635, phone: 163328720, email: 1023300582, units: 1305012520, colour: 1952482797, address: 1181073900, city: 890073766, pin: 894202870, notes: 649095662 } }
   };
 
@@ -16,11 +17,10 @@
   if (box) {
     const form = box.querySelector("form"), field = form.elements, send = $("orderSend"), say = $("orderSay");
     let kind = "home", busy = false;
-    const CARE = 199;                                                // rupees a month for each unit
     const total = () => {
       const n = field.units.valueAsNumber, units = n >= 1 && n <= 50 ? Math.floor(n) : 1, rupees = x => "₹" + x.toLocaleString("en-IN");
       $("orderTotal").textContent = rupees(ORDER[kind].price * units);
-      $("careTotal").textContent = rupees(CARE * units); $("careLine").hidden = !field.care.checked;
+      $("careTotal").textContent = rupees(ORDER[kind].care * units); $("careLine").hidden = !field.care.checked;
     };
     document.querySelectorAll("[data-order]").forEach(b => b.onclick = () => {
       const store = b.dataset.order === "store";
@@ -28,7 +28,7 @@
       box.querySelectorAll("[data-store]").forEach(e => e.hidden = !store);
       field.store.disabled = !store;
       $("askName").textContent = T(store ? "Contact person" : "Full name"); $("askAddress").textContent = T(store ? "Store address" : "Delivery address");
-      field.care.checked = "care" in b.dataset;
+      field.care.checked = "care" in b.dataset; $("careAsk").textContent = T(`Add FrostGuard Care, ₹${ORDER[kind].care} a month for each unit`);
       const stage = b.closest(".stage") || document.querySelector(`.stage [data-order=${kind}]`).closest(".stage");
       field.colour.value = stage.querySelector("[data-tint][aria-pressed=true]").dataset.name;   // the colour they picked on the model
       form.hidden = false; $("orderDone").hidden = true; say.textContent = ""; total(); box.showModal();
@@ -42,7 +42,7 @@
       const { ask, form: id } = ORDER[kind], body = new URLSearchParams();
       for (const k in ask) if (field[k].value) body.append("entry." + ask[k], field[k].value);
       // the Google Forms have no question for the plan, so it goes at the start of the notes
-      if (field.care.checked) body.set("entry." + ask.notes, `[FrostGuard Care: YES, ₹${CARE}/month per unit] ${field.notes.value}`.trim());
+      if (field.care.checked) body.set("entry." + ask.notes, `[FrostGuard Care: YES, ₹${ORDER[kind].care}/month per unit] ${field.notes.value}`.trim());
       busy = send.disabled = true; send.textContent = T("Sending..."); say.textContent = "";
       try {
         // Google doesn't let a website read its reply, so this can only tell that the order left, not that it was saved

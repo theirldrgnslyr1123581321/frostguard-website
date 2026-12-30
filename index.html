@@ -292,7 +292,8 @@
   <div class="card care" id="care">
     <div class="offer">
       <h3>FrostGuard Care</h3>
-      <p class="price">₹199 <small>a month for each unit</small></p>
+      <p class="price">₹199 <small>a month for each Homes unit</small></p>
+      <p class="price">₹299 <small>a month for each Stores unit</small></p>
       <p>An optional plan for either version. The alarm, app and phone alerts work without it.</p>
       <div class="btnrow"><button class="pill full" data-order="home" data-care>Order for home with Care</button><button class="pill" data-order="store" data-care>Order for store with Care</button></div>
       <p class="note">Already have a FrostGuard? Call us to add Care.</p>
@@ -364,7 +365,7 @@
       <label>PIN code<input name="pin" required pattern="[1-9][0-9]{5}" title="Enter a 6-digit PIN code" maxlength="6" inputmode="numeric" autocomplete="postal-code"></label>
     </div>
     <label>Anything else we should know? (optional)<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
-    <label class="check"><input type="checkbox" name="care"><span>Add FrostGuard Care, ₹199 a month for each unit</span></label>
+    <label class="check"><input type="checkbox" name="care"><span id="careAsk">Add FrostGuard Care, ₹199 a month for each unit</span></label>
     <p class="total">Total <b id="orderTotal"></b></p>
     <p class="total" id="careLine" hidden><span>FrostGuard Care, each month</span> <b id="careTotal"></b></p>
     <p class="note">No payment now. We'll contact you to confirm your order. Your answers are sent to the FrostGuard team through Google Forms.</p>
@@ -378,9 +379,9 @@
   </div>
 </dialog>
 
-<script src="js/words.js?v=3"></script>
+<script src="js/words.js?v=4"></script>
 <script src="js/lang.js?v=1"></script>
-<script src="js/main.js?v=10"></script>
+<script src="js/main.js?v=11"></script>
 <script src="js/viewer.js?v=6"></script>
 <script src="js/demo.js?v=1"></script>
 </body>
