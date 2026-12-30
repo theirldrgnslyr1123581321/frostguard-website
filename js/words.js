@@ -602,7 +602,18 @@ window.fgWords = {
   "Use an STL, GLB, OBJ or SVG file.": "STL, GLB, OBJ या SVG फ़ाइल लें।",
   "This file has gaps in its surface, so it can't be edited here. Send it to 77108 07348 on WhatsApp and we'll check it.": "इस फ़ाइल की सतह में गैप हैं, इसलिए इसे यहाँ बदला नहीं जा सकता। इसे WhatsApp पर 77108 07348 पर भेजें, हम जाँच लेंगे।",
   "We couldn't read that file. Try saving it again as STL.": "हम यह फ़ाइल नहीं पढ़ पाए। इसे फिर से STL में सेव करके देखें।",
-  "Add your own STL, GLB or OBJ file": "अपनी STL, GLB या OBJ फ़ाइल जोड़ें"
+  "Add your own STL, GLB or OBJ file": "अपनी STL, GLB या OBJ फ़ाइल जोड़ें",
+  "Inside": "अंदर",
+  "Filled": "भरा हुआ",
+  "Hollow, open top": "खोखला, ऊपर से खुला",
+  "Hollow, open bottom": "खोखला, नीचे से खुला",
+  "Hollow, open both ends": "खोखला, दोनों तरफ़ से खुला",
+  "Hollow, closed": "खोखला, बंद",
+  "Wall thickness (mm)": "दीवार की मोटाई (mm)",
+  "See inside": "अंदर देखें",
+  "The wall is too thick, so there is no space inside. Try a thinner wall or a bigger shape.": "दीवार बहुत मोटी है, इसलिए अंदर जगह नहीं बची। पतली दीवार या बड़ा आकार लें।",
+  "Make any shape hollow and choose the wall thickness": "किसी भी आकार को खोखला करें और दीवार की मोटाई चुनें",
+  "There is no flat end to open there, so it stays closed. Cut it open with a hole.": "वहाँ खोलने के लिए सपाट सिरा नहीं है, इसलिए यह बंद रहेगा। इसे छेद से काटकर खोलें।"
  },
  "gu": {
   "FrostGuard | Fridge and freezer door alarm": "FrostGuard | ફ્રિજ અને ફ્રીઝરના દરવાજાનું એલાર્મ",
@@ -1206,6 +1217,17 @@ window.fgWords = {
   "Use an STL, GLB, OBJ or SVG file.": "STL, GLB, OBJ કે SVG ફાઇલ લો.",
   "This file has gaps in its surface, so it can't be edited here. Send it to 77108 07348 on WhatsApp and we'll check it.": "આ ફાઇલની સપાટીમાં ગેપ છે, તેથી તેને અહીં બદલી શકાતી નથી. તેને WhatsApp પર 77108 07348 પર મોકલો, અમે તપાસીશું.",
   "We couldn't read that file. Try saving it again as STL.": "અમે આ ફાઇલ વાંચી શક્યા નહીં. તેને ફરીથી STL માં સેવ કરી જુઓ.",
-  "Add your own STL, GLB or OBJ file": "તમારી પોતાની STL, GLB કે OBJ ફાઇલ ઉમેરો"
+  "Add your own STL, GLB or OBJ file": "તમારી પોતાની STL, GLB કે OBJ ફાઇલ ઉમેરો",
+  "Inside": "અંદર",
+  "Filled": "ભરેલું",
+  "Hollow, open top": "પોલું, ઉપરથી ખુલ્લું",
+  "Hollow, open bottom": "પોલું, નીચેથી ખુલ્લું",
+  "Hollow, open both ends": "પોલું, બંને બાજુથી ખુલ્લું",
+  "Hollow, closed": "પોલું, બંધ",
+  "Wall thickness (mm)": "દીવાલની જાડાઈ (mm)",
+  "See inside": "અંદર જુઓ",
+  "The wall is too thick, so there is no space inside. Try a thinner wall or a bigger shape.": "દીવાલ ખૂબ જાડી છે, તેથી અંદર જગ્યા બચી નથી. પાતળી દીવાલ કે મોટો આકાર લો.",
+  "Make any shape hollow and choose the wall thickness": "કોઈપણ આકારને પોલો બનાવો અને દીવાલની જાડાઈ પસંદ કરો",
+  "There is no flat end to open there, so it stays closed. Cut it open with a hole.": "ત્યાં ખોલવા માટે સપાટ છેડો નથી, તેથી તે બંધ રહેશે. તેને કાણાથી કાપીને ખોલો."
  }
 };

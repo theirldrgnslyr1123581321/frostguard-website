@@ -30,6 +30,7 @@ const STARTS = [
 ];
 
 // ---------- the design: a list of shapes, millimetres, z is up ----------
+// e hollow (1 open top, 2 open bottom, 3 both, 4 closed), u wall when hollow
 // t kind, s size, p position, r turn, h hole, m mirrored, v hidden, l locked, q own colour, k shapes inside a group, id added file
 let parts = [], sel = [], tint = 0, undo = [], redo = [], saved = "[]", clip = null, lastCopy = null;
 const files = new Map();                                             // id -> { v, t } triangles of added files
@@ -37,6 +38,9 @@ const clamp = (v, a, b, d) => { v = +v; return Number.isFinite(v) ? Math.min(b, 
 const r2 = v => Math.round(v * 100) / 100 || 0, r4 = v => Math.round(v * 1e4) / 1e4 || 0;
 const count = l => l.reduce((n, a) => n + (a.k ? count(a.k) : 1), 0), only = () => sel.length === 1 ? parts[sel[0]] : null;
 const hasFile = l => l.some(a => a.t === "mesh" || (a.k && hasFile(a.k)));
+const FLAT = ["box", "round", "cyl", "prism", "star", "heart", "gear", "arrow", "plus", "draw", "text"];
+// ways a shape can be hollow: a cone has no flat top to open, a ball has no flat side at all
+const ways = t => t === "tube" ? [] : ["ball", "ring"].includes(t) ? [4] : ["cone", "pyr", "roof", "wedge", "dome"].includes(t) ? [2, 4] : [1, 2, 3, 4];
 const TWIST = ["prism", "star", "heart", "gear", "arrow", "plus", "draw"];
 // a design can come from a link, so every value is checked
 function clean(list, depth = 0, left = { n: LIMIT }) {
@@ -50,6 +54,7 @@ function clean(list, depth = 0, left = { n: LIMIT }) {
     const def = group || mesh ? [20, 20, 20] : KINDS[a.t][1], three = (v, lo, hi, d) => [0, 1, 2].map(i => r4(clamp(Array.isArray(v) ? v[i] : d[i], lo, hi, d[i])));
     const o = { t: a.t, s: three(a.s, .1, 600, def), p: three(a.p, -1000, 1000, [0, 0, 0]), r: three(a.r, -360, 360, [0, 0, 0]) };
     for (const f of ["h", "m", "v", "l"]) if (a[f]) o[f] = 1;
+    if (ways(a.t).includes(a.e)) { o.e = a.e; o.u = r2(clamp(a.u, .8, 100, 2)); }
     if (Number.isInteger(a.q) && a.q >= 0 && a.q < TINTS.length) o.q = a.q;
     if (group) { o.k = clean(a.k, depth + 1, left); if (!o.k.length) continue; out.push(o); continue; }
     left.n--;
@@ -103,11 +108,48 @@ function raw(a) {
     default: return k(M.cube([1, 1, 1]));
   }
 }
+// ---------- hollow shapes: the space inside, w mm from every wall ----------
+const spaces = new Map(); let thick = false, shut = false;
+function space(a, m) {
+  const key = JSON.stringify({ ...a, p: 0, r: 0, h: 0, v: 0, l: 0, q: 0, m: 0 });
+  if (!spaces.has(key)) { if (spaces.size > 40) { spaces.forEach(x => x.delete()); spaces.clear(); } shut = false; const s = carve(a, m).translate([0, 0, 0]); s.shut = shut; spaces.set(key, s); }
+  return spaces.get(key);
+}
+function carve(a, m) {
+  let up = a.e === 1 || a.e === 3, low = a.e === 2 || a.e === 3;
+  const w = a.u, h = a.s[2], z0 = -h / 2 + (low ? 0 : w), z1 = h / 2 - (up ? 0 : w);
+  const slab = (c, from, to) => k(k(c.extrude(to - from)).translate([0, 0, from])), inset = c => k(c.offset(-w, "Round", 2, 32)), none = k(M.cube([0, 0, 0]));
+  if (z1 - z0 < .05) return none;
+  if (FLAT.includes(a.t) && !a.tw && !a.tp) return slab(inset(k(m.slice(0))), z0 - (low ? 1 : 0), z1 + (up ? 1 : 0));
+  if (a.t === "ball" || a.t === "dome") {
+    const dome = a.t === "dome", r = [a.s[0] / 2 - w, a.s[1] / 2 - w, (dome ? h : h / 2) - w]; if (Math.min(...r) < .05) return none;
+    const b = k(k(k(M.sphere(1, 64)).scale(r)).translate([0, 0, dome ? -h / 2 : 0])); return dome ? k(b.trimByPlane([0, 0, 1], z0 - (low ? 1 : 0))) : b;
+  }
+  if (ways(a.t).length === 2) {                                       // flat-sided shapes: move every face inwards
+    const g = m.getMesh(), n = g.numProp, v = g.vertProperties, t = g.triVerts, seen = new Set(); let out = low ? k(M.union([m, slab(k(m.slice(-h / 2 + 1e-3)), -h / 2 - 1, -h / 2 + 1e-3)])) : m;
+    for (let i = 0; i < t.length; i += 3) {
+      const [A, B, C] = [0, 1, 2].map(j => new THREE.Vector3(v[t[i + j] * n], v[t[i + j] * n + 1], v[t[i + j] * n + 2])), f = B.sub(A).cross(C.sub(A)); if (f.length() < 1e-7) continue; f.normalize();
+      const d = f.dot(A), id = [...f.toArray(), d].map(x => x.toFixed(3)).join(); if (seen.has(id) || (low && f.z < -.999)) continue; seen.add(id);
+      out = k(out.trimByPlane(f.toArray().map(x => -x), w - d)); if (out.isEmpty()) break;
+    }
+    return out;
+  }
+  // anything else (files, groups, twisted shapes): thin layers, each inset from the layers within one wall above and below
+  const N = Math.min(90, Math.max(12, Math.ceil(h / .3))), dz = h / N, reach = Math.ceil(w / dz - 1e-6), cut = Array.from({ length: N }, (_, i) => k(m.slice(-h / 2 + (i + .5) * dz))), out = [];
+  const tiny = c => { c = inset(c); if (c.isEmpty()) return true; const b = c.bounds(); return Math.min(b.max[0] - b.min[0], b.max[1] - b.min[1]) < 2; };   // a rounded end leaves only a pinhole, so keep it closed
+  if (up && tiny(cut[N - 1])) { up = false; shut = true; } if (low && tiny(cut[0])) { low = false; shut = true; }
+  for (let i = low ? 0 : reach; i < (up ? N : N - reach); i++) {
+    let c = cut[i]; for (let j = Math.max(0, i - reach); j <= Math.min(N - 1, i + reach); j++) if (j !== i) c = k(c.intersect(cut[j]));
+    c = inset(c); if (c.isEmpty()) continue; const z = -h / 2 + i * dz; out.push(slab(c, z - (i ? 0 : 1), z + dz + (i < N - 1 ? .01 : 1)));
+  }
+  return out.length ? k(M.union(out)) : none;
+}
 // every shape is made exactly as big as its size says, with its middle at 0
 function base(a, colour) {
   const m = raw(a), b = m.boundingBox(), z = [0, 1, 2].map(i => b.max[i] - b.min[i]);
   if (m.isEmpty() || !z.every(v => v > 1e-6 && Number.isFinite(v))) throw Error("empty shape");
   let out = k(k(m.translate([0, 1, 2].map(i => -(b.max[i] + b.min[i]) / 2))).scale(z.map((v, i) => a.s[i] / v)));
+  if (a.e) { const s = space(a, out); if (s.isEmpty()) thick = true; else { sealed ||= s.shut; out = k(out.subtract(s)); } }
   if (a.m) out = k(out.mirror([1, 0, 0]));
   if (a.t !== "group") { out = k(out.asOriginal()); owner.set(out.originalID(), a.h ? colour : colour ?? a.q); }
   return out;
@@ -135,7 +177,7 @@ function geometry(m, finish = true) {
   for (let r = 0; r < id.length; r++) { x.set(TINTS[owner.get(id[r]) ?? tint][1]); for (let i = run[r]; i < run[r + 1]; i++) c.set([x.r, x.g, x.b], i * 3); }
   out.setAttribute("color", new THREE.BufferAttribute(c, 3)); return out;
 }
-const pieces = m => { const l = m.decompose(), n = l.length; l.forEach(x => x.delete()); return n; };
+const pieces = m => { const l = m.decompose(), n = l.filter(x => x.volume() > 0).length; l.forEach(x => x.delete()); return n; };
 
 // ---------- the 3D view ----------
 const canvas = $("view"), stage = canvas.parentElement;
@@ -150,6 +192,7 @@ for (const c of [deep, level]) { const sun = new THREE.DirectionalLight(0xffffff
 level.userData.sun.visible = false;
 const floor = new THREE.Group(), grid = new THREE.GridHelper(MAX, 25, 0xffa23e, 0x44443e); grid.rotation.x = Math.PI / 2; grid.position.z = -.05; floor.add(grid); scene.add(floor);
 const result = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ roughness: .55, metalness: .02, vertexColors: true })); scene.add(result);
+const half = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0); gl.localClippingEnabled = true;   // cuts the view in half to see inside
 const holeSkin = new THREE.MeshBasicMaterial({ color: 0xffa23e, transparent: true, opacity: .2, depthWrite: false }), ghost = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false });
 const line = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .8 });
 const group = new THREE.Group(), pivot = new THREE.Object3D(); scene.add(group, pivot, grip.getHelper()); grip.setSize(.85);
@@ -158,7 +201,7 @@ orbit.addEventListener("change", paint); grip.addEventListener("change", paint);
 function lens() { const a = stage.clientWidth / stage.clientHeight || 1, h = level.userData.h || 100; deep.aspect = a; deep.updateProjectionMatrix(); Object.assign(level, { left: -h * a, right: h * a, top: h, bottom: -h }); level.updateProjectionMatrix(); }
 new ResizeObserver(() => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; gl.setPixelRatio(Math.min(2, devicePixelRatio)); gl.setSize(w, h, false); lens(); paint(); }).observe(stage);
 
-let info = null;                                                       // size and pieces of the finished part
+let sealed = false, info = null;                                                       // size and pieces of the finished part
 const forms = new Map();                                               // shape geometry kept between redraws
 function skin(a) {
   const key = JSON.stringify({ ...a, p: 0, r: 0, h: 0, v: 0, l: 0, q: 0 });
@@ -166,11 +209,12 @@ function skin(a) {
   return forms.get(key);
 }
 function refresh(mats) {
-  owner.clear(); const m = join(parts, mats), old = result.geometry; info = null;
+  owner.clear(); thick = sealed = false; const m = join(parts, mats), old = result.geometry; info = null;
   result.visible = !!m && !m.isEmpty();
   if (result.visible) {
     result.geometry = geometry(m); old.dispose();
     const b = m.boundingBox();
+    half.constant = (b.min[1] + b.max[1]) / -2;
     info = { size: [0, 1, 2].map(i => b.max[i] - b.min[i]), min: b.min, max: b.max };
     if (!mats) info.pieces = pieces(m);
   }
@@ -180,6 +224,8 @@ function facts() {
   $("facts").textContent = info ? `${info.size.map(v => r2(v).toFixed(1)).join(" × ")} mm` : "";
   say(!info ? (parts.length ? T("Add a solid shape. Holes alone can't be printed.") : "")
     : info.size.some(v => v > MAX) ? T(`Too big to print. Keep each side under ${MAX} mm.`)
+    : thick ? T("The wall is too thick, so there is no space inside. Try a thinner wall or a bigger shape.")
+    : sealed ? T("There is no flat end to open there, so it stays closed. Cut it open with a hole.")
     : info.pieces > 1 ? T(`This is ${info.pieces} separate pieces. Move them together to join them.`) : "");
 }
 const bounds = l => { const b = new THREE.Box3(); l.forEach(i => { const o = group.children[i]; o.updateMatrixWorld(true); b.union(new THREE.Box3().setFromBufferAttribute(o.geometry.attributes.position.clone().applyMatrix4(o.matrixWorld))); }); return b; };
@@ -277,6 +323,8 @@ const VIEWS = { home: [.45, -.72, .53], top: [0, -.001, 1], front: [0, -1, 0], s
 all("[data-view]").forEach(b => b.onclick = () => look(new THREE.Vector3(...VIEWS[b.dataset.view]).normalize())); $("fit").onclick = () => look();
 $("flatView").onclick = () => { const to = cam === deep ? level : deep; to.position.copy(cam.position); to.quaternion.copy(cam.quaternion); cam.userData.sun.visible = false; to.userData.sun.visible = true; cam = to; orbit.object = grip.camera = cam; $("flatView").setAttribute("aria-pressed", cam === level); look(); };
 
+$("inside").onclick = () => { const on = !result.material.clippingPlanes?.length; result.material.clippingPlanes = on ? [half] : []; result.material.side = on ? THREE.DoubleSide : THREE.FrontSide; result.material.needsUpdate = true; $("inside").setAttribute("aria-pressed", on); paint(); };
+
 // ---------- side panel ----------
 const row = (id, key, lo, hi) => {
   const name = $(id).previousElementSibling.textContent;
@@ -300,12 +348,15 @@ function panel() {
   numbers(a); $("asSolid").setAttribute("aria-pressed", !a.h); $("asHole").setAttribute("aria-pressed", !!a.h);
   const show = (id, ok) => { $(id).hidden = !ok; };
   show("textBox", a.t === "text"); show("fontBox", a.t === "text"); show("wallBox", a.t === "tube"); show("cornerBox", "c" in a); show("sidesBox", a.n); show("twistBox", TWIST.includes(a.t));
+  const w = ways(a.t); show("hollowBox", w.length); show("shellBox", a.e);
+  $("hollow").replaceChildren(new Option(T("Filled"), 0), ...w.map(i => new Option(T(["", "Hollow, open top", "Hollow, open bottom", "Hollow, open both ends", "Hollow, closed"][i]), i))); $("hollow").value = a.e || 0; $("shell").value = a.u || "";
   if (a.t === "text") { $("text").value = a.x; $("font").value = a.f || 0; } $("wall").value = a.w || ""; $("corner").value = a.c ?? ""; $("sides").value = a.n || ""; $("twist").value = a.tw || 0; $("taper").value = a.tp || 100; $("own").value = a.q ?? "";
   $("sidesName").textContent = T(a.t === "star" ? "Points" : a.t === "gear" ? "Teeth" : "Sides");
 }
 const change = f => () => { const a = only(); if (a && !a.l) { f(a); commit(); } }, each = f => () => { const l = sel.filter(i => !parts[i].l); if (l.length) { l.forEach(i => f(parts[i], i)); commit(); } };
 $("asSolid").onclick = change(a => { delete a.h; }); $("asHole").onclick = change(a => { a.h = 1; });
 for (const [id, key] of [["wall", "w"], ["corner", "c"], ["sides", "n"], ["twist", "tw"], ["taper", "tp"]]) $(id).onchange = change(a => { a[key] = $(id).value; });
+$("hollow").onchange = change(a => { a.e = +$("hollow").value; if (!a.e) { delete a.e; delete a.u; } }); $("shell").onchange = change(a => { a.u = $("shell").value; });
 $("own").replaceChildren(new Option(T("Same as the design"), ""), ...TINTS.map(([n], i) => new Option(T(n), i))); $("own").onchange = change(a => { if ($("own").value === "") delete a.q; else a.q = +$("own").value; });
 const wide = (x, high, f) => { try { const p = outline(x, f).flat(), s = i => Math.max(...p.map(q => q[i])) - Math.min(...p.map(q => q[i])); return p.length ? r2(Math.min(400, high * s(0) / s(1))) : 0; } catch { return 0; } };
 const retext = change(a => {
