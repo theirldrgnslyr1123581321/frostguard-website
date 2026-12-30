@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#problem">Skip to content</a>
@@ -151,6 +151,17 @@
         <p class="hint">Drag to turn it</p>
         <p class="oops">The 3D model couldn't load in this browser.</p>
       </div>
+      <div class="steps" hidden>
+        <div aria-live="polite"><p class="count"></p><h3></h3><p class="what"></p></div>
+        <div class="bar"></div>
+      </div>
+      <div class="try" hidden>
+        <p class="say" aria-live="polite"></p>
+        <div class="btnrow"><button class="pill" data-do="fr">Open fridge</button><button class="pill" data-do="fz">Open freezer</button><button class="pill" data-do="mute">Mute</button><button class="pill" data-do="menu">Menu</button><button class="pill" data-do="inside">Look inside</button><button class="pill" data-do="sound">Sound: off</button></div>
+        <p class="note">This is a demo, not the real firmware.</p>
+      </div>
+      <div class="btnrow modes"><button class="pill" data-expand aria-pressed="false">Expand</button><button class="pill" data-build aria-pressed="false">Build mode</button><button class="pill" data-try aria-pressed="false">Try it</button></div>
+      <div class="tints"><span>Colour: <b class="tintname">FrostGuard red</b></span><div><button data-tint="" aria-label="FrostGuard red" aria-pressed="true" style="--c:#e2465c"></button><button data-tint="#f472a8" aria-label="Pink" aria-pressed="false" style="--c:#f472a8"></button><button data-tint="#f3f4f2" aria-label="White" aria-pressed="false" style="--c:#f3f4f2"></button><button data-tint="#26282c" aria-label="Black" aria-pressed="false" style="--c:#26282c"></button><button data-tint="#1f55c4" aria-label="Blue" aria-pressed="false" style="--c:#1f55c4"></button><button data-tint="#7cc4ee" aria-label="Sky blue" aria-pressed="false" style="--c:#7cc4ee"></button><button data-tint="#1f8a4c" aria-label="Green" aria-pressed="false" style="--c:#1f8a4c"></button><button data-tint="#a5e0c4" aria-label="Mint" aria-pressed="false" style="--c:#a5e0c4"></button><button data-tint="#f5c518" aria-label="Yellow" aria-pressed="false" style="--c:#f5c518"></button><button data-tint="#f0701f" aria-label="Orange" aria-pressed="false" style="--c:#f0701f"></button></div></div>
       <div class="offer">
         <h3>FrostGuard for Homes</h3>
         <p class="price">₹5,200</p>
@@ -167,16 +178,29 @@
     </article>
     <article class="card stage">
       <div class="view">
-        <canvas class="unit3d" data-yaw="-0.5" tabindex="0" role="img" aria-label="3D model of FrostGuard for Stores. Use the arrow keys to turn it."></canvas>
+        <canvas class="unit3d" data-model="2" data-yaw="-0.5" tabindex="0" role="img" aria-label="3D model of FrostGuard for Stores, with a touch screen. Use the arrow keys to turn it."></canvas>
         <p class="hint">Drag to turn it</p>
         <p class="oops">The 3D model couldn't load in this browser.</p>
       </div>
+      <div class="steps" hidden>
+        <div aria-live="polite"><p class="count"></p><h3></h3><p class="what"></p></div>
+        <div class="bar"></div>
+      </div>
+      <div class="try" hidden>
+        <p class="say" aria-live="polite"></p>
+        <div class="btnrow"><button class="pill" data-do="fr">Open fridge</button><button class="pill" data-do="fz">Open freezer</button><button class="pill" data-do="mute">Mute</button><button class="pill" data-do="menu">Menu</button><button class="pill" data-do="inside">Look inside</button><button class="pill" data-do="sound">Sound: off</button></div>
+        <p class="note">This is a demo, not the real firmware.</p>
+      </div>
+      <div class="btnrow modes"><button class="pill" data-expand aria-pressed="false">Expand</button><button class="pill" data-build aria-pressed="false">Build mode</button><button class="pill" data-try aria-pressed="false">Try it</button></div>
+      <div class="tints"><span>Colour: <b class="tintname">FrostGuard red</b></span><div><button data-tint="" aria-label="FrostGuard red" aria-pressed="true" style="--c:#e2465c"></button><button data-tint="#f472a8" aria-label="Pink" aria-pressed="false" style="--c:#f472a8"></button><button data-tint="#f3f4f2" aria-label="White" aria-pressed="false" style="--c:#f3f4f2"></button><button data-tint="#26282c" aria-label="Black" aria-pressed="false" style="--c:#26282c"></button><button data-tint="#1f55c4" aria-label="Blue" aria-pressed="false" style="--c:#1f55c4"></button><button data-tint="#7cc4ee" aria-label="Sky blue" aria-pressed="false" style="--c:#7cc4ee"></button><button data-tint="#1f8a4c" aria-label="Green" aria-pressed="false" style="--c:#1f8a4c"></button><button data-tint="#a5e0c4" aria-label="Mint" aria-pressed="false" style="--c:#a5e0c4"></button><button data-tint="#f5c518" aria-label="Yellow" aria-pressed="false" style="--c:#f5c518"></button><button data-tint="#f0701f" aria-label="Orange" aria-pressed="false" style="--c:#f0701f"></button></div></div>
       <div class="offer">
         <h3>FrostGuard for Stores</h3>
         <p class="price">₹6,000</p>
         <p>For a shop's fridge and freezer.</p>
+        <p class="soon"><b>New design.</b> The touch screen version is still being made, so the finished unit may look or work differently.</p>
         <ul>
-          <li>Comes set up with the Store firmware</li>
+          <li>Large touch screen beside the main screen and keypad</li>
+          <li>Will come set up with the Store firmware</li>
           <li>Starts at 45 seconds for the fridge and 30 for the freezer, so customers have time to choose</li>
           <li>Phone alert when a door is opened after closing time, and the buzzer works at all hours</li>
           <li>Restock list with items shops sell</li>
@@ -186,12 +210,13 @@
       </div>
     </article>
   </div>
-  <p class="note both">Both have the same case, screens, keypad, LED matrix and phone app. FrostGuard is still a prototype. New here? See the <a href="guide.html">setup guide</a>.</p>
+  <p class="note both">Both have a main screen, keypad, LED matrix and phone app. FrostGuard is still a prototype. New here? See the <a href="guide.html">setup guide</a>.</p>
 </div></section>
 </main>
 
 <footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><span>© 2026 FrostGuard</span></div></footer>
-<script src="js/main.js?v=3"></script>
-<script src="js/viewer.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
+<script src="js/panel.js?v=1"></script>
+<script src="js/viewer.js?v=4"></script>
 </body>
 </html>

@@ -107,7 +107,7 @@ h3{font:400 30px/1.2 var(--big);text-transform:uppercase;letter-spacing:.01em}
 .unit3d:active{cursor:grabbing}.unit3d:focus-visible{outline-offset:-3px}
 .view{position:relative;flex:1;min-height:380px}
 .view p{position:absolute;inset:auto 0 12px;text-align:center;font-size:14px;pointer-events:none}
-.view .oops{display:none;inset:45% 20px auto}.failed .oops{display:block}.failed .hint,.failed .steps,.failed .modes{display:none}
+.view .oops{display:none;inset:45% 20px auto}.failed .oops{display:block}.failed .hint,.failed .steps,.failed .modes,.failed .try,.failed .tints{display:none}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap}.modes{justify-content:center;padding:6px 20px 24px}
 .steps{margin:6px 20px 14px;padding:18px 20px;background:#0f0f0e;border-radius:20px;position:relative;overflow:hidden;min-height:138px}
 .bar{position:absolute;inset:auto 0 0;height:4px;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .5s}
@@ -126,6 +126,13 @@ h3{font:400 30px/1.2 var(--big);text-transform:uppercase;letter-spacing:.01em}
 .limits{margin-top:84px;border:1px solid var(--line);border-radius:26px;padding:26px 28px;color:var(--mute)}.limits b{color:var(--ink)}
 footer{border-top:1px solid var(--line);margin-top:70px;padding:30px 0 44px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+
+.try{margin:6px 20px 14px;padding:18px 20px;background:#0f0f0e;border-radius:20px;display:grid;gap:12px}.try .say{color:var(--ink);font-weight:600;min-height:52px}
+.try .pill{padding:8px 14px;font-size:14px}.try .note{margin:0}
+.tints{display:grid;gap:8px;justify-items:center;padding:0 20px 26px;color:var(--mute);font-size:14px}.tints b{color:var(--ink)}
+.tints div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tints button{width:32px;height:32px;border-radius:50%;padding:0;border:2px solid #4a4a45;background:var(--c)}.tints button[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:2px}
+.soon{border-left:3px solid var(--hot);padding-left:14px}.soon b{color:var(--ink)}
 
 /* setup guide */
 .guide{padding:120px 0 20px}.back{text-decoration:none}
