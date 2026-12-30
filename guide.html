@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrostGuard setup guide</title>
+<meta name="description" content="Set up your FrostGuard for the first time: door sensors, WiFi, Device ID, the app, phone alerts and alarm times.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+<a class="skip" href="#sensors">Skip to the steps</a>
+<nav class="stuck" aria-label="Main">
+  <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a>
+  <a class="pill back" href="index.html">Back to site</a>
+</nav>
+
+<main class="guide"><div class="wrap">
+  <h1>Setup <em>guide</em></h1>
+  <p class="lead">Your FrostGuard has arrived. Follow these steps in order to get it running. You need a phone and a 2.4 GHz WiFi network or hotspot.</p>
+  <p class="btnrow"><button class="pill" onclick="print()">Print this guide</button></p>
+
+  <ol class="todo">
+    <li id="sensors"><h2>Fit the door sensors</h2>
+      <p>There are two sensors: <b>FR</b> is the fridge and <b>FZ</b> is the freezer. Each comes in two halves.</p>
+      <ul>
+        <li>Put the half with the wire on the fridge body, and the magnet on the door.</li>
+        <li>With the door shut, the two halves should line up and sit close together.</li>
+        <li>Keep the wires clear of the hinge and the door seal.</li>
+        <li>Put the FrostGuard unit where people can see and hear it, away from water.</li>
+      </ul></li>
+
+    <li><h2>Switch it on</h2>
+      <p>Plug it in. The screens light up and it starts by itself. Open and close each door once: the screen should show that door as open, then closed.</p>
+      <p class="tip">If the screen says open while the door is shut, move the magnet closer to the sensor.</p></li>
+
+    <li><h2>Connect the WiFi</h2>
+      <ol>
+        <li>The small screen shows <b>WIFI SETUP</b> with a password. Every unit has its own.</li>
+        <li>On your phone, join the WiFi called <b>FridgeOS-Setup</b> and type that password.</li>
+        <li>A page opens by itself. If it doesn't, go to <b>192.168.4.1</b> in your browser.</li>
+        <li>Tap <b>Configure WiFi</b>, pick your 2.4 GHz network and type its password.</li>
+        <li>Under <b>Use this WiFi for</b>, choose <b>Home</b> or <b>Store</b> to match your version.</li>
+        <li>Leave the Device ID as it is, then save.</li>
+      </ol>
+      <p class="tip">No WIFI SETUP screen? Hold <kbd>5</kbd> for 3 seconds.</p></li>
+
+    <li><h2>Find your Device ID</h2>
+      <p>This is your FrostGuard's name. The app uses it to find your unit.</p>
+      <ol>
+        <li>Press <kbd>D</kbd>, then <kbd>9</kbd>.</li>
+        <li>Write down the ID on the screen. It looks like <b>sfos-</b> followed by 6 letters or numbers.</li>
+      </ol>
+      <p class="tip">Keep it private. Anyone who has your Device ID can see and control your FrostGuard in the app.</p></li>
+
+    <li><h2>Set up the app</h2>
+      <ol>
+        <li>Open the FrostGuard app link that came with your order. Use the Home app for a Home unit and the Store app for a Store unit.</li>
+        <li>Go to <b>Settings</b> and type your <b>Device ID</b>, exactly as it is on the screen.</li>
+        <li>Tap <b>Save &amp; reconnect</b>, then <b>Enable alerts</b>.</li>
+        <li>On the unit, press <kbd>D</kbd> then <kbd>9</kbd>. It should say <b>App linked</b>.</li>
+      </ol>
+      <p>To add family or staff, tap <b>Show QR code</b> in Settings and let them scan it.</p></li>
+
+    <li><h2>Turn on phone alerts</h2>
+      <p>For alerts when the FrostGuard app is closed, use the free <b>ntfy</b> app. It works on iPhone and Android.</p>
+      <ol>
+        <li>Install <b>ntfy</b> from the App Store or Google Play.</li>
+        <li>On the unit, press <kbd>D</kbd>, <kbd>9</kbd>, then <kbd>1</kbd>. It shows your own alert channel, starting with <b>fg-</b>.</li>
+        <li>In ntfy, add a subscription and type that channel exactly.</li>
+        <li>Press <kbd>*</kbd> until you are back at the main screen, then hold <kbd>7</kbd>. A test alert should reach your phone.</li>
+      </ol>
+      <p class="tip">Share the channel only with people who should get your alerts.</p></li>
+
+    <li><h2>Set the alarm times</h2>
+      <p>This is how long a door can stay open before the alarm starts.</p>
+      <table>
+        <thead><tr><th>Starts at</th><th>Fridge</th><th>Freezer</th></tr></thead>
+        <tbody><tr><th>Home</th><td>30 seconds</td><td>20 seconds</td></tr><tr><th>Store</th><td>45 seconds</td><td>30 seconds</td></tr></tbody>
+      </table>
+      <ul>
+        <li>To change one, press <kbd>A</kbd> for the fridge or <kbd>B</kbd> for the freezer.</li>
+        <li>Type 5 to 99 seconds and press <kbd>#</kbd>.</li>
+      </ul></li>
+
+    <li><h2>Set your hours and PIN</h2>
+      <ul>
+        <li><b>Home, quiet hours:</b> the buzzer stays silent, but phone alerts still work. A door left open for 5 minutes still sounds.</li>
+        <li><b>Store, closed hours:</b> you get an alert if a door is opened, and the buzzer still works.</li>
+        <li><b>To set them:</b> press <kbd>*</kbd>, type the start hour (0 to 23) and <kbd>#</kbd>, then the end hour and <kbd>#</kbd>.</li>
+        <li><b>PIN:</b> in the app, open <b>Controls</b>, then <b>Child lock</b>. It protects the alarm times, hours, away mode, WiFi reset and your alert channel.</li>
+      </ul></li>
+  </ol>
+
+  <section class="card extra"><h2>Everyday keys</h2>
+    <table class="keys"><tbody>
+      <tr><th><kbd>C</kbd></th><td>Mute the alarm. It comes back if the door stays open.</td></tr>
+      <tr><th><kbd>0</kbd></th><td>Quick add to the shopping or restock list</td></tr>
+      <tr><th><kbd>D</kbd></th><td>Open the menu</td></tr>
+      <tr><th><kbd>#</kbd></th><td>Next page on the small screen</td></tr>
+      <tr><th>Hold <kbd>7</kbd></th><td>Send a test alert</td></tr>
+      <tr><th>Hold <kbd>1</kbd></th><td>Turn FrostGuard off or on. You can't turn it off while a PIN is set.</td></tr>
+      <tr><th>Hold <kbd>5</kbd></th><td>Forget the WiFi and set it up again</td></tr>
+    </tbody></table></section>
+
+  <section class="card extra"><h2>If something isn't working</h2>
+    <dl>
+      <dt>The WiFi won't connect</dt><dd>Check the password, and that the network is 2.4 GHz. FrostGuard can't use 5 GHz.</dd>
+      <dt>The app can't find the unit</dt><dd>Check the Device ID letter by letter. Some networks block the app's connection, so try mobile data or a hotspot.</dd>
+      <dt>The test alert doesn't arrive</dt><dd>Check the channel in ntfy, and that ntfy is allowed to send notifications.</dd>
+      <dt>The internet is down</dt><dd>The timers, screens and buzzer keep working. Phone alerts need the internet.</dd>
+      <dt>A door shows as "not shut"</dt><dd>It opened and closed several times quickly. Push it firmly closed.</dd>
+    </dl></section>
+
+  <p class="limits"><b>Good to know:</b> FrostGuard is a prototype. It detects whether a door is open and doesn't measure temperature.</p>
+</div></main>
+
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><span>© 2026 FrostGuard</span></div></footer>
+</body>
+</html>

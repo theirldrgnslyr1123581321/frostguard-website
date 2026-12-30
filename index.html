@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#problem">Skip to content</a>
@@ -19,7 +19,7 @@
   <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a>
   <button id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
   <div class="links" id="links">
-    <a href="#problem">Problem</a><a href="#alarm">Alarm</a><a href="#process">Process</a><a href="#app">App</a><a href="#features">Features</a><a href="#packaging">Packaging</a><a href="#shop">Shop</a>
+    <a href="#problem">Problem</a><a href="#alarm">Alarm</a><a href="#process">Process</a><a href="#app">App</a><a href="#features">Features</a><a href="#packaging">Packaging</a><a href="#shop">Shop</a><a href="guide.html">Guide</a>
   </div>
   <div id="progress"></div>
 </nav>
@@ -77,7 +77,7 @@
       <p class="none">Alerts show up here.</p>
     </div>
   </div>
-  <p class="note">The demo runs faster than real time. It uses the store settings: 20 seconds for the fridge and 15 for the freezer.</p>
+  <p class="note">The demo runs faster than real time. It uses the store settings: 45 seconds for the fridge and 30 for the freezer.</p>
 </div></section>
 
 <section id="process"><div class="wrap">
@@ -161,8 +161,8 @@
           <li>Quiet hours silence the buzzer at night, unless a door is left open for 5 minutes</li>
           <li>Shopping list with everyday kitchen items</li>
         </ul>
-        <a class="pill" data-order="home" hidden>Order Home</a>
-        <p class="note">Orders aren't open yet.</p>
+        <a class="pill" data-order="home" href="#shop">Order Home</a>
+        <p class="note" role="status">Orders are open.</p>
       </div>
     </article>
     <article class="card stage">
@@ -177,21 +177,21 @@
         <p>For a shop's fridge and freezer.</p>
         <ul>
           <li>Comes set up with the Store firmware</li>
-          <li>Starts at 20 seconds for the fridge and 15 for the freezer</li>
+          <li>Starts at 45 seconds for the fridge and 30 for the freezer, so customers have time to choose</li>
           <li>Phone alert when a door is opened after closing time, and the buzzer works at all hours</li>
           <li>Restock list with items shops sell</li>
         </ul>
-        <a class="pill" data-order="store" hidden>Order Store</a>
-        <p class="note">Orders aren't open yet.</p>
+        <a class="pill" data-order="store" href="#shop">Order Store</a>
+        <p class="note" role="status">Orders are open.</p>
       </div>
     </article>
   </div>
-  <p class="note both">Both have the same case, screens, keypad, LED matrix and phone app. FrostGuard is still a prototype.</p>
+  <p class="note both">Both have the same case, screens, keypad, LED matrix and phone app. FrostGuard is still a prototype. New here? See the <a href="guide.html">setup guide</a>.</p>
 </div></section>
 </main>
 
 <footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><span>© 2026 FrostGuard</span></div></footer>
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 <script src="js/viewer.js?v=2"></script>
 </body>
 </html>

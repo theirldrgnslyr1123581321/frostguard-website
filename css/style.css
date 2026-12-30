@@ -127,6 +127,26 @@ h3{font:400 30px/1.2 var(--big);text-transform:uppercase;letter-spacing:.01em}
 footer{border-top:1px solid var(--line);margin-top:70px;padding:30px 0 44px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 
+/* setup guide */
+.guide{padding:120px 0 20px}.back{text-decoration:none}
+.guide h1{font:400 clamp(54px,9vw,115px)/1.08 var(--big);text-transform:uppercase}.guide h1 em{font-style:normal;color:var(--hot)}
+.guide h2{font-size:30px;line-height:1.2;margin-bottom:10px}
+.todo{counter-reset:s;display:grid;gap:14px;margin-top:34px}
+.todo>li{counter-increment:s;position:relative;background:var(--card);border-radius:26px;padding:28px 28px 28px 104px;scroll-margin-top:84px}
+.todo>li::before{content:counter(s);position:absolute;left:32px;top:16px;font:400 58px/1.1 var(--big);color:var(--hot)}
+.todo>li>*+*{margin-top:12px}.todo b,.extra dt{color:var(--ink)}.todo p,.todo li li,.guide td,.extra dd{color:var(--mute)}
+.todo li>ul,.todo li>ol{padding-left:22px;display:grid;gap:8px}.todo ul{list-style:disc}.todo li>ol{list-style:decimal}.todo li li::marker{color:var(--hot)}
+.todo .tip{border-left:3px solid var(--hot);padding-left:14px}
+kbd{display:inline-block;min-width:28px;text-align:center;font:700 15px/1.6 var(--text);color:var(--ink);border:1px solid #4a4a45;border-radius:8px;padding:0 7px;background:#20201e}
+.guide table{border-collapse:collapse;text-align:left}.guide td,.guide th{padding:9px 26px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.keys th{white-space:nowrap}main .extra{margin-top:14px;padding:28px}.extra dl{margin:0;display:grid;gap:4px}.extra dt{font-weight:700;margin-top:10px}.extra dd{margin:0}
+.guide .limits{margin-top:14px}
+@media print{
+  :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#222;--hot:#a85500;--line:#bbb}
+  nav,footer,.skip,.guide .btnrow{display:none!important}.guide{padding:0}.guide h1{font-size:48px}
+  .todo>li,main .extra{border:1px solid #bbb;break-inside:avoid}kbd{background:#fff}
+}
+
 @media (max-width:1000px){
   #menuBtn{display:block}
   .links{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;padding:8px 20px 22px;background:rgba(11,11,11,.97)}
@@ -136,7 +156,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   .rows li{grid-template-columns:130px 1fr}.rows p{grid-column:2}
 }
 @media (max-width:760px){
-  main section{padding-top:64px}
+  main section{padding-top:64px}main .extra{padding:24px}
+  .todo>li{padding:84px 22px 24px}.todo>li::before{left:22px;top:14px}
   .problem,.pack,.demo,.feats,.versions{grid-template-columns:minmax(0,1fr)}
   .problem .main{grid-row:auto}
   .stage{min-height:560px}.view{min-height:340px}.versions .view{height:340px}.offer{padding:4px 24px 28px}.steps{min-height:164px}

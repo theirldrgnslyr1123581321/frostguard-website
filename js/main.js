@@ -1,5 +1,5 @@
 (() => {
-  // ---------- SHOP: add a link to open orders for that version. It can be an order form, WhatsApp or a payment page ----------
+  // ---------- SHOP: paste the Google Form link for each version between the quotes ----------
   const ORDER = { home: "", store: "" };
 
   const $ = id => document.getElementById(id);
@@ -7,7 +7,8 @@
 
   document.querySelectorAll("[data-order]").forEach(a => {
     const link = ORDER[a.dataset.order];
-    if (link) { a.href = link; a.hidden = false; a.nextElementSibling.hidden = true; }
+    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else a.onclick = e => { e.preventDefault(); a.nextElementSibling.textContent = "The order form is being set up. Please check back soon."; };
   });
 
   // ---------- menu, progress line, current section ----------
@@ -16,7 +17,7 @@
   menu.onclick = () => setMenu(!nav.classList.contains("open"));
   nav.querySelectorAll(".links a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
-  const links = [...nav.querySelectorAll(".links a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const links = [...nav.querySelectorAll('.links a[href^="#"]')], secs = links.map(a => document.querySelector(a.getAttribute("href")));
   function onScroll() {
     const max = document.documentElement.scrollHeight - innerHeight;
     $("progress").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
@@ -62,7 +63,7 @@
   const dots = [...matrix.children];
   const paint = pic => dots.forEach((d, i) => d.classList.toggle("on", !!(pic[i >> 3] >> (7 - i % 8) & 1)));
 
-  const doors = { FR: { name: "Fridge", limit: 20 }, FZ: { name: "Freezer", limit: 15 } };
+  const doors = { FR: { name: "Fridge", limit: 45 }, FZ: { name: "Freezer", limit: 30 } };
   let open = null, secs2 = 0, level = 0, lastT = 0, timer = 0;
   const fmt = s => s < 60 ? `${Math.floor(s)}s` : `${Math.floor(s / 60)}m ${String(Math.floor(s % 60)).padStart(2, "0")}s`;
   function push(text, lv) {
@@ -75,8 +76,8 @@
   function step() {
     const now = performance.now(), dt = Math.min(.5, (now - lastT) / 1000); lastT = now;
     const d = doors[open];
-    // The demo runs 4 times faster than real life, and faster still on the way to 5 minutes
-    secs2 = Math.min(300, secs2 + dt * (secs2 >= d.limit * 2 ? 45 : 4));
+    // The demo runs 9 times faster than real life, and faster still on the way to 5 minutes
+    secs2 = Math.min(300, secs2 + dt * (secs2 >= d.limit * 2 ? 45 : 9));
     const lv = secs2 >= 300 ? 3 : secs2 >= d.limit * 2 ? 2 : secs2 >= d.limit ? 1 : 0;
     while (level < lv) { level++; push(level === 1 ? `${d.name} door is open!` : level === 2 ? `${d.name} door is STILL open!` : `${d.name} door LEFT OPEN`, level); }
     $("dTime").textContent = fmt(secs2);
