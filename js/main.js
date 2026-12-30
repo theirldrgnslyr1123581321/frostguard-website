@@ -16,24 +16,33 @@
   if (box) {
     const form = box.querySelector("form"), field = form.elements, send = $("orderSend"), say = $("orderSay");
     let kind = "home", busy = false;
-    const total = () => { const n = field.units.valueAsNumber; $("orderTotal").textContent = "₹" + (ORDER[kind].price * (n >= 1 && n <= 50 ? Math.floor(n) : 1)).toLocaleString("en-IN"); };
+    const CARE = 199;                                                // rupees a month for each unit
+    const total = () => {
+      const n = field.units.valueAsNumber, units = n >= 1 && n <= 50 ? Math.floor(n) : 1, rupees = x => "₹" + x.toLocaleString("en-IN");
+      $("orderTotal").textContent = rupees(ORDER[kind].price * units);
+      $("careTotal").textContent = rupees(CARE * units); $("careLine").hidden = !field.care.checked;
+    };
     document.querySelectorAll("[data-order]").forEach(b => b.onclick = () => {
       const store = b.dataset.order === "store";
       kind = b.dataset.order; $("orderTitle").textContent = T(ORDER[kind].title);
       box.querySelectorAll("[data-store]").forEach(e => e.hidden = !store);
       field.store.disabled = !store;
       $("askName").textContent = T(store ? "Contact person" : "Full name"); $("askAddress").textContent = T(store ? "Store address" : "Delivery address");
-      field.colour.value = b.closest(".stage").querySelector("[data-tint][aria-pressed=true]").dataset.name;   // the colour they picked on the model
+      field.care.checked = "care" in b.dataset;
+      const stage = b.closest(".stage") || document.querySelector(`.stage [data-order=${kind}]`).closest(".stage");
+      field.colour.value = stage.querySelector("[data-tint][aria-pressed=true]").dataset.name;   // the colour they picked on the model
       form.hidden = false; $("orderDone").hidden = true; say.textContent = ""; total(); box.showModal();
     });
     box.querySelectorAll("[data-close]").forEach(b => b.onclick = () => box.close());
-    field.units.oninput = total;
+    field.units.oninput = field.care.onchange = total;
     form.onsubmit = async e => {
       e.preventDefault(); if (busy) return;
       // spaces alone don't count as an answer
       for (const f of form.querySelectorAll("input:not([type=number]),textarea")) { f.value = f.value.trim(); if (!f.checkValidity()) { f.reportValidity(); return; } }
       const { ask, form: id } = ORDER[kind], body = new URLSearchParams();
       for (const k in ask) if (field[k].value) body.append("entry." + ask[k], field[k].value);
+      // the Google Forms have no question for the plan, so it goes at the start of the notes
+      if (field.care.checked) body.set("entry." + ask.notes, `[FrostGuard Care: YES, ₹${CARE}/month per unit] ${field.notes.value}`.trim());
       busy = send.disabled = true; send.textContent = T("Sending..."); say.textContent = "";
       try {
         // Google doesn't let a website read its reply, so this can only tell that the order left, not that it was saved

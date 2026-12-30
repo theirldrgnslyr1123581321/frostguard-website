@@ -245,3 +245,9 @@ kbd{display:inline-block;min-width:28px;text-align:center;font:700 15px/1.6 var(
   .strip{flex-direction:column;align-items:center;gap:4px;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* FrostGuard Care plan */
+.care{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:44px;padding:34px 0}.care .price small{font-size:17px;font-weight:500;color:var(--mute)}.care li b{color:var(--ink)}
+.tag{display:inline-block;border:1px solid var(--hot);color:var(--hot);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.dlg label.check{display:flex;gap:12px;align-items:center;cursor:pointer}.dlg .check input{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--hot)}
+@media(max-width:900px){.care{grid-template-columns:minmax(0,1fr);gap:26px;padding:28px 0}}

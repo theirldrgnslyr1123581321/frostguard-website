@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#problem">Skip to content</a>
@@ -278,6 +278,24 @@
     <tr><th scope="row">Price</th><td data-for="Homes">₹5,200</td><td data-for="Stores">₹6,000</td></tr>
   </tbody></table>
   <p class="note">You can change the alarm times on both.</p>
+  <div class="card care" id="care">
+    <div class="offer">
+      <h3>FrostGuard Care</h3>
+      <p class="price">₹199 <small>a month for each unit</small></p>
+      <p>An optional plan for either version. The alarm, app and phone alerts work without it.</p>
+      <div class="btnrow"><button class="pill full" data-order="home" data-care>Order for home with Care</button><button class="pill" data-order="store" data-care>Order for store with Care</button></div>
+      <p class="note">Already have a FrostGuard? Call us to add Care.</p>
+    </div>
+    <div class="offer">
+      <ul>
+        <li><b>New firmware.</b> New features when they're released, with help to install them.</li>
+        <li><b>Small parts cover.</b> We replace the door sensors, buzzer or wires free if they stop working in normal use.</li>
+        <li><b>Setup help by phone.</b> Help with WiFi, the app and alerts.</li>
+        <li><b>Longer door history.</b> More than the standard 14 days. <span class="tag">Coming soon</span></li>
+      </ul>
+      <p class="note">Parts cover doesn't include the screens, keypad, LED matrix, main board or case, or damage from drops, water or wrong wiring.</p>
+    </div>
+  </div>
   <p class="note both">Both have a main screen, keypad, LED matrix and phone app. FrostGuard is still a prototype. New here? See the <a href="guide.html">setup guide</a>.</p>
 </div></section>
 <section id="faq"><div class="wrap">
@@ -290,6 +308,7 @@
     <details><summary>Can I choose the colour?</summary><p>Yes. Pick from ten colours in the shop and see it on the 3D model before you order.</p></details>
     <details><summary>How do I pay?</summary><p>You don't pay on this site. Send your order and we'll contact you to confirm it.</p></details>
     <details><summary>Is the Stores version ready?</summary><p>Not yet. The touch screen design is still being made. You can send an order request now, and it may look or work differently when it's finished.</p></details>
+    <details><summary>Do I need FrostGuard Care?</summary><p>No. It's an optional plan, and FrostGuard works without it. If you'd like it, tick the box when you order or call us.</p></details>
     <details><summary>How do I set it up?</summary><p>Follow the <a href="guide.html">setup guide</a>. It covers the door sensors, WiFi, app and phone alerts.</p></details>
   </div>
 </div></section>
@@ -334,7 +353,9 @@
       <label>PIN code<input name="pin" required pattern="[1-9][0-9]{5}" title="Enter a 6-digit PIN code" maxlength="6" inputmode="numeric" autocomplete="postal-code"></label>
     </div>
     <label>Anything else we should know? (optional)<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+    <label class="check"><input type="checkbox" name="care"><span>Add FrostGuard Care, ₹199 a month for each unit</span></label>
     <p class="total">Total <b id="orderTotal"></b></p>
+    <p class="total" id="careLine" hidden><span>FrostGuard Care, each month</span> <b id="careTotal"></b></p>
     <p class="note">No payment now. We'll contact you to confirm your order. Your answers are sent to the FrostGuard team through Google Forms.</p>
     <button class="pill full" id="orderSend">Send order</button>
     <p class="err" id="orderSay" role="alert"></p>
@@ -346,9 +367,9 @@
   </div>
 </dialog>
 
-<script src="js/words.js?v=1"></script>
+<script src="js/words.js?v=2"></script>
 <script src="js/lang.js?v=1"></script>
-<script src="js/main.js?v=9"></script>
+<script src="js/main.js?v=10"></script>
 <script src="js/viewer.js?v=6"></script>
 <script src="js/demo.js?v=1"></script>
 </body>

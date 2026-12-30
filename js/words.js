@@ -373,7 +373,22 @@ window.fgWords = {
   "Contact person": "संपर्क करने वाले का नाम",
   "Store address": "स्टोर का पता",
   "Enter the Device ID from your FrostGuard": "अपने FrostGuard का Device ID लिखें",
-  "Your order wasn't confirmed as sent. Check your internet and try again, or call 77108 07348.": "आपका ऑर्डर भेजे जाने की पुष्टि नहीं हुई। इंटरनेट जाँचकर फिर कोशिश करें, या 77108 07348 पर कॉल करें।"
+  "Your order wasn't confirmed as sent. Check your internet and try again, or call 77108 07348.": "आपका ऑर्डर भेजे जाने की पुष्टि नहीं हुई। इंटरनेट जाँचकर फिर कोशिश करें, या 77108 07348 पर कॉल करें।",
+  "₹199 a month for each unit": "₹199 <small>हर यूनिट के लिए, हर महीने</small>",
+  "An optional plan for either version. The alarm, app and phone alerts work without it.": "दोनों वर्शन के लिए एक वैकल्पिक प्लान। अलार्म, ऐप और फ़ोन अलर्ट इसके बिना भी काम करते हैं।",
+  "Order for home with Care": "Care के साथ घर के लिए ऑर्डर करें",
+  "Order for store with Care": "Care के साथ स्टोर के लिए ऑर्डर करें",
+  "Already have a FrostGuard? Call us to add Care.": "पहले से FrostGuard है? Care जोड़ने के लिए हमें कॉल करें।",
+  "New firmware. New features when they're released, with help to install them.": "<b>नया फ़र्मवेयर।</b> नई सुविधाएँ आने पर मिलेंगी, और उन्हें इंस्टॉल करने में मदद भी।",
+  "Small parts cover. We replace the door sensors, buzzer or wires free if they stop working in normal use.": "<b>छोटे पुर्ज़ों का कवर।</b> सामान्य इस्तेमाल में दरवाज़े के सेंसर, बज़र या तार ख़राब हो जाएँ, तो हम उन्हें मुफ़्त बदलेंगे।",
+  "Setup help by phone. Help with WiFi, the app and alerts.": "<b>फ़ोन पर सेटअप में मदद।</b> WiFi, ऐप और अलर्ट के लिए मदद।",
+  "Longer door history. More than the standard 14 days. Coming soon": "<b>दरवाज़ों का लंबा रिकॉर्ड।</b> सामान्य 14 दिनों से ज़्यादा। <span class=\"tag\">जल्द आ रहा है</span>",
+  "Parts cover doesn't include the screens, keypad, LED matrix, main board or case, or damage from drops, water or wrong wiring.": "पुर्ज़ों के कवर में स्क्रीन, कीपैड, LED मैट्रिक्स, मेन बोर्ड और केस शामिल नहीं हैं। गिरने, पानी या गलत वायरिंग से हुआ नुकसान भी शामिल नहीं है।",
+  "Do I need FrostGuard Care?": "क्या FrostGuard Care लेना ज़रूरी है?",
+  "No. It's an optional plan, and FrostGuard works without it. If you'd like it, tick the box when you order or call us.": "नहीं। यह एक वैकल्पिक प्लान है और FrostGuard इसके बिना भी काम करता है। लेना चाहें, तो ऑर्डर करते समय बॉक्स पर टिक करें या हमें कॉल करें।",
+  "Add FrostGuard Care, ₹199 a month for each unit": "FrostGuard Care जोड़ें, हर यूनिट के लिए ₹199 हर महीने",
+  "FrostGuard Care, each month": "FrostGuard Care, हर महीने",
+  "FrostGuard Care": "FrostGuard Care"
  },
  "gu": {
   "FrostGuard | Fridge and freezer door alarm": "FrostGuard | ફ્રિજ અને ફ્રીઝરના દરવાજાનું એલાર્મ",
@@ -748,6 +763,21 @@ window.fgWords = {
   "Contact person": "સંપર્ક વ્યક્તિનું નામ",
   "Store address": "સ્ટોરનું સરનામું",
   "Enter the Device ID from your FrostGuard": "તમારા FrostGuardનો Device ID લખો",
-  "Your order wasn't confirmed as sent. Check your internet and try again, or call 77108 07348.": "તમારો ઑર્ડર મોકલાયાની ખાતરી થઈ નથી. ઇન્ટરનેટ તપાસીને ફરી પ્રયત્ન કરો, અથવા 77108 07348 પર કૉલ કરો."
+  "Your order wasn't confirmed as sent. Check your internet and try again, or call 77108 07348.": "તમારો ઑર્ડર મોકલાયાની ખાતરી થઈ નથી. ઇન્ટરનેટ તપાસીને ફરી પ્રયત્ન કરો, અથવા 77108 07348 પર કૉલ કરો.",
+  "₹199 a month for each unit": "₹199 <small>દરેક યુનિટ માટે, દર મહિને</small>",
+  "An optional plan for either version. The alarm, app and phone alerts work without it.": "બંને વર્ઝન માટે વૈકલ્પિક પ્લાન. એલાર્મ, ઍપ અને ફોન અલર્ટ તેના વગર પણ કામ કરે છે.",
+  "Order for home with Care": "Care સાથે ઘર માટે ઑર્ડર કરો",
+  "Order for store with Care": "Care સાથે સ્ટોર માટે ઑર્ડર કરો",
+  "Already have a FrostGuard? Call us to add Care.": "પહેલેથી FrostGuard છે? Care ઉમેરવા અમને કૉલ કરો.",
+  "New firmware. New features when they're released, with help to install them.": "<b>નવું ફર્મવેર.</b> નવી સુવિધાઓ આવે ત્યારે મળશે, અને તેને ઇન્સ્ટૉલ કરવામાં મદદ પણ.",
+  "Small parts cover. We replace the door sensors, buzzer or wires free if they stop working in normal use.": "<b>નાના ભાગોનું કવર.</b> સામાન્ય વપરાશમાં દરવાજાનાં સેન્સર, બઝર કે વાયર બગડે, તો અમે તે મફત બદલી આપીશું.",
+  "Setup help by phone. Help with WiFi, the app and alerts.": "<b>ફોન પર સેટઅપમાં મદદ.</b> WiFi, ઍપ અને અલર્ટ માટે મદદ.",
+  "Longer door history. More than the standard 14 days. Coming soon": "<b>દરવાજાનો લાંબો રેકૉર્ડ.</b> સામાન્ય 14 દિવસથી વધુ. <span class=\"tag\">ટૂંક સમયમાં</span>",
+  "Parts cover doesn't include the screens, keypad, LED matrix, main board or case, or damage from drops, water or wrong wiring.": "ભાગોના કવરમાં સ્ક્રીન, કીપેડ, LED મેટ્રિક્સ, મેઇન બોર્ડ અને કેસ સામેલ નથી. પડવાથી, પાણીથી કે ખોટા વાયરિંગથી થયેલું નુકસાન પણ સામેલ નથી.",
+  "Do I need FrostGuard Care?": "શું FrostGuard Care લેવું જરૂરી છે?",
+  "No. It's an optional plan, and FrostGuard works without it. If you'd like it, tick the box when you order or call us.": "ના. આ વૈકલ્પિક પ્લાન છે અને FrostGuard તેના વગર પણ કામ કરે છે. લેવો હોય, તો ઑર્ડર કરતી વખતે બૉક્સ પર ટિક કરો અથવા અમને કૉલ કરો.",
+  "Add FrostGuard Care, ₹199 a month for each unit": "FrostGuard Care ઉમેરો, દરેક યુનિટ માટે દર મહિને ₹199",
+  "FrostGuard Care, each month": "FrostGuard Care, દર મહિને",
+  "FrostGuard Care": "FrostGuard Care"
  }
 };
