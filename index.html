@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrostGuard | Fridge and freezer door alarm</title>
+<meta name="description" content="FrostGuard times your fridge and freezer doors, sounds an alarm when one is left open, and sends the alert to your phone.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#problem">Skip to content</a>
+<nav id="nav" aria-label="Main">
+  <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a href="#problem">Problem</a><a href="#alarm">Alarm</a><a href="#process">Process</a><a href="#app">App</a><a href="#features">Features</a><a href="#packaging">Packaging</a><a href="#shop">Shop</a>
+  </div>
+  <div id="progress"></div>
+</nav>
+
+<header class="hero" id="top">
+  <h1 class="word" id="word" aria-label="FrostGuard"><span class="out" aria-hidden="true"><span>FROST</span><span>GUARD</span></span><span class="lit" aria-hidden="true"><span>FROST</span><span>GUARD</span></span></h1>
+  <div class="strip"><span>Fridge and freezer door alarm</span><span><b>Alarm on site</b> · alert on your phone</span><span>Prototype 2026</span></div>
+</header>
+
+<main>
+<section id="problem"><div class="wrap">
+  <h2>The <em>problem</em></h2>
+  <p class="lead">A fridge door that isn't quite shut is easy to miss, and costly to find late.</p>
+  <div class="grid problem">
+    <div class="card main">
+      <p>While a door is open, <em>cold air escapes</em>, stock warms up, and the fridge uses more power to cool down again.</p>
+      <p>FrostGuard times every opening and <em>keeps warning people</em> until the door is closed.</p>
+    </div>
+    <div class="card">
+      <h3>Why it gets missed</h3>
+      <ul>
+        <li><b>The beep is local.</b> It doesn't help when staff are in another area or the shop is closed.</li>
+        <li><b>The door looks shut.</b> It can bounce back and stay slightly open.</li>
+        <li><b>Nobody keeps a record.</b> Managers can't see how often, or how long, doors are open.</li>
+        <li><b>Expiry dates slip by.</b> Items at the back of a shelf are easy to forget.</li>
+      </ul>
+    </div>
+    <div class="card hot">
+      <h3>No internet? The alarm still works</h3>
+      <p>The timer, buzzer and screens run on the unit itself. Only the phone features need WiFi.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="alarm"><div class="wrap">
+  <h2>Leave it <em>open</em></h2>
+  <p class="lead">Open a door and leave it. The warning gets stronger until you close it.</p>
+  <div class="demo" id="demo" data-level="0">
+    <div class="card fridge">
+      <div class="cabinet">
+        <div class="bay"><button data-door="FZ" aria-pressed="false" aria-label="Freezer door"></button></div>
+        <div class="bay"><button data-door="FR" aria-pressed="false" aria-label="Fridge door"></button></div>
+      </div>
+      <div class="btns"><button class="pill" data-door="FR" aria-pressed="false">Open the fridge</button><button class="pill" data-door="FZ" aria-pressed="false">Open the freezer</button></div>
+    </div>
+    <div class="card readout">
+      <div id="matrix" aria-hidden="true"></div>
+      <div id="dTime">0s</div>
+      <h3 id="dTitle">All good</h3>
+      <p id="dSub">Both doors are closed.</p>
+    </div>
+    <div class="card phone">
+      <h3>On the phone</h3>
+      <ul id="alerts" aria-live="polite"></ul>
+      <p class="none">Alerts show up here.</p>
+    </div>
+  </div>
+  <p class="note">The demo runs faster than real time. It uses the store settings: 20 seconds for the fridge and 15 for the freezer.</p>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2>The <em>process</em></h2>
+  <p class="lead">What happens from the moment a door opens.</p>
+  <ol class="rows">
+    <li><span class="when">Door opens</span><h3>The sensor notices</h3><p>Each door has its own magnetic sensor. The unit starts timing and the LED matrix counts down.</p></li>
+    <li><span class="when">At the limit</span><h3>The alarm starts</h3><p>The buzzer sounds, the matrix flashes and the phone gets an alert. You can set the limit for each door.</p></li>
+    <li><span class="when">Twice the limit</span><h3>It speeds up</h3><p>The buzzer and matrix get faster, and a second alert says the door is still open.</p></li>
+    <li><span class="when">After 5 minutes</span><h3>Left open</h3><p>The fastest warning. If someone muted the alarm earlier, it comes back at this level.</p></li>
+    <li><span class="when">Door closes</span><h3>It goes in the record</h3><p>The opening counts towards the daily score, the charts and the report sent at 9 PM.</p></li>
+  </ol>
+</div></section>
+
+<section id="app"><div class="wrap">
+  <h2>The <em>app</em></h2>
+  <p class="lead">Check both doors, share a shopping list and see how the week went. These screens show sample data.</p>
+  <div class="grid shots">
+    <figure><img src="img/app-home.webp" width="780" height="1688" loading="lazy" alt="App home screen saying both doors are closed"><figcaption><b>Live doors</b>See what's open right now.</figcaption></figure>
+    <figure><img src="img/app-alarm.webp" width="780" height="1688" loading="lazy" alt="App in red, saying close the fridge, open for 26 seconds"><figcaption><b>Alarm</b>Know which door, and mute it.</figcaption></figure>
+    <figure><img src="img/app-kitchen.webp" width="780" height="1688" loading="lazy" alt="Shopping list with milk, butter and paneer"><figcaption><b>Lists</b>Shared with the unit's screen.</figcaption></figure>
+    <figure><img src="img/app-stats.webp" width="780" height="1688" loading="lazy" alt="Weekly report with opens, time open, alarms and average score"><figcaption><b>Reports</b>This week against last week.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>What it <em>does</em></h2>
+  <p class="lead">One unit for the doors, the stock and the people using them.</p>
+  <div class="grid feats">
+    <div class="card"><h3>Door protection</h3><ul><li>Own timer, limit and alarm tone for each door</li><li>“Not shut?” warning when a door bounces</li><li>Mute that ends if the door stays open</li></ul></div>
+    <div class="card hot"><h3>Phone alerts</h3><ul><li>Android app that alerts even when closed</li><li>iPhone alerts through the free ntfy app</li><li>Android alert if the unit loses power or WiFi</li></ul></div>
+    <div class="card"><h3>Stock lists</h3><ul><li>Restock list shared by unit and phone</li><li>Quick entry for common items</li><li>Daily reminder for food about to expire</li></ul></div>
+    <div class="card"><h3>Messages</h3><ul><li>Phone messages stay on the unit until a key is pressed</li><li>Notes typed on the keypad go to the phone</li></ul></div>
+    <div class="card"><h3>Reports</h3><ul><li>Daily score from 0 to 100</li><li>Charts by hour and day, 14 days of history</li><li>Spreadsheet download</li></ul></div>
+    <div class="card"><h3>Control</h3><ul><li>Alerts for doors opened after closing time</li><li>Away mode for every opening</li><li>4-digit PIN for key settings</li></ul></div>
+  </div>
+</div></section>
+
+<section id="packaging"><div class="wrap">
+  <h2>The <em>packaging</em></h2>
+  <p class="lead">Everything sits in one 3D-printed case, separate from the fridge's own electronics.</p>
+  <div class="grid pack">
+    <div class="card stage">
+      <div class="view">
+      <canvas class="unit3d" data-yaw="-0.6" tabindex="0" role="img" aria-label="3D model of the FrostGuard unit in a red case, with a screen, keypad, small display and LED matrix on the front. Use the arrow keys to turn it."></canvas>
+      <p class="hint">Drag to turn it</p>
+      <p class="oops">The 3D model couldn't load in this browser.</p>
+      </div>
+      <div class="steps" hidden>
+        <div aria-live="polite"><p class="count"></p><h3></h3><p class="what"></p></div>
+        <div class="bar"></div>
+      </div>
+      <div class="btnrow modes"><button class="pill" data-expand aria-pressed="false">Expand</button><button class="pill" data-build aria-pressed="false">Build mode</button></div>
+    </div>
+    <div class="parts">
+      <div class="card"><h3>Printed case</h3><p>A rounded PLA shell with openings for the cables.</p></div>
+      <div class="card"><h3>Two screens</h3><p>One for door status, one that rotates through the time, lists and score.</p></div>
+      <div class="card"><h3>Keypad and LED matrix</h3><p>Keys for settings and typing. Lights you can read from across the room.</p></div>
+      <div class="card hot"><h3>Printed screws</h3><p>They hold the screens and the lid, so the case opens again for repairs.</p></div>
+    </div>
+  </div>
+  <p class="limits"><b>Good to know:</b> FrostGuard is a prototype. It detects whether a door is open and doesn't measure temperature. Expiry dates are typed in by hand. Phone features use public internet messaging services without a private login.</p>
+</div></section>
+<section id="shop"><div class="wrap">
+  <h2>The <em>shop</em></h2>
+  <p class="lead">Get a FrostGuard for your store or your kitchen.</p>
+  <div class="grid pack">
+    <div class="card stage">
+      <div class="view">
+      <canvas class="unit3d" data-yaw="0.5" tabindex="0" role="img" aria-label="3D model of the FrostGuard unit. Use the arrow keys to turn it."></canvas>
+      <p class="hint">Drag to turn it</p>
+      <p class="oops">The 3D model couldn't load in this browser.</p>
+      </div>
+    </div>
+    <div class="card offer">
+      <h3>FrostGuard unit</h3>
+      <p id="price" class="price">Price coming soon</p>
+      <ul>
+        <li>Watches one fridge door and one freezer door</li>
+        <li>Alarm, screens and keypad in one case</li>
+        <li>Alerts on Android and iPhone</li>
+        <li>Store mode and home mode</li>
+      </ul>
+      <a id="order" class="pill" hidden>Order now</a>
+      <p id="closed" class="note">Orders aren't open yet. FrostGuard is still a prototype.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><span>© 2026 FrostGuard</span></div></footer>
+<script src="js/main.js"></script>
+<script src="js/viewer.js"></script>
+</body>
+</html>
