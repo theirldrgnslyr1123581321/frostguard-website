@@ -1,6 +1,9 @@
 (() => {
-  // ---------- SHOP: paste the Google Form link for each version between the quotes ----------
-  const ORDER = { home: "", store: "" };
+  // ---------- SHOP: the Google Form for each version ----------
+  const ORDER = {
+    home: "https://docs.google.com/forms/d/e/1FAIpQLSc4DYhaByHdVAAYeIc-lwBWHVQ6PGzcCxyqwFFHfEpviHDQEw/viewform",
+    store: "https://docs.google.com/forms/d/e/1FAIpQLSeyg7G0wSvELljS26WhmufJnVchdjSrirzYv_46vxW7Zip_8w/viewform"
+  };
 
   const $ = id => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
