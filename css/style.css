@@ -118,7 +118,7 @@ h3{font:400 30px/1.2 var(--big);text-transform:uppercase;letter-spacing:.01em}
 
 .offer{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:4px 32px 34px}
 .versions{grid-template-columns:1fr 1fr}.versions .view{flex:none;height:400px}.both{margin-top:18px}
-.offer h3{font-size:clamp(40px,4.6vw,58px)}.offer .price{font-size:32px;line-height:1.1;font-weight:700;color:var(--ink)}
+.offer h3{text-wrap:balance;font-size:clamp(40px,4.6vw,58px)}.offer .price{font-size:32px;line-height:1.1;font-weight:700;color:var(--ink)}
 .offer ul{display:grid;gap:10px;color:var(--mute)}.offer li{padding-left:20px;position:relative}
 .offer li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--hot)}
 .offer a{text-decoration:none}.offer .note{margin:0}[hidden]{display:none!important}
