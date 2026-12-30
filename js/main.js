@@ -58,7 +58,6 @@
     f[7] = (0xFF << (8 - Math.min(8, Math.ceil(left * 8 / limit)))) & 0xFF;
     return f;
   }
-  window.fgMatrix = { MX, countdown };                            // also used by js/panel.js
   const matrix = $("matrix");
   matrix.innerHTML = "<i></i>".repeat(64);
   const dots = [...matrix.children];
