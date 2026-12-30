@@ -80,15 +80,20 @@
   const setMenu = open => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
   menu.onclick = () => setMenu(!nav.classList.contains("open"));
   nav.querySelectorAll(".links a").forEach(a => a.addEventListener("click", () => setMenu(false)));
-  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  // the menu groups: one open at a time, closed by a tap elsewhere, Escape or choosing a page
+  const groups = [...nav.querySelectorAll(".links details")], shut = but => groups.forEach(g => { if (g !== but) g.open = false; });
+  groups.forEach(g => { g.addEventListener("toggle", () => { if (g.open) shut(g); }); g.addEventListener("click", e => { if (e.target.closest("a")) shut(); }); });
+  addEventListener("click", e => { if (!e.target.closest(".links")) shut(); });
+  addEventListener("keydown", e => { if (e.key !== "Escape") return; const g = groups.find(x => x.open); if (g) { shut(); g.querySelector("summary").focus(); } else setMenu(false); });
   const links = [...nav.querySelectorAll('.links a[href^="#"]')], secs = links.map(a => document.querySelector(a.getAttribute("href")));
   function onScroll() {
     const max = document.documentElement.scrollHeight - innerHeight;
     $("progress").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
     nav.classList.toggle("stuck", scrollY > 20);
-    let cur = -1;
-    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) cur = i; });
+    let cur = -1, low = -Infinity;                                   // the furthest section down that has been reached
+    secs.forEach((s, i) => { const y = s.getBoundingClientRect().top; if (y < innerHeight * .45 && y > low) { cur = i; low = y; } });
     links.forEach((a, i) => a.classList.toggle("on", i === cur));
+    groups.forEach(g => g.classList.toggle("on", !!g.querySelector("a.on")));
   }
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
 

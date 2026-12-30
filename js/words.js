@@ -512,7 +512,13 @@ window.fgWords = {
   "Join shapes, cut holes, add text or draw your own": "आकार जोड़ें, छेद काटें, टेक्स्ट डालें या खुद बनाएँ",
   "Start from a name tag, phone stand, box or hook": "नाम का टैग, फ़ोन स्टैंड, डिब्बा या हुक से शुरू करें",
   "Pick from ten colours": "दस रंगों में से चुनें",
-  "Ask for sensors, screens and other parts too": "सेंसर, स्क्रीन और दूसरे पार्ट भी माँगें"
+  "Ask for sensors, screens and other parts too": "सेंसर, स्क्रीन और दूसरे पार्ट भी माँगें",
+  "Product": "प्रोडक्ट",
+  "Help": "मदद",
+  "Homes and Stores": "घर और स्टोर",
+  "Care plan": "Care प्लान",
+  "Questions": "सवाल",
+  "Setup steps": "सेटअप के चरण"
  },
  "gu": {
   "FrostGuard | Fridge and freezer door alarm": "FrostGuard | ફ્રિજ અને ફ્રીઝરના દરવાજાનું એલાર્મ",
@@ -1026,6 +1032,12 @@ window.fgWords = {
   "Join shapes, cut holes, add text or draw your own": "આકાર જોડો, કાણાં કાપો, લખાણ ઉમેરો અથવા જાતે દોરો",
   "Start from a name tag, phone stand, box or hook": "નામનું ટૅગ, ફોન સ્ટૅન્ડ, બૉક્સ કે હૂકથી શરૂ કરો",
   "Pick from ten colours": "દસ રંગમાંથી પસંદ કરો",
-  "Ask for sensors, screens and other parts too": "સેન્સર, સ્ક્રીન અને બીજા પાર્ટ પણ માગો"
+  "Ask for sensors, screens and other parts too": "સેન્સર, સ્ક્રીન અને બીજા પાર્ટ પણ માગો",
+  "Product": "પ્રોડક્ટ",
+  "Help": "મદદ",
+  "Homes and Stores": "ઘર અને સ્ટોર",
+  "Care plan": "Care પ્લાન",
+  "Questions": "સવાલો",
+  "Setup steps": "સેટઅપનાં પગલાં"
  }
 };

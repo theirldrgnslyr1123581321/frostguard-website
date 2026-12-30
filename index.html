@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 <a class="skip" href="#problem">Skip to content</a>
@@ -28,7 +28,10 @@
   <select id="lang" aria-label="Language"><option>English</option></select>
   <button id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
   <div class="links" id="links">
-    <a href="#problem">Problem</a><a href="#alarm">Alarm</a><a href="#process">Process</a><a href="#app">App</a><a href="#tryapp">Try it</a><a href="#features">Features</a><a href="#packaging">Packaging</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="guide.html">Guide</a><a href="#contact">Contact</a>
+    <details name="menu"><summary>Product</summary><div><a href="#problem">Problem</a><a href="#alarm">Alarm</a><a href="#process">Process</a><a href="#features">Features</a><a href="#packaging">Packaging</a></div></details>
+    <details name="menu"><summary>App</summary><div><a href="#app">The app</a><a href="#tryapp">Try it</a></div></details>
+    <details name="menu"><summary>Shop</summary><div><a href="#shop">Homes and Stores</a><a href="#care">Care plan</a><a href="maker.html">Make your own</a></div></details>
+    <details name="menu"><summary>Help</summary><div><a href="#faq">Questions</a><a href="guide.html">Setup steps</a><a href="#contact">Contact</a></div></details>
   </div>
   <div id="progress"></div>
 </nav>
@@ -396,9 +399,9 @@
   </div>
 </dialog>
 
-<script src="js/words.js?v=6"></script>
+<script src="js/words.js?v=7"></script>
 <script src="js/lang.js?v=1"></script>
-<script src="js/main.js?v=12"></script>
+<script src="js/main.js?v=13"></script>
 <script src="js/viewer.js?v=6"></script>
 <script src="js/demo.js?v=1"></script>
 </body>
