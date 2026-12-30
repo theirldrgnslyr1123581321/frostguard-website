@@ -70,7 +70,7 @@ document.querySelectorAll(".unit3d").forEach(canvas => {
   function tick(t) {
     frame = 0;
     if (!visible || !count) return;
-    const dt = Math.min(50, t - last), e = calm.matches ? 1 : 1 - Math.exp(-dt / 230); last = t;
+    const dt = Math.min(50, t - last), e = calm.matches ? 1 : 1 - Math.exp(-dt / (mode === "build" ? 90 : 230)); last = t;
     let moving = false;
     const near = (now, to) => { if (Math.abs(to - now) < .002) return to; moving = true; return now + (to - now) * e; };
     at.forEach((v, i) => at[i] = near(v, goal[i]));
@@ -100,21 +100,22 @@ document.querySelectorAll(".unit3d").forEach(canvas => {
     if (spread) { spin = false; face(-1); }
     wake();
   }
-  // Build mode plays by itself: the view turns, the new parts appear, then slide into place
+  // Build mode plays by itself: the view turns while the new parts slide into place
+  const STEP_MS = 600;                                              // time between steps
   function playStep(i) {
     step = i;
     const s = STEPS[i], placed = STEPS.slice(0, i).flatMap(x => x.add);
     AWAY.forEach((_, g) => {
       const fresh = s.add.includes(g);
       show[g] = fresh || placed.includes(g) ? 1 : 0;
-      at[g] = goal[g] = fresh && !calm.matches ? 1 : 0;
+      at[g] = fresh && !calm.matches ? 1 : 0; goal[g] = 0;
     });
     if (!held) face(s.yaw);
     q(".count").textContent = `Step ${i + 1} of ${STEPS.length}`;
     q(".steps h3").textContent = s.title; q(".steps .what").textContent = s.text;
     q(".bar").style.transform = `scaleX(${(i + 1) / STEPS.length})`;
     wake();
-    timer = setTimeout(() => { goal.fill(0); wake(); timer = setTimeout(next, 2300); }, 1000);
+    timer = setTimeout(next, calm.matches ? 2500 : STEP_MS);
   }
   function next() {
     if (!visible) { timer = setTimeout(next, 500); return; }        // waits while it is scrolled out of view
