@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrostGuard 3D maker</title>
+<meta name="description" content="Design your own 3D part in the browser and send it to us for printing.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/maker.css?v=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="maker">
+<nav class="stuck" aria-label="Main">
+  <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a>
+  <select id="lang" aria-label="Language"><option>English</option></select>
+  <a class="pill back" href="index.html">Back to site</a>
+</nav>
+<main>
+  <header class="top"><h1>3D <em>maker</em></h1><p>Design your own part, then send it to us. We'll reply with the price to print it.</p></header>
+  <div class="bench">
+    <aside class="panel" aria-label="Add shapes">
+      <h2>Add a shape</h2>
+      <div class="shapes" id="shapes"></div>
+      <h2>Start from</h2>
+      <div class="starts" id="starts"></div>
+    </aside>
+    <section class="plate" aria-label="Your design">
+      <canvas id="view" tabindex="0" aria-label="3D view of your design. Drag to turn it."></canvas>
+      <div class="bar3 modes3" role="group" aria-label="Tool"><button data-mode="translate" aria-pressed="true">Move</button><button data-mode="rotate" aria-pressed="false">Turn</button><button data-mode="scale" aria-pressed="false">Resize</button></div>
+      <div class="bar3 hist3"><button id="undo">Undo</button><button id="redo">Redo</button><button id="fit">Show all</button></div>
+      <p class="wait" id="wait" role="status">Loading the 3D tools...</p>
+      <div class="facts"><span id="facts" aria-live="polite"></span><span id="warn" role="status"></span></div>
+    </section>
+    <aside class="panel" aria-label="Selected shape">
+      <h2>Shapes</h2>
+      <p class="none" id="none">Nothing here yet. Add a shape to start.</p>
+      <div class="list" id="list"></div>
+      <form id="edit" hidden autocomplete="off">
+        <div class="seg" role="group" aria-label="Solid or hole"><button type="button" id="asSolid">Solid</button><button type="button" id="asHole">Hole</button></div>
+        <p class="tiny">A hole cuts through every solid it touches.</p>
+        <label id="textBox">Text<input id="text" maxlength="24"></label>
+        <label id="wallBox">Wall (mm)<input id="wall" type="number" min="0.8" max="100" step="0.2"></label>
+        <label id="cornerBox">Corner roundness (mm)<input id="corner" type="number" min="0" max="120" step="0.5"></label>
+        <label id="sidesBox"><span id="sidesName">Sides</span><input id="sides" type="number" min="3" max="24" step="1"></label>
+        <fieldset><legend>Size (mm)</legend><div class="xyz" id="size"></div></fieldset>
+        <fieldset><legend>Position (mm)</legend><div class="xyz" id="pos"></div></fieldset>
+        <fieldset><legend>Turn (degrees)</legend><div class="xyz" id="rot"></div></fieldset>
+        <div class="acts"><button type="button" id="drop">Put on plate</button><button type="button" id="centre">Centre</button><button type="button" id="copy">Duplicate</button><button type="button" id="flip">Mirror</button><button type="button" id="del">Delete</button></div>
+      </form>
+      <div class="send3"><div class="dots" id="tints" role="group" aria-label="Print colour"></div>
+        <button class="pill full" id="openSend">Send for printing</button><button class="pill" id="save">Download print file</button></div>
+    </aside>
+  </div>
+  <section class="wrap3" id="parts">
+    <h2>Add <em>parts</em></h2>
+    <p>Building something electronic? Tell us which parts you'd like and we'll include them in your price.</p>
+    <div class="partgrid" id="partList"></div>
+    <button class="pill full" id="openSend2">Ask for a price</button>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><div class="foot"><a href="index.html#shop">Shop</a><a href="guide.html">Setup guide</a><a href="index.html#contact">Contact us</a></div><span>© 2026 FrostGuard</span></div></footer>
+
+<dialog id="drawBox" class="dlg" aria-labelledby="drawTitle">
+  <button class="shut" data-close aria-label="Close">&times;</button>
+  <h3 id="drawTitle">Draw a shape</h3>
+  <p class="note">Tap to place corners, or hold and draw. We'll join the ends and give it thickness.</p>
+  <canvas id="pad" width="480" height="480"></canvas>
+  <div class="btnrow"><button class="pill full" id="padDone">Make it 3D</button><button class="pill" id="padBack">Remove last</button><button class="pill" id="padClear">Clear</button></div>
+  <p class="err" id="padSay" role="alert"></p>
+</dialog>
+
+<dialog id="sendBox" class="dlg" aria-labelledby="sendTitle">
+  <button class="shut" data-close aria-label="Close">&times;</button>
+  <form id="sendForm">
+    <h3 id="sendTitle">Ask for a price</h3>
+    <p class="note" id="sendWhat"></p>
+    <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+    <div class="two" id="printBits"><label>Copies<input name="copies" type="number" min="1" max="100" value="1" required></label><label>Print colour<select name="colour" id="colour"></select></label></div>
+    <label>Anything else we should know? (optional)<textarea name="notes" rows="2" maxlength="400"></textarea></label>
+    <p class="note">Your message opens ready to send to 77108 07348. We'll check it and reply with the final price. Nothing is printed until you agree.</p>
+    <p class="note">We don't print weapons, weapon parts or copies of designs you don't have the right to use.</p>
+    <div class="btnrow"><button class="pill full" data-way="wa">WhatsApp</button><button class="pill" data-way="sms">Text message</button><button class="pill" data-way="share" id="shareBtn" hidden>Share the file</button></div>
+    <p class="err" id="sendSay" role="alert"></p>
+  </form>
+</dialog>
+<script src="js/words.js?v=6"></script>
+<script src="js/lang.js?v=1"></script>
+<script type="module" src="js/maker.js?v=1"></script>
+</body>
+</html>
