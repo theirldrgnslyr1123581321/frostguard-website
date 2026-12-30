@@ -1,18 +1,48 @@
 (() => {
-  // ---------- SHOP: the Google Form for each version ----------
+  // ---------- SHOP: where each order goes ----------
+  // Orders are typed on this site and sent to these Google Forms, which fill the two orders sheets.
+  // The numbers are the forms' own question IDs. If a question is deleted, added or made required in Google Forms, update this too.
   const ORDER = {
-    home: "https://docs.google.com/forms/d/e/1FAIpQLSc4DYhaByHdVAAYeIc-lwBWHVQ6PGzcCxyqwFFHfEpviHDQEw/viewform",
-    store: "https://docs.google.com/forms/d/e/1FAIpQLSeyg7G0wSvELljS26WhmufJnVchdjSrirzYv_46vxW7Zip_8w/viewform"
+    home: { title: "FrostGuard for Homes", price: 5200, form: "1FAIpQLSc4DYhaByHdVAAYeIc-lwBWHVQ6PGzcCxyqwFFHfEpviHDQEw",
+      ask: { name: 1528704812, phone: 947756620, email: 584465497, units: 1088549450, colour: 1151115766, address: 78435670, city: 113905201, pin: 245254385, notes: 719251053 } },
+    store: { title: "FrostGuard for Stores", price: 6000, form: "1FAIpQLSeyg7G0wSvELljS26WhmufJnVchdjSrirzYv_46vxW7Zip_8w",
+      ask: { store: 1811738998, name: 1436074635, phone: 163328720, email: 1023300582, units: 1305012520, colour: 1952482797, address: 1181073900, city: 890073766, pin: 894202870, notes: 649095662 } }
   };
 
   const $ = id => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  document.querySelectorAll("[data-order]").forEach(a => {
-    const link = ORDER[a.dataset.order];
-    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
-    else a.onclick = e => { e.preventDefault(); a.nextElementSibling.textContent = "The order form is being set up. Please check back soon."; };
-  });
+  const box = $("order");
+  if (box) {
+    const form = box.querySelector("form"), field = form.elements, send = $("orderSend"), say = $("orderSay");
+    let kind = "home", busy = false;
+    const total = () => { const n = field.units.valueAsNumber; $("orderTotal").textContent = "₹" + (ORDER[kind].price * (n >= 1 && n <= 50 ? Math.floor(n) : 1)).toLocaleString("en-IN"); };
+    document.querySelectorAll("[data-order]").forEach(b => b.onclick = () => {
+      const store = b.dataset.order === "store";
+      kind = b.dataset.order; $("orderTitle").textContent = ORDER[kind].title;
+      box.querySelectorAll("[data-store]").forEach(e => e.hidden = !store);
+      field.store.disabled = !store;
+      $("askName").textContent = store ? "Contact person" : "Full name"; $("askAddress").textContent = store ? "Store address" : "Delivery address";
+      field.colour.value = b.closest(".stage").querySelector(".tintname").textContent;   // the colour they picked on the model
+      form.hidden = false; $("orderDone").hidden = true; say.textContent = ""; total(); box.showModal();
+    });
+    box.querySelectorAll("[data-close]").forEach(b => b.onclick = () => box.close());
+    field.units.oninput = total;
+    form.onsubmit = async e => {
+      e.preventDefault(); if (busy) return;
+      // spaces alone don't count as an answer
+      for (const f of form.querySelectorAll("input:not([type=number]),textarea")) { f.value = f.value.trim(); if (!f.checkValidity()) { f.reportValidity(); return; } }
+      const { ask, form: id } = ORDER[kind], body = new URLSearchParams();
+      for (const k in ask) if (field[k].value) body.append("entry." + ask[k], field[k].value);
+      busy = send.disabled = true; send.textContent = "Sending..."; say.textContent = "";
+      try {
+        // Google doesn't let a website read its reply, so this can only tell that the order left, not that it was saved
+        await fetch(`https://docs.google.com/forms/d/e/${id}/formResponse`, { method: "POST", mode: "no-cors", body, signal: AbortSignal.timeout && AbortSignal.timeout(20000) });
+        form.reset(); form.hidden = true; $("orderDone").hidden = false; $("orderDone").focus();
+      } catch { say.textContent = "Your order wasn't confirmed as sent. Check your internet and try again."; }
+      busy = send.disabled = false; send.textContent = "Send order";
+    };
+  }
 
   // ---------- menu, progress line, current section ----------
   const nav = $("nav"), menu = $("menuBtn");

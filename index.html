@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#problem">Skip to content</a>
@@ -172,8 +172,8 @@
           <li>Quiet hours silence the buzzer at night, unless a door is left open for 5 minutes</li>
           <li>Shopping list with everyday kitchen items</li>
         </ul>
-        <a class="pill" data-order="home" href="#shop">Order for home</a>
-        <p class="note" role="status">Orders are open.</p>
+        <button class="pill" data-order="home">Order for home</button>
+        <p class="note">Orders are open.</p>
       </div>
     </article>
     <article class="card stage">
@@ -205,8 +205,8 @@
           <li>Phone alert when a door is opened after closing time, and the buzzer works at all hours</li>
           <li>Restock list with items shops sell</li>
         </ul>
-        <a class="pill" data-order="store" href="#shop">Order for store</a>
-        <p class="note" role="status">Orders are open.</p>
+        <button class="pill" data-order="store">Order for store</button>
+        <p class="note">Orders are open.</p>
       </div>
     </article>
   </div>
@@ -215,7 +215,38 @@
 </main>
 
 <footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><span>© 2026 FrostGuard</span></div></footer>
-<script src="js/main.js?v=6"></script>
+<dialog id="order" aria-labelledby="orderTitle">
+  <button class="shut" data-close aria-label="Close">&times;</button>
+  <form>
+    <h3 id="orderTitle"></h3>
+    <p class="soon" data-store><b>New design.</b> The touch screen version is still being made, so the finished unit may look or work differently.</p>
+    <label data-store>Store name<input name="store" required maxlength="100" autocomplete="organization"></label>
+    <label><span id="askName">Full name</span><input name="name" required maxlength="100" autocomplete="name"></label>
+    <label>Phone or WhatsApp number<input name="phone" type="tel" required pattern="[+]?[0-9 \-]{10,16}" title="Enter a valid phone number, using digits only" autocomplete="tel"></label>
+    <label>Email (optional)<input name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Enter a full email address" maxlength="150" autocomplete="email"></label>
+    <div class="two">
+      <label>Units<input name="units" type="number" required min="1" max="50" step="1" value="1" inputmode="numeric"></label>
+      <label>Case colour<select name="colour" required><option>FrostGuard red</option><option>Pink</option><option>White</option><option>Black</option><option>Blue</option><option>Sky blue</option><option>Green</option><option>Mint</option><option>Yellow</option><option>Orange</option></select></label>
+    </div>
+    <label><span id="askAddress">Delivery address</span><textarea name="address" required rows="3" maxlength="500" autocomplete="street-address"></textarea></label>
+    <div class="two">
+      <label>City<input name="city" required maxlength="80" autocomplete="address-level2"></label>
+      <label>PIN code<input name="pin" required pattern="[1-9][0-9]{5}" title="Enter a 6-digit PIN code" maxlength="6" inputmode="numeric" autocomplete="postal-code"></label>
+    </div>
+    <label>Anything else we should know? (optional)<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+    <p class="total">Total <b id="orderTotal"></b></p>
+    <p class="note">No payment now. We'll contact you to confirm your order. Your answers are sent to the FrostGuard team through Google Forms.</p>
+    <button class="pill" id="orderSend">Send order</button>
+    <p class="err" id="orderSay" role="alert"></p>
+  </form>
+  <div id="orderDone" tabindex="-1" hidden>
+    <h3>Order request sent</h3>
+    <p>Thank you! We'll contact you on the number you gave to confirm it.</p>
+    <button class="pill" data-close>Done</button>
+  </div>
+</dialog>
+
+<script src="js/main.js?v=7"></script>
 <script src="js/viewer.js?v=5"></script>
 </body>
 </html>

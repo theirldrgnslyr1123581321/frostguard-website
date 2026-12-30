@@ -134,6 +134,20 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .tints button{width:32px;height:32px;border-radius:50%;padding:0;border:2px solid #4a4a45;background:var(--c)}.tints button[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:2px}
 .soon{border-left:3px solid var(--hot);padding-left:14px}.soon b{color:var(--ink)}
 
+/* order form */
+#order{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:28px;border:1px solid var(--line);border-radius:28px;background:var(--card);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#order::backdrop{background:rgba(0,0,0,.75)}
+#order form,#orderDone{display:grid;gap:16px}#order [hidden]{display:none}#orderDone:focus{outline:none}
+#order h3{font:400 34px/1.1 var(--big);text-transform:uppercase;padding-right:44px}
+#order label{display:grid;gap:6px;font-size:15px;font-weight:600;align-content:start}
+#order :is(input,select,textarea){width:100%;min-width:0;font:400 16px/1.4 var(--text);color:var(--ink);background:#0b0b0b;border:1px solid #6b6b64;border-radius:12px;padding:11px 13px}
+#order select{height:47px}#order textarea{resize:vertical}
+#order .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}#order .two:has(select){grid-template-columns:3fr 4fr}#order select{padding-right:4px}
+#order .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}#order .total b{font-size:26px}
+#order .note{margin:0}#order .err{color:#ff8d80;font-weight:600}#order .err:empty{display:none}#order .pill{justify-self:start}
+#order .shut{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0b0b0b;font-size:26px;line-height:1}
+body:has(#order[open]){overflow:hidden}
+
 /* setup guide */
 .guide{padding:120px 0 20px}.back{text-decoration:none}
 .guide h1{font:400 clamp(54px,9vw,115px)/1.08 var(--big);text-transform:uppercase}.guide h1 em{font-style:normal;color:var(--hot)}
