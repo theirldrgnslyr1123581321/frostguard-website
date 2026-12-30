@@ -680,7 +680,9 @@ window.fgWords = {
   "Too many tries. Wait an hour, or call us on 77108 07348.": "बहुत बार कोशिश हो चुकी है। एक घंटा रुकें या 77108 07348 पर कॉल करें।",
   "We couldn't find that order. Check the number and use the phone you ordered with.": "हमें यह ऑर्डर नहीं मिला। नंबर जाँचें और वही फ़ोन नंबर लिखें जिससे ऑर्डर किया था।",
   "We couldn't check right now. Try again, or call us on 77108 07348.": "हम अभी जाँच नहीं पाए। फिर कोशिश करें या 77108 07348 पर कॉल करें।",
-  "No payment now. We'll contact you to confirm your order. Your answers are saved in the FrostGuard team's private Google Sheets.": "अभी कोई भुगतान नहीं। ऑर्डर पक्का करने के लिए हम आपसे संपर्क करेंगे। आपके जवाब FrostGuard टीम की निजी Google Sheets में सेव होते हैं।"
+  "No payment now. We'll contact you to confirm your order. Your answers are saved in the FrostGuard team's private Google Sheets.": "अभी कोई भुगतान नहीं। ऑर्डर पक्का करने के लिए हम आपसे संपर्क करेंगे। आपके जवाब FrostGuard टीम की निजी Google Sheets में सेव होते हैं।",
+  "LCD screen, 16×2": "LCD स्क्रीन, 16×2",
+  "Keypads, and LCD, OLED and 3.5 inch screens": "कीपैड, और LCD, OLED और 3.5 इंच स्क्रीन"
  },
  "gu": {
   "FrostGuard | Fridge and freezer door alarm": "FrostGuard | ફ્રિજ અને ફ્રીઝરના દરવાજાનું એલાર્મ",
@@ -1362,6 +1364,8 @@ window.fgWords = {
   "Too many tries. Wait an hour, or call us on 77108 07348.": "ઘણી વાર પ્રયત્ન થયો છે. એક કલાક રાહ જુઓ અથવા 77108 07348 પર કૉલ કરો.",
   "We couldn't find that order. Check the number and use the phone you ordered with.": "અમને આ ઓર્ડર મળ્યો નહીં. નંબર તપાસો અને જે ફોનથી ઓર્ડર કર્યો હતો તે જ લખો.",
   "We couldn't check right now. Try again, or call us on 77108 07348.": "અમે અત્યારે તપાસી શક્યા નહીં. ફરી પ્રયત્ન કરો અથવા 77108 07348 પર કૉલ કરો.",
-  "No payment now. We'll contact you to confirm your order. Your answers are saved in the FrostGuard team's private Google Sheets.": "અત્યારે કોઈ ચુકવણી નહીં. ઓર્ડર પાકો કરવા અમે તમારો સંપર્ક કરીશું. તમારા જવાબ FrostGuard ટીમની ખાનગી Google Sheets માં સેવ થાય છે."
+  "No payment now. We'll contact you to confirm your order. Your answers are saved in the FrostGuard team's private Google Sheets.": "અત્યારે કોઈ ચુકવણી નહીં. ઓર્ડર પાકો કરવા અમે તમારો સંપર્ક કરીશું. તમારા જવાબ FrostGuard ટીમની ખાનગી Google Sheets માં સેવ થાય છે.",
+  "LCD screen, 16×2": "LCD સ્ક્રીન, 16×2",
+  "Keypads, and LCD, OLED and 3.5 inch screens": "કીપેડ, અને LCD, OLED અને 3.5 ઇંચ સ્ક્રીન"
  }
 };
