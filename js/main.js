@@ -47,11 +47,15 @@
       body.set("entry." + ask.notes, `[Order ${ticket}] ${field.notes.value}`.trim());
       if (field.care.checked) body.set("entry." + ask.notes, `[Order ${ticket}] [${only ? "CARE PLAN ONLY, NO NEW UNIT (ignore the colour)" : "FrostGuard Care: YES"}, ₹${ORDER[kind].care}/month per unit] ${field.notes.value}`.trim());
       busy = send.disabled = true; send.textContent = T("Sending..."); say.textContent = "";
-      try {
-        // Google doesn't let a website read its reply, so this can only tell that the order left, not that it was saved
-        await fetch(`https://docs.google.com/forms/d/e/${id}/formResponse`, { method: "POST", mode: "no-cors", body, signal: AbortSignal.timeout && AbortSignal.timeout(20000) });
+      // The order goes to the team's sheet, which answers when it's saved, and to the Google Form as a backup.
+      // Google doesn't let a website read a form's reply, so that one can only tell that the order left.
+      const v = k => field[k].value, sheet = fgOrders.ask({ do: "order", number: ticket, kind, only, care: field.care.checked, units: field.units.valueAsNumber, colour: v("colour"), store: v("store"), name: v("name"), phone: v("phone"), email: v("email"), address: v("address"), city: v("city"), pin: v("pin"), notes: v("notes") }).then(r => r.ok === true).catch(() => false);
+      const backup = fetch(`https://docs.google.com/forms/d/e/${id}/formResponse`, { method: "POST", mode: "no-cors", body, signal: AbortSignal.timeout && AbortSignal.timeout(20000) }).then(() => true).catch(() => false);
+      const saved = await sheet, left = await backup;
+      if (saved || left) {
+        $("orderSaved").hidden = !saved; $("orderTrack").href = "track.html#" + ticket;
         form.reset(); form.hidden = true; $("orderNo").textContent = ticket; $("orderDone").hidden = false; $("orderDone").focus();
-      } catch { say.textContent = T("Your order wasn't confirmed as sent. Check your internet and try again, or call 77108 07348."); }
+      } else say.textContent = T("Your order wasn't confirmed as sent. Check your internet and try again, or call 77108 07348.");
       busy = send.disabled = false; send.textContent = T("Send order");
     };
   }

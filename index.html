@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 <a class="skip" href="#problem">Skip to content</a>
@@ -31,7 +31,7 @@
     <details name="menu"><summary>Product</summary><div><a href="#problem">Problem</a><a href="#alarm">Alarm</a><a href="#process">Process</a><a href="#features">Features</a><a href="#packaging">Packaging</a></div></details>
     <details name="menu"><summary>App</summary><div><a href="#app">The app</a><a href="#tryapp">Try it</a></div></details>
     <details name="menu"><summary>Shop</summary><div><a href="#shop">Homes and Stores</a><a href="#care">Care plan</a><a href="maker.html">Make your own</a><a href="#spares">Extra parts</a></div></details>
-    <details name="menu"><summary>Help</summary><div><a href="#faq">Questions</a><a href="guide.html">Setup steps</a><a href="#contact">Contact</a></div></details>
+    <details name="menu"><summary>Help</summary><div><a href="#faq">Questions</a><a href="track.html">Track my order</a><a href="guide.html">Setup steps</a><a href="#contact">Contact</a></div></details>
   </div>
   <div id="progress"></div>
 </nav>
@@ -371,7 +371,7 @@
 </div></section>
 </main>
 
-<footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><div class="foot"><a href="#shop">Shop</a><a href="maker.html">3D maker</a><button data-app="home">Home app</button><button data-app="store">Store app</button><a href="guide.html">Setup guide</a><a href="#faq">FAQ</a><a href="#contact">Contact us</a></div><span>© 2026 FrostGuard</span></div></footer>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><div class="foot"><a href="#shop">Shop</a><a href="maker.html">3D maker</a><button data-app="home">Home app</button><button data-app="store">Store app</button><a href="track.html">Track my order</a><a href="guide.html">Setup guide</a><a href="#faq">FAQ</a><a href="#contact">Contact us</a></div><span>© 2026 FrostGuard</span></div></footer>
 <dialog id="openApp" class="dlg" aria-labelledby="appTitle">
   <button class="shut" data-close aria-label="Close">&times;</button>
   <form method="get" target="_blank" rel="noopener">
@@ -406,7 +406,7 @@
     <label class="check" data-unit><input type="checkbox" name="care"><span id="careAsk">Add FrostGuard Care, ₹199 a month for each unit</span></label>
     <p class="total" data-unit>Total <b id="orderTotal"></b></p>
     <p class="total" id="careLine" hidden><span>FrostGuard Care, each month</span> <b id="careTotal"></b></p>
-    <p class="note">No payment now. We'll contact you to confirm your order. Your answers are sent to the FrostGuard team through Google Forms.</p>
+    <p class="note">No payment now. We'll contact you to confirm your order. Your answers are saved in the FrostGuard team's private Google Sheets.</p>
     <button class="pill full" id="orderSend">Send order</button>
     <p class="err" id="orderSay" role="alert"></p>
   </form>
@@ -415,13 +415,15 @@
     <p class="total"><span>Your order number</span> <b id="orderNo" data-nolang></b></p>
     <p>Take a screenshot or write it down. Tell us this number if you call or message about your order.</p>
     <p>Thank you! We'll contact you on the number you gave to confirm it.</p>
+    <p id="orderSaved" hidden><a class="pill full" id="orderTrack" href="track.html">Track my order</a></p>
     <button class="pill" data-close>Done</button>
   </div>
 </dialog>
 
-<script src="js/words.js?v=13"></script>
+<script src="js/words.js?v=14"></script>
 <script src="js/lang.js?v=1"></script>
-<script src="js/main.js?v=14"></script>
+<script src="js/backend.js?v=1"></script>
+<script src="js/main.js?v=15"></script>
 <script src="js/viewer.js?v=6"></script>
 <script src="js/demo.js?v=1"></script>
 </body>

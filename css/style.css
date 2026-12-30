@@ -252,3 +252,7 @@ kbd{display:inline-block;min-width:28px;text-align:center;font:700 15px/1.6 var(
 .dlg label.check{display:flex;gap:12px;align-items:center;cursor:pointer}.dlg .check input{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--hot)}
 @media(max-width:900px){.care{grid-template-columns:minmax(0,1fr);gap:26px;padding:28px 0}}
 .care .ask{color:var(--ink);font-weight:700;margin-bottom:-6px}
+
+/* order tracking */
+.track .card{padding:24px;margin:22px 0;max-width:560px}.track label{display:block;font-weight:600;margin-bottom:16px}.track input{display:block;width:100%;margin-top:6px;background:#0b0b0b;color:var(--ink);border:1px solid #6b6b64;border-radius:12px;padding:12px 14px;font:600 17px var(--text)}
+.track .big{font:700 30px var(--text);margin:0}.steps5{list-style:none;padding:0;margin:18px 0}.steps5 li{position:relative;padding:0 0 18px 30px;color:var(--mute)}.steps5 li:before{content:"";position:absolute;left:3px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid #6b6b64;background:var(--card)}.steps5 li:not(:last-child):after{content:"";position:absolute;left:10px;top:22px;bottom:-4px;width:2px;background:#44443e}.steps5 .past{color:var(--ink)}.steps5 .past:before,.steps5 .now:before{background:var(--hot);border-color:var(--hot)}.steps5 .now{color:var(--ink);font-weight:700}#trackMsgBox{border-left:3px solid var(--hot);padding-left:14px;margin-top:16px}#trackMsg{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0}

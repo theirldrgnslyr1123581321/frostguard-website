@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your FrostGuard order</title>
+<meta name="description" content="See where your FrostGuard order is, using your order number and phone number.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body>
+<a class="skip" href="#trackForm">Skip to the form</a>
+<nav class="stuck" aria-label="Main">
+  <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a>
+  <select id="lang" aria-label="Language"><option>English</option></select>
+  <a class="pill back" href="index.html">Back to site</a>
+</nav>
+
+<main class="guide track"><div class="wrap">
+  <h1>Track your <em>order</em></h1>
+  <p class="lead">Type your order number and the phone number you ordered with.</p>
+  <form id="trackForm" class="card" novalidate>
+    <label>Order number<input name="number" required pattern="FG-[2-9A-HJ-NP-Z]{5}" title="It looks like FG-2MB74" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="FG-"></label>
+    <label>Phone number<input name="phone" type="tel" required pattern="[+]?[0-9 \-]{10,16}" title="Enter a valid phone number, using digits only" autocomplete="tel"></label>
+    <button class="pill full" id="trackGo">Check my order</button>
+    <p class="err" id="trackSay" role="alert"></p>
+  </form>
+  <section class="card" id="trackOut" tabindex="-1" hidden aria-label="Your order">
+    <p class="big" id="trackNo" data-nolang></p>
+    <p class="note" id="trackWhat"></p>
+    <ol class="steps5" id="trackSteps"></ol>
+    <p id="trackNow"></p>
+    <div id="trackMsgBox" hidden><b>Message from us</b><p id="trackMsg" data-nolang></p></div>
+  </section>
+  <p class="limits">Lost your order number? Call us on <a href="tel:+917710807348">77108 07348</a>.</p>
+</div></main>
+
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><div class="foot"><a href="index.html#contact">Contact us</a></div><span>© 2026 FrostGuard</span></div></footer>
+<script src="js/words.js?v=14"></script>
+<script src="js/lang.js?v=1"></script>
+<script src="js/backend.js?v=1"></script>
+<script src="js/track.js?v=1"></script>
+</body>
+</html>
