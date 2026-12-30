@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrostGuard 3D prints</title>
+<meta name="description" content="Wall hooks, cable clips and labels for your FrostGuard, plus name tags, keyrings and stands. Pick one, choose a colour and ask for a price.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/prints.css?v=1">
+</head>
+<body>
+<a class="skip" href="#own">Skip to the prints</a>
+<nav class="stuck" aria-label="Main">
+  <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a>
+  <select id="lang" aria-label="Language"><option>English</option></select>
+  <a class="pill back" href="index.html">Back to site</a>
+</nav>
+
+<main class="guide prints"><div class="wrap">
+  <h1>3D <em>prints</em></h1>
+  <p class="lead">Pick what you want and choose a colour. We'll reply with the price, print it and send it to you. You don't need a printer or any design skills.</p>
+
+  <h2>For your FrostGuard</h2>
+  <p class="sub">Made to go with your alarm.</p>
+  <div class="grid4" id="own"></div>
+
+  <h2>Made for you</h2>
+  <p class="sub">Small things with your own name or colour.</p>
+  <div class="grid4" id="fun"></div>
+
+  <h2 id="file">Already have a file?</h2>
+  <p class="sub">Send us any 3D design and we'll tell you the price.</p>
+  <form class="card filecard" id="fileForm" novalidate>
+    <label>Your file<input type="file" id="printFile" accept=".stl,.3mf,.obj,.glb,.step,.stp"></label>
+    <div id="fileTint"></div>
+    <p class="err" id="fileSay" role="alert"></p>
+    <button class="pill full">Ask for a price</button>
+    <p class="note">STL, 3MF, OBJ, GLB or STEP. The file stays on your device until you attach it to your message.</p>
+  </form>
+
+  <p class="limits"><b>Want to design something yourself?</b> Try our <a href="maker.html">3D maker</a>. It works in your browser and it's free.</p>
+</div></main>
+
+<div class="askbar" id="bar" hidden><span id="barSay" role="status"></span><button class="pill full" id="barGo">Ask for a price</button></div>
+
+<dialog id="askBox" class="dlg" aria-labelledby="askTitle">
+  <button class="shut" data-close aria-label="Close">&times;</button>
+  <form id="askForm">
+    <h3 id="askTitle">Ask for a price</h3>
+    <ul id="lines"></ul>
+    <p class="soon" id="attach" hidden><b>Attach this file to your message:</b> <span id="attachName" data-nolang></span></p>
+    <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+    <label>Anything else we should know? (optional)<textarea name="notes" rows="2" maxlength="400"></textarea></label>
+    <p class="note">Your message opens ready to send to 77108 07348. We'll check it and reply with the final price. Nothing is printed until you agree.</p>
+    <p class="note">We don't print weapons, weapon parts or copies of designs you don't have the right to use.</p>
+    <div class="btnrow"><button class="pill full" data-way="wa">WhatsApp</button><button class="pill" data-way="sms">Text message</button><button class="pill" data-way="share" id="askShare" hidden>Share the file</button></div>
+    <p class="err" id="askSay" role="alert"></p>
+  </form>
+</dialog>
+
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><div class="foot"><a href="index.html#contact">Contact us</a></div><span>© 2026 FrostGuard</span></div></footer>
+<script src="js/words.js?v=16"></script>
+<script src="js/lang.js?v=1"></script>
+<script src="js/ready.js?v=1"></script>
+<script src="js/prints.js?v=1"></script>
+</body>
+</html>
