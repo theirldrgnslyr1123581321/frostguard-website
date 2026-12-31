@@ -383,7 +383,7 @@ const title = a => a.t === "group" ? T(a.x || "Group") : a.t === "mesh" ? a.x ||
 function panel() {
   const a = only(), some = sel.length > 0, locked = sel.some(i => parts[i].l);
   $("none").hidden = !!parts.length; $("edit").hidden = !a || !!a.l; $("alignBox").hidden = sel.length < 2 || locked;
-  $("list").replaceChildren(...parts.map((p, i) => { const b = document.createElement("button"); b.textContent = `${i + 1} ${title(p)}${p.l ? " 🔒" : ""}`; b.className = (p.h ? "hole " : "") + (p.v ? "off" : ""); b.setAttribute("aria-pressed", sel.includes(i)); b.onclick = e => e.shiftKey || $("several").checked ? toggle(i) : select(sel.length === 1 && sel[0] === i ? [] : [i]); return b; }));
+  $("list").replaceChildren(...parts.map((p, i) => { const b = document.createElement("button"); b.textContent = `${title(p)}${p.l ? " 🔒" : ""}`; b.className = (p.h ? "hole " : "") + (p.v ? "off" : ""); b.setAttribute("aria-pressed", sel.includes(i)); b.onclick = e => e.shiftKey || $("several").checked ? toggle(i) : select(sel.length === 1 && sel[0] === i ? [] : [i]); return b; }));
   const on = (id, ok) => { $(id).disabled = !ok; };
   on("undo", undo.length); on("redo", redo.length); on("save", info); on("check", info); on("keep", parts.length); on("openSend", info); on("openSend3", info); on("all", parts.length); on("copy", some); on("clip", some); on("paste", clip); on("hide", some); on("lock", some); on("del", some && !locked);
   on("group", sel.length > 1 && !locked); on("ungroup", !locked && sel.some(i => parts[i].k)); $("showHidden").hidden = !parts.some(p => p.v); $("lock").textContent = T(locked ? "Unlock" : "Lock"); $("many").hidden = parts.length < 2;
