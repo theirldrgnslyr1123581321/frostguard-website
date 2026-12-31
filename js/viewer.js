@@ -214,11 +214,11 @@ function show3d(canvas) {
     { add: [0], yaw: FRONT, title: "Print the case", text: "The case, lid, clamps and screws are all 3D printed." },
     { add: [1, 2], yaw: BACK, title: "Fit the screens", text: "Both screens go in from the back and line up with their windows." },
     { add: [3], yaw: BACK, title: "Add the clamps", text: "Printed bars sit behind the screens to hold them flat." },
-    { add: [4], yaw: BACK, title: "Turn in the screws", text: "The clamp screws have tall grips, so you can turn them by hand." },
+    { add: [4], yaw: BACK, title: "Turn in the screws", text: "The clamp screws have wide heads, so you can turn them by hand." },
     { add: [5], yaw: FRONT, title: "Stick on the keypad", text: "It has a sticky back. Its cable goes in through the slot below." },
     { add: [6], yaw: FRONT, title: "Mount the LED matrix", text: "Thick double-sided tape holds it on the front, next to its wire hole." },
     { add: [], yaw: BACK, title: "Connect the wires", text: "The ESP32, buzzer and door sensors connect at this point. They aren't drawn in this model." },
-    { add: [7, 8], yaw: BACK, title: "Close the lid", text: "Four printed screws hold it on. You can turn them with your fingers." }
+    { add: [7, 8], yaw: BACK, title: "Close the lid", text: "Four printed screws hold it on. A coin turns them." }
   ];
 
   const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -448,7 +448,7 @@ function show3d(canvas) {
   new ResizeObserver(wake).observe(canvas);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; if (visible) wake(); }).observe(canvas);
 
-  (files[TOUCH] = files[TOUCH] || fetch(TOUCH ? "img/unit2.bin?v=2" : "img/unit.bin?v=4").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })).then(b => {
+  (files[TOUCH] = files[TOUCH] || fetch(TOUCH ? "img/unit2.bin?v=3" : "img/unit.bin?v=5").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })).then(b => {
     const [n, m] = new Uint32Array(b, 0, 2); let o = 8;
     const put = (target, view) => { gl.bindBuffer(target, gl.createBuffer()); gl.bufferData(target, view, gl.STATIC_DRAW); };
     const attr = (name, size, type) => { const l = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, type, true, 0, 0); };

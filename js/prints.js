@@ -15,7 +15,7 @@
   }
   // the picture is grey, and the colour shows through it
   function picture(id, colour) {
-    const d = make("div", "shot"), img = new Image(); d.style.setProperty("--pic", `url("../img/print-${id}.webp")`); d.style.setProperty("--c", TINTS[colour]); img.src = `img/print-${id}.webp`; img.alt = ""; img.width = 480; img.height = 360; img.loading = "lazy"; d.append(img); return d;
+    const d = make("div", "shot"), img = new Image(); d.style.setProperty("--pic", `url("../img/print-${id}.webp?v=2")`); d.style.setProperty("--c", TINTS[colour]); img.src = `img/print-${id}.webp?v=2`; img.alt = ""; img.width = 480; img.height = 360; img.loading = "lazy"; d.append(img); return d;
   }
   // minus, number, plus
   function stepper(n, set, name) {
