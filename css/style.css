@@ -140,8 +140,13 @@ h3{font:400 30px/1.2 var(--big);text-transform:uppercase;letter-spacing:.01em}
 .feats li{padding:9px 0 9px 20px;position:relative;font-size:16px;color:var(--mute)}
 .feats li::before{content:"";position:absolute;left:0;top:18px;width:8px;height:8px;border-radius:50%;background:var(--hot)}
 .feats h3{margin-bottom:8px}
-.feats .card,.feats h3,.feats li,.feats li::before{transition:background-color .2s,color .2s}@media (hover:hover){.feats .card:hover{background:var(--hot)}.feats .card:hover :is(h3,li){color:var(--dark)}.feats .card:hover li::before{background:var(--dark)}}
 
+/* text cards fill, tilt and glow under the mouse */
+:is(.feats,.problem,.parts)>.card{position:relative;isolation:isolate;--ez:cubic-bezier(.22,1,.36,1);transition:opacity .7s,transform .7s,rotate .25s var(--ez),scale .25s var(--ez),background-color .25s}
+:is(.feats,.problem,.parts)>.card :is(h3,p,li,em,b){transition:color .25s}
+:is(.feats,.problem,.parts)>.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 45%)}
+@media (hover:hover){:is(.feats,.problem,.parts)>.card:hover{background:var(--hot);color:var(--dark);z-index:1}:is(.feats,.problem,.parts)>.card:hover :is(h3,p,li,em,b){color:var(--dark)}:is(.feats,.problem,.parts)>.card:hover li::before{background:var(--dark)}:is(.feats,.problem,.parts)>.card:hover::after{opacity:1}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){:is(.feats,.problem,.parts)>.card:hover{rotate:-1.2deg;scale:1.02}}
 /* packaging */
 .pack{grid-template-columns:1.25fr 1fr}
 .stage{display:flex;flex-direction:column;min-height:640px;padding:0;overflow:hidden;background:radial-gradient(circle at 50% 46%,#33201b,var(--card) 66%)}

@@ -116,6 +116,7 @@
   })(0);
 
   // ---------- sections slide in ----------
+  document.querySelectorAll(".feats>.card,.problem>.card,.parts>.card").forEach(c => c.addEventListener("pointermove", e => { const b = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - b.x + "px"); c.style.setProperty("--my", e.clientY - b.y + "px"); }));   // the glow follows the mouse
   if (!calm && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     document.querySelectorAll("main section > .wrap").forEach(s => { s.classList.add("rv"); io.observe(s); });
