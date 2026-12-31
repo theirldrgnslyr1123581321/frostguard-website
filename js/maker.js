@@ -19,7 +19,8 @@ const KINDS = {
   soft: ["Soft box", [40, 40, 25], "M10 3h10a7 7 0 017 7v10a7 7 0 01-7 7H10a7 7 0 01-7-7V10a7 7 0 017-7z"], gear: ["Gear", [40, 40, 8], "M13 2h4l1 4 3 1 4-2 2 3-3 3 1 3 3 1v4l-4 1-1 3 1 3-3 2-3-3h-4l-3 3-3-2 1-3-2-3-4-1v-4l4-1 1-3-3-3 3-3 4 2 2-1zm2 9a4 4 0 100 8 4 4 0 000-8z"],
   arrow: ["Arrow", [45, 30, 8], "M3 11h13V5l11 10-11 10v-6H3z"], plus: ["Plus", [36, 36, 8], "M11 3h8v8h8v8h-8v8h-8v-8H3v-8h8z"],
   star: ["Star", [40, 40, 8], "M15 2l4 9 9 1-7 6 2 10-8-5-8 5 2-10-7-6 9-1z"], ring: ["Ring", [40, 40, 8], "M15 6c-7 0-12 4-12 9s5 9 12 9 12-4 12-9-5-9-12-9zm0 5c4 0 7 2 7 4s-3 4-7 4-7-2-7-4 3-4 7-4z"],
-  heart: ["Heart", [40, 38, 8], "M15 26C-4 14 5 1 15 9c10-8 19 5 0 17z"], text: ["Text", [50, 12, 4], "M5 5h20v6h-3l-1-3h-4v14l3 1v2h-10v-2l3-1V8H9l-1 3H5z"], draw: ["Draw", [50, 50, 8], "M4 22L20 6l5 5L9 26l-6 1z"]
+  heart: ["Heart", [40, 38, 8], "M15 26C-4 14 5 1 15 9c10-8 19 5 0 17z"], text: ["Text", [50, 12, 4], "M5 5h20v6h-3l-1-3h-4v14l3 1v2h-10v-2l3-1V8H9l-1 3H5z"], draw: ["Draw", [50, 50, 8], "M4 22L20 6l5 5L9 26l-6 1z"],
+  thread: ["Screw thread", [7.7, 7.7, 15], "M10 3h10v3l-10 3v3l10-3v4l-10 3v3l10-3v4l-10 3v4h10v-3H8V3z"]
 };
 const S = (t, s, p, more) => ({ t, s, p, r: [0, 0, 0], ...more });
 const STARTS = [
@@ -31,11 +32,13 @@ const STARTS = [
   ["Plant pot", () => [S("prism", [80, 80, 75], [0, 0, 37.5], { n: 40, tp: 130, e: 1, u: 2.4 }), S("cyl", [8, 8, 12], [0, 0, 0], { h: 1 })]],
   ["Keyring", () => [S("cyl", [36, 36, 3], [0, 0, 1.5]), S("cyl", [5, 5, 12], [0, 13.5, 1.5], { h: 1 }), S("text", [14, 11, 2.5], [0, -3, 4], { x: "HI" })]],
   ["Drawer divider", () => [S("box", [160, 2.4, 50], [0, 0, 25]), S("box", [2.4, 100, 50], [0, 0, 25])]],
-  ["Pen holder", () => [S("prism", [80, 69.28, 100], [0, 0, 50], { n: 6, e: 1, u: 2.4 })]]
+  ["Pen holder", () => [S("prism", [80, 69.28, 100], [0, 0, 50], { n: 6, e: 1, u: 2.4 })]],
+  ["M8 thumb screw", () => [S("thread", [7.7, 7.7, 14.7], [-3.6, 0, 3.575], { r: [0, 90, 0] }), S("cyl", [16, 16, 7], [7.2, 0, 3.575], { r: [0, 90, 0] }), S("box", [40, 20, 10], [0, 0, -5], { h: 1 }), S("box", [40, 20, 10], [0, 0, 12.15], { h: 1 })]]
 ];
 // ready-made holes with a little room around the metal: [name, shapes inside, from the bottom]
 const HOLES = [
   ["M3 screw", [S("cyl", [3.4, 3.4, 20], [0, 0, 0]), S("cyl", [6.5, 6.5, 3.5], [0, 0, 8.25])]], ["M4 screw", [S("cyl", [4.5, 4.5, 20], [0, 0, 0]), S("cyl", [8.4, 8.4, 4.5], [0, 0, 7.75])]],
+  ["M8 thread", [S("thread", [8.3, 8.3, 14], [0, 0, 0])]], ["M8 screw", [S("cyl", [8.8, 8.8, 30], [0, 0, 0])]],
   ["M3 nut", [S("prism", [6.7, 5.8, 2.8], [0, 0, 0], { n: 6 })], 1], ["M4 nut", [S("prism", [8.4, 7.27, 3.6], [0, 0, 0], { n: 6 })], 1]
 ];
 
@@ -50,7 +53,7 @@ const count = l => l.reduce((n, a) => n + (a.k ? count(a.k) : 1), 0), only = () 
 const hasFile = l => l.some(a => a.t === "mesh" || (a.k && hasFile(a.k)));
 const FLAT = ["box", "round", "cyl", "prism", "star", "heart", "gear", "arrow", "plus", "draw", "text"];
 // ways a shape can be hollow: a cone has no flat top to open, a ball has no flat side at all
-const ways = t => t === "tube" ? [] : ["ball", "ring"].includes(t) ? [4] : ["cone", "pyr", "roof", "wedge", "dome"].includes(t) ? [2, 4] : [1, 2, 3, 4];
+const ways = t => t === "tube" || t === "thread" ? [] : ["ball", "ring"].includes(t) ? [4] : ["cone", "pyr", "roof", "wedge", "dome"].includes(t) ? [2, 4] : [1, 2, 3, 4];
 const canEdge = a => FLAT.includes(a.t) && a.t !== "text" && !a.tw && !a.tp;
 const TWIST = ["prism", "star", "heart", "gear", "arrow", "plus", "draw"];
 // a design can come from a link, so every value is checked
@@ -73,6 +76,7 @@ function clean(list, depth = 0, left = { n: LIMIT }) {
     if (mesh) { o.id = a.id; o.x = String(a.x ?? "").slice(0, 40); }
     if (a.t === "round" || a.t === "soft") o.c = r2(clamp(a.c, 0, 120, 5));
     if (a.t === "tube") o.w = r2(clamp(a.w, .8, 100, 4));
+    if (a.t === "thread") o.pt = r2(clamp(a.pt, Math.max(.5, o.s[2] / 80), Math.max(.5, Math.min(10, o.s[2], Math.min(o.s[0], o.s[1]) / 2)), 1.25));
     if (["prism", "star", "gear"].includes(a.t)) o.n = Math.round(clamp(a.n, 3, 40, { prism: 6, star: 5, gear: 12 }[a.t]));
     if (a.t === "text") { o.x = String(a.x ?? "TEXT").slice(0, 24) || "TEXT"; const f = Math.round(clamp(a.f, 0, 2, 0)); if (f) o.f = f; }
     if (a.t === "draw") { o.d = (Array.isArray(a.d) ? a.d : []).slice(0, 400).map(v => Math.round(clamp(v, 0, 999, 0))); if (o.d.length < 6 || o.d.length % 2) continue; }
@@ -101,6 +105,10 @@ function raw(a) {
     case "soft": { const c = Math.min(a.c, w / 2 - .05, d / 2 - .05, h / 2 - .05); if (c < .1) return k(M.cube([1, 1, 1])); const b = k(M.sphere(c, 32)), l = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) l.push(k(b.translate([x * (w / 2 - c), y * (d / 2 - c), z * (h / 2 - c)]))); return k(M.hull(l)); }
     case "cyl": return k(M.cylinder(1, 1, 1, 72));
     case "tube": { const t = Math.min(a.w, w / 2 - .2, d / 2 - .2); if (t <= 0) throw Error("wall"); return k(k(k(k(CS.circle(.5, 72)).scale([w, d])).subtract(k(k(CS.circle(.5, 72)).scale([w - 2 * t, d - 2 * t])))).extrude(1)); }
+    case "thread": {                                                    // a screw outline twisted upwards, right-handed
+      const N = 24, D = 1.2 * a.pt / Math.min(w, d), turns = h / a.pt, p = around(N, (t, i) => { const f = Math.abs(i / N * 2 - 1), q = 1 - D * clamp((f - .125) / .625, 0, 1); return [Math.cos(t) * q, Math.sin(t) * q]; });
+      return k(k(new CS([p], "NonZero")).extrude(h, Math.ceil(turns * 12), turns * 360));
+    }
     case "cone": return k(M.cylinder(1, 1, 0, 72));
     case "pyr": return k(k(M.cylinder(1, 1, 0, 4)).rotate([0, 0, 45]));
     case "ball": return k(M.sphere(1, 64));
@@ -259,7 +267,7 @@ function facts() {
     : info.size.some(v => v > MAX) ? T(`Too big to print. Keep each side under ${MAX} mm.`)
     : thick ? T("The wall is too thick, so there is no space inside. Try a thinner wall or a bigger shape.")
     : sealed ? T("There is no flat end to open there, so it stays closed. Cut it open with a hole.")
-    : info.pieces > 1 ? T(`This is ${info.pieces} separate pieces. Move them together to join them.`) : "");
+    : info.pieces > 1 && set?.l[set.at][0] !== "Bars and screws" ? T(`This is ${info.pieces} separate pieces. Move them together to join them.`) : "");
 }
 const bounds = l => { const b = new THREE.Box3(); l.forEach(i => { const o = group.children[i]; o.updateMatrixWorld(true); b.union(new THREE.Box3().setFromBufferAttribute(o.geometry.attributes.position.clone().applyMatrix4(o.matrixWorld))); }); return b; };
 let start = [], start0 = null;                                         // poses when a drag begins
@@ -290,7 +298,8 @@ function redraw(again) {
   }
   sweep(); facts(); paint(); return true;
 }
-function store() { try { localStorage.setItem("fgsite.design", JSON.stringify({ parts, tint })); } catch {} }
+let set = null;                                                        // { at, l: [[name, shapes]] } when the design is one piece of a case
+function store() { if (set) set.l[set.at][1] = parts; try { localStorage.setItem("fgsite.design", JSON.stringify({ parts, tint, set })); } catch {} }
 function commit() {                                                    // call after every change
   parts = clean(parts); sel = sel.filter(i => i < parts.length); const now = JSON.stringify(parts), was = saved;
   if (redraw() && now !== was) { undo.push(was); if (undo.length > 80) undo.shift(); redo = []; saved = now; }
@@ -350,10 +359,10 @@ canvas.addEventListener("pointerup", e => {
 // ---------- views ----------
 function look(dir) {
   const c = info ? new THREE.Vector3(...[0, 1, 2].map(i => (info.min[i] + info.max[i]) / 2)) : new THREE.Vector3(0, 0, 12), r = info ? Math.max(30, Math.hypot(...info.size) / 2) : 70;
-  dir = dir || cam.position.clone().sub(orbit.target).normalize(); orbit.target.copy(c); cam.position.copy(c).addScaledVector(dir, r * 3.1 / Math.min(1, deep.aspect));
+  if (dir) floor.visible = dir.z > -.5; dir = dir || cam.position.clone().sub(orbit.target).normalize(); orbit.target.copy(c); cam.position.copy(c).addScaledVector(dir, r * 3.1 / Math.min(1, deep.aspect));
   level.userData.h = r * 1.25 / Math.min(1, deep.aspect); level.zoom = 1; lens(); orbit.update(); paint();
 }
-const VIEWS = { home: [.45, -.72, .53], top: [0, -.001, 1], front: [0, -1, 0], side: [1, 0, 0] };
+const VIEWS = { home: [.45, -.72, .53], top: [0, -.001, 1], front: [0, -1, 0], side: [1, 0, 0], face: [.05, .4, -1] };
 all("[data-view]").forEach(b => b.onclick = () => look(new THREE.Vector3(...VIEWS[b.dataset.view]).normalize())); $("fit").onclick = () => look();
 $("flatView").onclick = () => { const to = cam === deep ? level : deep; to.position.copy(cam.position); to.quaternion.copy(cam.quaternion); cam.userData.sun.visible = false; to.userData.sun.visible = true; cam = to; orbit.object = grip.camera = cam; $("flatView").setAttribute("aria-pressed", cam === level); look(); };
 
@@ -381,7 +390,7 @@ function panel() {
   if (!a) return;
   numbers(a); $("asSolid").setAttribute("aria-pressed", !a.h); $("asHole").setAttribute("aria-pressed", !!a.h);
   const show = (id, ok) => { $(id).hidden = !ok; };
-  show("textBox", a.t === "text"); show("fontBox", a.t === "text"); show("wallBox", a.t === "tube"); show("cornerBox", "c" in a); show("sidesBox", a.n); show("twistBox", TWIST.includes(a.t));
+  show("textBox", a.t === "text"); show("fontBox", a.t === "text"); show("wallBox", a.t === "tube"); show("pitchBox", a.t === "thread"); $("pitch").value = a.pt || ""; show("cornerBox", "c" in a); show("sidesBox", a.n); show("twistBox", TWIST.includes(a.t));
   const w = ways(a.t); show("hollowBox", w.length); show("shellBox", a.e);
   $("hollow").replaceChildren(new Option(T("Filled"), 0), ...w.map(i => new Option(T(["", "Hollow, open top", "Hollow, open bottom", "Hollow, open both ends", "Hollow, closed"][i]), i))); $("hollow").value = a.e || 0; $("shell").value = a.u || "";
   if (a.t === "text") { $("text").value = a.x; $("font").value = a.f || 0; } $("wall").value = a.w || ""; $("corner").value = a.c ?? ""; $("sides").value = a.n || ""; $("twist").value = a.tw || 0; $("taper").value = a.tp || 100; $("own").value = a.q ?? ""; show("edgeBox", canEdge(a)); $("edge").value = a.g || 0;
@@ -389,7 +398,7 @@ function panel() {
 }
 const change = f => () => { const a = only(); if (a && !a.l) { f(a); commit(); } }, each = f => () => { const l = sel.filter(i => !parts[i].l); if (l.length) { l.forEach(i => f(parts[i], i)); commit(); } };
 $("asSolid").onclick = change(a => { delete a.h; }); $("asHole").onclick = change(a => { a.h = 1; });
-for (const [id, key] of [["wall", "w"], ["corner", "c"], ["sides", "n"], ["twist", "tw"], ["taper", "tp"], ["edge", "g"]]) $(id).onchange = change(a => { a[key] = $(id).value; });
+for (const [id, key] of [["wall", "w"], ["corner", "c"], ["sides", "n"], ["twist", "tw"], ["taper", "tp"], ["edge", "g"], ["pitch", "pt"]]) $(id).onchange = change(a => { a[key] = $(id).value; });
 $("hollow").onchange = change(a => { a.e = +$("hollow").value; if (!a.e) { delete a.e; delete a.u; } }); $("shell").onchange = change(a => { a.u = $("shell").value; });
 $("own").replaceChildren(new Option(T("Same as the design"), ""), ...TINTS.map(([n], i) => new Option(T(n), i))); $("own").onchange = change(a => { if ($("own").value === "") delete a.q; else a.q = +$("own").value; });
 const wide = (x, high, f) => { try { const p = outline(x, f).flat(), s = i => Math.max(...p.map(q => q[i])) - Math.min(...p.map(q => q[i])); return p.length ? r2(Math.min(400, high * s(0) / s(1))) : 0; } catch { return 0; } };
@@ -461,6 +470,33 @@ function addHole([name, inside, under]) {
   const h = Math.max(...inside.map(a => a.s[2])), w = i => Math.max(...inside.map(a => a.s[i]));      // pokes out 0.2 mm so the cut is clean
   parts.push({ t: "group", x: name, h: 1, s: [w(0), w(1), h], p: [c.x, c.y, under ? hit.min.z + h / 2 - .2 : hit.max.z - h / 2 + .2].map(r4), r: [0, 0, 0], k: structuredClone(inside) }); sel = [parts.length - 1]; commit();
 }
+// ---------- electronics case, made by js/case.js ----------
+const PIECES = ["Case", "Lid", "Bars and screws"], CASE = { lcd: "LCD screen, 16×2", oled: "OLED screen, 1.3 inch", touch: "Screen, 3.5 inch", keypad: "Keypad", matrix: "LED matrix", buzzer: "Buzzer", esp: "ESP32 board", wires: "Door sensor with magnet" };
+const leave = () => { set = null; floor.visible = true; setBar(); };
+function setBar() {
+  $("setBar").hidden = !set; if (set) $("setBar").replaceChildren(...set.l.map(([n], i) => { const b = document.createElement("button"); b.textContent = T(n); b.setAttribute("aria-pressed", i === set.at); b.onclick = () => openPiece(i); return b; }));
+  if (set?.at === 0) { const b = document.createElement("button"); b.textContent = T("See the front"); b.onclick = () => look(new THREE.Vector3(...VIEWS.face).normalize()); $("setBar").append(b); }   // it prints face down
+}
+function openPiece(i) {
+  if (set.at !== i) set.l[set.at][1] = parts; set.at = i; parts = clean(set.l[i][1]); sel = []; undo = []; redo = []; saved = JSON.stringify(parts);
+  floor.userData.on = false; floor.position.set(0, 0, 0); floor.quaternion.identity(); redraw(); store(); panel(); look(new THREE.Vector3(...VIEWS.home).normalize()); setBar();
+}
+const ticks = $("caseTicks"); ticks.replaceChildren(...Object.entries(CASE).map(([id, n]) => { const l = document.createElement("label"), c = document.createElement("input"); l.className = "check"; c.type = "checkbox"; c.value = id; l.append(c, T(n)); return l; }));
+const ticked = () => [...ticks.querySelectorAll(":checked")].map(c => c.value);
+$("openCase").onclick = () => { $("caseSay").textContent = $("caseHeard").textContent = ""; $("caseBox").showModal(); };
+$("caseRead").onclick = () => {
+  const r = fgCase.read($("caseWords").value); $("caseSay").textContent = "";
+  if (!r.parts.length) { $("caseHeard").textContent = T("We couldn't find a part we know in that. Tick the parts you want below."); return; }
+  ticks.querySelectorAll("input").forEach(c => { c.checked = r.parts.includes(c.value); }); $("caseLid").checked = r.lid; if (r.name) $("caseName").value = r.name;
+  $("caseHeard").textContent = `${T("We chose")}: ${r.parts.map(p => T(CASE[p])).join(", ")}. ${T("Change anything below, then build it.")}`;
+};
+$("caseForm").onsubmit = e => {
+  e.preventDefault(); if (!M) return; const chosen = ticked(), name = $("caseName").value.trim(), no = t => { $("caseSay").textContent = T(t); };
+  if (!chosen.length) return no("Tick at least one part."); if (name && [...name].some(c => c !== " " && !fonts[0].data.glyphs[c])) return no("3D text works with English letters and numbers.");
+  const l = fgCase.build({ parts: chosen, name, lid: $("caseLid").checked }, (x, high) => wide(x, high, 0)); if (!l) return no("Those parts don't fit in one case we can print. Try fewer parts.");
+  if (parts.length && !set && !confirm(T("This replaces the design on the plate. Save it first if you want to keep it."))) return;
+  set = { at: 0, l }; openPiece(0); if ($("caseOrder").checked) all("[data-part]").forEach(f => { if (chosen.some(c => CASE[c] === f.dataset.part)) f.value = Math.max(1, f.value); }); $("caseBox").close(); stage.scrollIntoView({ block: "center" });
+};
 $("holes").replaceChildren(...HOLES.map(x => { const b = document.createElement("button"); b.textContent = T(x[0]); b.disabled = true; b.onclick = () => addHole(x); return b; }));
 
 // ---------- print check ----------
@@ -469,7 +505,7 @@ const CHECK = {
   thin: "Some walls are thinner than 0.8 mm and could break or not print. Make them thicker.", lean: "Some parts lean out over nothing, so we'd print them with supports. They leave small marks.", shut: "There's a closed space inside. We can't put supports in there, so its roof could sag."
 };
 function inspect() {
-  const m = join(parts); if (!m) return []; const b = m.boundingBox(), out = [], c = k(m.translate([-(b.min[0] + b.max[0]) / 2, -(b.min[1] + b.max[1]) / 2, -b.min[2]])), l = c.decompose().map(k);
+  const plain = l => l.map(a => a.k ? { ...a, k: plain(a.k) } : a.t === "thread" ? { ...a, t: "cyl" } : a), m = join(plain(parts)); if (!m) return []; const b = m.boundingBox(), out = [], c = k(m.translate([-(b.min[0] + b.max[0]) / 2, -(b.min[1] + b.max[1]) / 2, -b.min[2]])), l = c.decompose().map(k);
   if (l.some(x => x.volume() > 0 && x.boundingBox().min[2] > .2)) out.push("hang");
   const g = c.getMesh(), n = g.numProp, v = g.vertProperties, t = g.triVerts, com = [0, 0]; let vol = 0, lean = 0;
   for (let i = 0; i < t.length; i += 3) {
@@ -502,7 +538,7 @@ function shelve(l) { try { localStorage.setItem("fgsite.mine", JSON.stringify(l)
 function showMine() {
   $("mine").replaceChildren(...mine.map(d => {
     const r = document.createElement("div"), o = document.createElement("button"), x = document.createElement("button"), i = new Image(), s = document.createElement("span"); r.className = "saved3"; i.alt = ""; if (/^data:image\//.test(d.pic)) i.src = d.pic; s.textContent = d.name; o.append(i, s);
-    o.onclick = async () => { if (!M) return; await fetchFiles(d.parts); parts = structuredClone(d.parts); sel = []; tint = Math.round(clamp(d.tint, 0, TINTS.length - 1, 0)); commit(); setTint(tint); look(); };
+    o.onclick = async () => { if (!M) return; await fetchFiles(d.parts); leave(); parts = structuredClone(d.parts); sel = []; tint = Math.round(clamp(d.tint, 0, TINTS.length - 1, 0)); commit(); setTint(tint); look(); };
     x.textContent = "×"; x.setAttribute("aria-label", `${T("Delete")} ${d.name}`); x.onclick = () => { if (confirm(`${T("Delete this saved design?")} ${d.name}`)) shelve(mine.filter(q => q !== d)); }; r.append(o, x); return r;
   }));
 }
@@ -625,6 +661,10 @@ function stl() {
   }
   return new File([out.buffer], "frostguard-design.stl", { type: "model/stl" });
 }
+// every piece of a case as its own print file
+function prints() {
+  if (!set) return [stl()]; const now = parts, l = set.l.map(([n, p]) => { parts = clean(p); return new File([stl()], `frostguard-${n.toLowerCase().replace(/ /g, "-")}.stl`, { type: "model/stl" }); }); parts = now; return l;
+}
 function obj() {
   const { t, at, points } = triangles(), l = ["# FrostGuard 3D maker, millimetres"]; for (let i = 0; i < points; i++) l.push(`v ${[0, 1, 2].map(x => +at(i, x).toFixed(5)).join(" ")}`);
   for (let i = 0; i < t.length; i += 3) l.push(`f ${t[i] + 1} ${t[i + 1] + 1} ${t[i + 2] + 1}`); return new File([l.join("\n")], "frostguard-design.obj", { type: "model/obj" });
@@ -636,8 +676,8 @@ async function glb() {
 function download(f) { const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); }
 $("save").onclick = async () => download(await { stl, obj, glb }[$("format").value]());
 const through = async (bytes, s) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(s)).arrayBuffer());
-async function pack() {
-  const z = await through(new TextEncoder().encode(JSON.stringify({ p: parts, c: tint })), new CompressionStream("deflate-raw"));
+async function pack(list = parts) {
+  const z = await through(new TextEncoder().encode(JSON.stringify({ p: list, c: tint })), new CompressionStream("deflate-raw"));
   return btoa(String.fromCharCode(...z)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 async function unpack(s) {
@@ -660,10 +700,10 @@ async function openSend(withPrint) {
   print = withPrint && !!info; const w = wanted(), p = print;
   if (p && !fits()) { facts(); stage.scrollIntoView({ block: "center" }); return; }
   $("printBits").hidden = !p; field.copies.disabled = !p; $("colour").value = tint; $("sendSay").textContent = "";
-  $("sendWhat").textContent = [p ? `${T("Your 3D design")}: ${$("facts").textContent}` : "", ...w.map(([n, c]) => `${T(n)} × ${c}`)].filter(Boolean).join(", ") || T("Choose how many parts you need first.");
+  $("sendWhat").textContent = [p ? set ? `${T("Your case")}: ${set.l.map(x => T(x[0])).join(" + ")}` : `${T("Your 3D design")}: ${$("facts").textContent}` : "", ...w.map(([n, c]) => `${T(n)} × ${c}`)].filter(Boolean).join(", ") || T("Choose how many parts you need first.");
   form.querySelectorAll("[data-way]").forEach(b => b.disabled = !p && !w.length);
   $("shareBtn").hidden = !(p && navigator.canShare && navigator.canShare({ files: [new File(["x"], "a.stl", { type: "model/stl" })] }));
-  bulky = p && (hasFile(parts) || (await pack()).length > 5000); $("fileNote").hidden = !bulky;
+  bulky = p && (hasFile(parts) || (await links()).join("").length > 5000); $("fileNote").hidden = !bulky;
   found = p ? check() : []; const bad = found.filter(c => !["lean", "shut"].includes(c)); $("sendCheck").textContent = bad.map(c => T(CHECK[c])).join(" "); $("sendCheck").hidden = !bad.length;
   ticket = "FG-" + [...crypto.getRandomValues(new Uint8Array(5))].map(x => "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[x % 32]).join("");
   $("sendBox").showModal();
@@ -671,10 +711,12 @@ async function openSend(withPrint) {
 $("openSend").onclick = $("openSend3").onclick = () => openSend(true); $("openSend2").onclick = () => openSend(false);
 const used = l => l.filter(a => !a.v && !a.h).flatMap(a => a.q !== undefined ? [a.q] : a.k ? used(a.k) : []);
 const colours = () => { const l = [...new Set(used(parts))].filter(i => i !== +$("colour").value); return l.length ? `, with ${l.map(i => TINTS[i][0]).join(" and ")}` : ""; };
+const links = async () => { const b = `${location.origin}${location.pathname}#d=`; return set ? Promise.all(set.l.map(async ([n, l]) => `${n}: ${b}${await pack(l)}`)) : [`Design: ${b}${await pack()}`]; };
 // the message is in English so the team can read every order
 async function message() {
   const w = wanted(), l = ["Hi FrostGuard, please send me a price.", `Request ${ticket}`];
-  if (print) l.push("", `3D print: ${Math.floor(clamp(field.copies.value, 1, 100, 1))} x, ${TINTS[$("colour").value][0]}, ${$("facts").textContent}${info.pieces > 1 ? `, ${info.pieces} pieces` : ""}${colours()}`, `Weight: about ${Math.max(1, Math.round(info.grams))} g each (${Math.max(1, Math.round(info.solid))} g if solid)`, ...(found.length ? [`Print check: ${found.map(c => ({ hang: "pieces in the air", spot: "tiny contact with the plate", tip: "could tip over", thin: "walls under 0.8 mm", lean: "needs supports", shut: "closed space inside" })[c]).join(", ")}`] : []), bulky ? "Design: I'm attaching the file frostguard-design.stl" : `Design: ${location.origin}${location.pathname}#d=${await pack()}`);
+  if (print && set) l.push("", `3D print: ${Math.floor(clamp(field.copies.value, 1, 100, 1))} x electronics case, ${TINTS[$("colour").value][0]}, ${set.l.length} files`, ...(bulky ? ["I'm attaching the print files."] : await links()));
+  else if (print) l.push("", `3D print: ${Math.floor(clamp(field.copies.value, 1, 100, 1))} x, ${TINTS[$("colour").value][0]}, ${$("facts").textContent}${info.pieces > 1 ? `, ${info.pieces} pieces` : ""}${colours()}`, `Weight: about ${Math.max(1, Math.round(info.grams))} g each (${Math.max(1, Math.round(info.solid))} g if solid)`, ...(found.length ? [`Print check: ${found.map(c => ({ hang: "pieces in the air", spot: "tiny contact with the plate", tip: "could tip over", thin: "walls under 0.8 mm", lean: "needs supports", shut: "closed space inside" })[c]).join(", ")}`] : []), bulky ? "Design: I'm attaching the file frostguard-design.stl" : (await links())[0]);
   if (w.length) l.push("", "Parts:", ...w.map(([n, c]) => `- ${n} x ${c}`));
   l.push("", `Name: ${field.name.value.trim()}`); if (field.notes.value.trim()) l.push(`Notes: ${field.notes.value.trim()}`);
   return l.join("\n");
@@ -686,9 +728,9 @@ form.onsubmit = async e => {
   const tab = way === "wa" ? window.open("", "_blank") : null;
   try {
     const text = await message();
-    if (way === "share") { await navigator.share({ files: [stl()], text }); return; }
+    if (way === "share") { await navigator.share({ files: prints(), text }); return; }
     const url = way === "wa" ? `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}` : `sms:+${PHONE}?body=${encodeURIComponent(text)}`;
-    if (bulky && way !== "share") download(stl());
+    if (bulky && way !== "share") for (const f of prints()) download(f);
     if (tab) { tab.opener = null; tab.location = url; } else location.href = url;
   } catch (err) { if (err.name !== "AbortError") { tab?.close(); $("sendSay").textContent = T("That didn't open. Download the print file and send it to 77108 07348 on WhatsApp."); } }
 };
@@ -697,17 +739,17 @@ form.onsubmit = async e => {
 function setTint(i) { tint = i; $("tints").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i)); store(); if (M) { redraw(); } }
 $("tints").replaceChildren(...TINTS.map(([n, c], i) => { const b = document.createElement("button"); b.style.setProperty("--c", c); b.setAttribute("aria-label", T(n)); b.title = T(n); b.onclick = () => setTint(i); return b; }));
 $("shapes").replaceChildren(...Object.entries(KINDS).map(([t, [n, , d]]) => { const b = document.createElement("button"); b.innerHTML = `<svg viewBox="0 0 30 30" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`; b.append(T(n)); b.disabled = true; b.onclick = () => { if (t === "draw") { pts = []; $("padSay").textContent = ""; ink(); $("drawBox").showModal(); } else add(t); }; return b; }));
-$("starts").replaceChildren(...[["Blank", () => []], ...STARTS].map(([n, f]) => { const b = document.createElement("button"); b.textContent = T(n); b.disabled = true; b.onclick = () => { parts = f(); sel = []; floor.userData.on = false; floor.position.set(0, 0, 0); floor.quaternion.identity(); commit(); look(); }; return b; }));
+$("starts").replaceChildren(...[["Blank", () => []], ...STARTS].map(([n, f]) => { const b = document.createElement("button"); b.textContent = T(n); b.disabled = true; b.onclick = () => { leave(); parts = f(); sel = []; floor.userData.on = false; floor.position.set(0, 0, 0); floor.quaternion.identity(); commit(); look(); }; return b; }));
 panel(); mode("translate");
 const ids = (l, d = 0) => Array.isArray(l) && d < 7 ? l.flatMap(a => a?.t === "mesh" ? [a.id] : a?.k ? ids(a.k, d + 1) : []) : [];
 async function fetchFiles(l) { for (const id of new Set(ids(l))) if (!files.has(id)) try { const f = await kept("readonly", d => d.get(id)); if (f) files.set(id, f); } catch {} }
 async function open3D() {
   let mine = {}; try { mine = JSON.parse(localStorage.getItem("fgsite.design")) || {}; } catch {}
   await fetchFiles(mine.parts);
-  parts = clean(mine.parts); tint = Math.round(clamp(mine.tint, 0, TINTS.length - 1, 0));
+  parts = clean(mine.parts); leave(); if (Array.isArray(mine.set?.l) && mine.set.l.length < 5 && mine.set.l[mine.set.at] && mine.set.l.every(x => Array.isArray(x) && PIECES.includes(x[0]))) set = { at: mine.set.at, l: mine.set.l.map(([n, l]) => [n, clean(l)]) }; setBar(); tint = Math.round(clamp(mine.tint, 0, TINTS.length - 1, 0));
   let bad = false; const link = location.hash.match(/^#d=([\w-]+)$/);
   if (link) {
-    try { const d = await unpack(link[1]); if (parts.length) undo.push(JSON.stringify(parts)); parts = d.parts; tint = d.tint; } catch { bad = true; }   // Undo brings back what was here before
+    try { const d = await unpack(link[1]); if (parts.length) undo.push(JSON.stringify(parts)); parts = d.parts; tint = d.tint; leave(); } catch { bad = true; }   // Undo brings back what was here before
     history.replaceState(null, "", location.pathname + location.search);
   }
   saved = JSON.stringify(parts); sel = []; setTint(tint); redraw(); panel(); look();
@@ -718,6 +760,7 @@ try {
   const [wasm, f] = await Promise.all([import(CDN + "manifold-3d@3.0.1/manifold.js").then(m => m.default()), Promise.all(["helvetiker_bold", "optimer_bold", "gentilis_bold"].map(n => new FontLoader().loadAsync(`${CDN}three@0.170.0/examples/fonts/${n}.typeface.json`)))]);
   wasm.setup(); W = wasm; M = wasm.Manifold; CS = wasm.CrossSection; fonts = f;
   await open3D(); $("wait").hidden = true;
-  all("#shapes button,#starts button,#holes button,#addFile").forEach(b => b.disabled = false);
-  addEventListener("hashchange", () => { if (location.hash.startsWith("#d=")) open3D(); });
+  all("#shapes button,#starts button,#holes button,#addFile,#openCase").forEach(b => b.disabled = false);
+  if (location.hash === "#case") $("openCase").click();
+  addEventListener("hashchange", () => { if (location.hash === "#case") $("openCase").click(); if (location.hash.startsWith("#d=")) open3D(); });
 } catch (e) { console.error(e); $("wait").textContent = T("The 3D tools couldn't load. Check your internet and refresh the page."); }

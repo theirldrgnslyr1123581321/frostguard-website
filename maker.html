@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css?v=16">
-<link rel="stylesheet" href="css/maker.css?v=3">
+<link rel="stylesheet" href="css/maker.css?v=4">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body class="maker">
@@ -25,6 +25,9 @@
   <header class="top"><h1>3D <em>maker</em></h1><p>Design your own part, then send it to us. We'll reply with the price to print it.</p></header>
   <div class="bench">
     <aside class="panel" aria-label="Add shapes">
+      <h2>Electronics case</h2>
+      <button class="pick3" id="openCase" disabled>Build a case</button>
+      <p class="tiny">Pick your screens and parts. We'll make the case, openings, screw threads and lid.</p>
       <h2>Add a file</h2>
       <button class="pick3" id="addFile" disabled>STL, GLB, OBJ or SVG</button><input type="file" id="file" accept=".stl,.glb,.obj,.svg" hidden>
       <p class="tiny">You can also drop a file on the plate. It stays on your device until you send it.</p>
@@ -48,6 +51,7 @@
         <p class="wait" id="wait" role="status">Loading the 3D tools...</p>
         <div class="facts"><span id="facts" aria-live="polite"></span><span id="grams"></span><span id="warn" role="status"></span></div>
       </div>
+      <div class="views3 set3" id="setBar" role="group" aria-label="Pieces of your case" hidden></div>
       <div class="views3">
         <button data-view="home">Home view</button><button data-view="top">Top</button><button data-view="front">Front</button><button data-view="side">Side</button><button id="flatView" aria-pressed="false">Flat view</button>
         <button id="inside" aria-pressed="false">See inside</button><button id="ruler" aria-pressed="false">Ruler</button><button id="plane" aria-pressed="false">Workplane</button>
@@ -70,6 +74,7 @@
         <label id="edgeBox">Rounded edges (mm)<input id="edge" type="number" min="0" max="100" step="0.5"></label>
         <label id="hollowBox">Inside<select id="hollow"></select></label>
         <label id="shellBox">Wall thickness (mm)<input id="shell" type="number" min="0.8" max="100" step="0.2"></label>
+        <label id="pitchBox">Thread pitch (mm)<input id="pitch" type="number" min="0.5" max="10" step="0.05"></label>
         <label id="wallBox">Wall (mm)<input id="wall" type="number" min="0.8" max="100" step="0.2"></label>
         <label id="cornerBox">Corner roundness (mm)<input id="corner" type="number" min="0" max="120" step="0.5"></label>
         <label id="sidesBox"><span id="sidesName">Sides</span><input id="sides" type="number" min="3" max="40" step="1"></label>
@@ -104,6 +109,23 @@
   <p class="err" id="padSay" role="alert"></p>
 </dialog>
 
+<dialog id="caseBox" class="dlg" aria-labelledby="caseTitle">
+  <button class="shut" data-close aria-label="Close">&times;</button>
+  <form id="caseForm">
+    <h3 id="caseTitle">Build a case</h3>
+    <label>Tell us what you need (optional)<textarea id="caseWords" rows="2" maxlength="400" placeholder="A case with a keypad, a small screen and a buzzer"></textarea></label>
+    <button type="button" class="pill" id="caseRead">Pick the parts for me</button>
+    <p class="note" id="caseHeard" role="status"></p>
+    <fieldset class="ticks3"><legend>Parts in your case</legend><div id="caseTicks"></div></fieldset>
+    <label>Name on the front (optional)<input id="caseName" maxlength="16" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" id="caseLid" checked>Lid with screws</label>
+    <label class="check"><input type="checkbox" id="caseOrder">Also ask for the price of these parts</label>
+    <p class="note">This makes a new case for your own project. Parts from other shops can differ in size, so measure yours before printing.</p>
+    <button class="pill full">Build it</button>
+    <p class="err" id="caseSay" role="alert"></p>
+  </form>
+</dialog>
+
 <dialog id="keepBox" class="dlg" aria-labelledby="keepTitle">
   <button class="shut" data-close aria-label="Close">&times;</button>
   <form id="keepForm">
@@ -131,8 +153,9 @@
     <p class="err" id="sendSay" role="alert"></p>
   </form>
 </dialog>
-<script src="js/words.js?v=16"></script>
+<script src="js/words.js?v=17"></script>
 <script src="js/lang.js?v=1"></script>
-<script type="module" src="js/maker.js?v=8"></script>
+<script src="js/case.js?v=1"></script>
+<script type="module" src="js/maker.js?v=9"></script>
 </body>
 </html>
