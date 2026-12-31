@@ -15,7 +15,7 @@
     matrix: { w: 54, h: 40, at: (x, y) => [window_(32.8, 32.8, x, y)] },
     buzzer: { w: 22, h: 22, at: (x, y) => [[0, 0], ...[0, 1, 2, 3, 4, 5].map(i => [5 * Math.cos(i * Math.PI / 3), 5 * Math.sin(i * Math.PI / 3)])].map(([a, b]) => S("cyl", [2.4, 2.4, 10], [x + a, y + b, 0], { h: 1 })) }
   };
-  const SIDE = { esp: 14, wires: 10 };                                    // openings in the bottom wall
+  const SIDE = { esp: 14, wires: 10 };                                    // openings in the side walls: the board's on the left seen from the front, the sensor wires' on the right
   // rows of parts; small ones stack in a column when there is room under the last one
   function rows(ids, most) {
     const out = [], G = 3; let row = null;
@@ -35,10 +35,11 @@
     }
     return best;
   }
-  // two fixed layouts with fully rounded sides, like the FrostGuard units. Seen from the front: [part, x, y, turned]; lid = where its screws go
+  // two fixed layouts with fully rounded sides, like the FrostGuard units. Seen from the front: [part, x, y, turned]; lid = where its screws go; side = height of the side openings.
+  // The LED matrix is taped on the front, as on the real units, so it only gets a 12 mm hole for its wires
   const STYLES = {
-    homes: { W: 150, H: 200, put: [["lcd", 0, 46], ["keypad", -23, -32], ["oled", 33, -23.5], ["buzzer", 25, -71]], lid: [[-53, 78], [53, 78], [-53, -78], [53, -78]] },
-    stores: { W: 188, H: 206, put: [["lcd", -35, 52.5], ["keypad", -35, -20.5], ["touch", 41, 26, 1], ["buzzer", 41, -62]], lid: [[-35, 81], [41, 81], [-72, -81], [72, -81]] }
+    homes: { W: 150, H: 200, put: [["lcd", 0, 46], ["keypad", -23, -32], ["oled", 33, -23.5], ["matrix", 60, -62], ["buzzer", -49, -60]], side: 5.5, lid: [[-53, 78], [53, 78], [-53, -78], [53, -78]] },
+    stores: { W: 188, H: 206, put: [["lcd", -35, 52.5], ["keypad", -35, -20.5], ["touch", 41, 26, 1], ["matrix", 75, -46], ["buzzer", 0, -80]], side: -27, lid: [[-35, 81], [41, 81], [-72, -81], [72, -81]] }
   };
   const turned = (l, x, y) => l.map(a => ({ ...a, s: [a.s[1], a.s[0], a.s[2]], p: [x - a.p[1], y + a.p[0], a.p[2]] }));
   // smooth outside, the same curve 3 mm further in, and an opening at the back
@@ -68,9 +69,9 @@
       for (const c of row.cols) { for (const [id, down] of c.l) { const q = PARTS[id]; box.push(...q.at(-(x + c.w / 2), y - (row.h - c.h) / 2 - down - q.h / 2)); } x += c.w + 3; }
       y -= row.h + 3;
     }
-    if (style) for (const [id, x, y, t] of style.put) if (ids.includes(id)) box.push(...(t ? turned(PARTS[id].at(0, 0), -x, y) : PARTS[id].at(-x, y)));
+    if (style) for (const [id, x, y, t] of style.put) if (ids.includes(id)) box.push(...(id === "matrix" ? [window_(12, 12, -x, y)] : t ? turned(PARTS[id].at(0, 0), -x, y) : PARTS[id].at(-x, y)));
     const X = W / 2 - 11, Y = H / 2 - 11, spots = style ? style.lid.map(([x, y]) => [-x, y]) : four(X, Y, (a, b) => [[a, b]]); if (spec.lid) box.push(...spots.flatMap(([a, b]) => post(a, b, DEEP)));
-    const side = Object.keys(SIDE).filter(k => spec.parts.includes(k)); side.forEach((k, i) => box.push(S("box", [SIDE[k], 14, 9], [side.length > 1 ? (i ? -11 : 11) : 0, -H / 2, 24], { h: 1 })));
+    Object.keys(SIDE).forEach((k, i) => { if (spec.parts.includes(k)) box.push(S("box", style ? [14, 15, 15] : [14, SIDE[k], 9], [(i ? -1 : 1) * W / 2, style ? style.side : 0, style ? 18.5 : 24], { h: 1 })); });
     if (spec.name) { let high = 9, w = wide(spec.name, high); if (w > W - 48) { high *= (W - 48) / w; w = W - 48; } if (w > 0) box.push(S("text", [w, high, 2], [0, H / 2 - (style ? 23 : 11), -.2], { x: spec.name, h: 1, m: 1 })); }
     const out = [["Case", box]];
     if (spec.lid) out.push(["Lid", [style ? S("round", [W - 12, H - 12, WALL], [0, 0, WALL / 2], { c: 16, g: 1 }) : S("round", [W, H, WALL], [0, 0, WALL / 2], { c: 10 }), ...spots.map(([a, b]) => S("cyl", [8.8, 8.8, 12], [a, b, 1.5], { h: 1 }))]]);
