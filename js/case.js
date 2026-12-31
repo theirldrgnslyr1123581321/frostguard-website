@@ -35,6 +35,14 @@
     }
     return best;
   }
+  // two fixed layouts with fully rounded sides, like the FrostGuard units. Seen from the front: [part, x, y, turned]; lid = where its screws go
+  const STYLES = {
+    homes: { W: 150, H: 200, put: [["lcd", 0, 46], ["keypad", -23, -32], ["oled", 33, -23.5], ["buzzer", 25, -71]], lid: [[-53, 78], [53, 78], [-53, -78], [53, -78]] },
+    stores: { W: 188, H: 206, put: [["lcd", -35, 52.5], ["keypad", -35, -20.5], ["touch", 41, 26, 1], ["buzzer", 41, -62]], lid: [[-35, 81], [41, 81], [-72, -81], [72, -81]] }
+  };
+  const turned = (l, x, y) => l.map(a => ({ ...a, s: [a.s[1], a.s[0], a.s[2]], p: [x - a.p[1], y + a.p[0], a.p[2]] }));
+  // smooth outside, the same curve 3 mm further in, and an opening at the back
+  const shell = (W, H) => ({ t: "group", x: "Case", s: [W, H, DEEP], p: [0, 0, DEEP / 2], r: [0, 0, 0], k: [S("round", [W, H, DEEP], [0, 0, DEEP / 2], { c: 22, g: 15 }), S("round", [W - 6, H - 6, DEEP - 6], [0, 0, DEEP / 2], { c: 19, g: 12, h: 1 }), S("round", [W - 34, H - 34, 20], [0, 0, DEEP], { c: 8, h: 1 })] });
   const plate = (l, x, y, holes, feet) => [S("box", [l, 14, 4], [x, y, 2]), ...holes.map(a => S("cyl", [8.8, 8.8, 12], [x + a, y, 2], { h: 1 })), ...feet];
   const BARS = {
     lcd: { l: 67, d: 14, at: (x, y) => plate(67, x, y, [-26.5, 26.5], [...[-15.5, 15.5].map(a => S("box", [5, 5, 9.2], [x + a, y - 1.5, 8.1])), S("box", [36, 6, 12], [x, y + 4.6, 2], { h: 1 })]) },
@@ -53,21 +61,22 @@
   }
   // spec: { parts: [ids], name, lid }, wide(text, high) = how wide the 3D text comes out. Gives [[name, shapes]] or null when it can't fit.
   function build(spec, wide) {
-    const ids = Object.keys(PARTS).filter(k => spec.parts.includes(k)), p = plan(ids); if (!p) return null;
-    const { W, H, h } = p, r1 = v => Math.round(v * 100) / 100, box = [S("round", [W, H, DEEP], [0, 0, DEEP / 2], { c: 10, e: 1, u: WALL, g: 4 })]; let y = h / 2;
+    const style = Object.hasOwn(STYLES, spec.style || "") ? STYLES[spec.style] : null, ids = Object.keys(PARTS).filter(k => spec.parts.includes(k) && (!style || style.put.some(q => q[0] === k))), p = style ? { ...style, r: [], h: 0 } : plan(ids); if (!p) return null;
+    const { W, H, h } = p, r1 = v => Math.round(v * 100) / 100, box = [style ? shell(W, H) : S("round", [W, H, DEEP], [0, 0, DEEP / 2], { c: 10, e: 1, u: WALL, g: 4 })]; let y = h / 2;
     for (const row of p.r) {
       let x = -row.w / 2;
       for (const c of row.cols) { for (const [id, down] of c.l) { const q = PARTS[id]; box.push(...q.at(-(x + c.w / 2), y - (row.h - c.h) / 2 - down - q.h / 2)); } x += c.w + 3; }
       y -= row.h + 3;
     }
-    const X = W / 2 - 11, Y = H / 2 - 11; if (spec.lid) box.push(...four(X, Y, (a, b) => post(a, b, DEEP)));
+    if (style) for (const [id, x, y, t] of style.put) if (ids.includes(id)) box.push(...(t ? turned(PARTS[id].at(0, 0), -x, y) : PARTS[id].at(-x, y)));
+    const X = W / 2 - 11, Y = H / 2 - 11, spots = style ? style.lid.map(([x, y]) => [-x, y]) : four(X, Y, (a, b) => [[a, b]]); if (spec.lid) box.push(...spots.flatMap(([a, b]) => post(a, b, DEEP)));
     const side = Object.keys(SIDE).filter(k => spec.parts.includes(k)); side.forEach((k, i) => box.push(S("box", [SIDE[k], 14, 9], [side.length > 1 ? (i ? -11 : 11) : 0, -H / 2, 24], { h: 1 })));
-    if (spec.name) { let high = 9, w = wide(spec.name, high); if (w > W - 48) { high *= (W - 48) / w; w = W - 48; } if (w > 0) box.push(S("text", [w, high, 2], [0, H / 2 - 11, -.2], { x: spec.name, h: 1, m: 1 })); }
+    if (spec.name) { let high = 9, w = wide(spec.name, high); if (w > W - 48) { high *= (W - 48) / w; w = W - 48; } if (w > 0) box.push(S("text", [w, high, 2], [0, H / 2 - (style ? 23 : 11), -.2], { x: spec.name, h: 1, m: 1 })); }
     const out = [["Case", box]];
-    if (spec.lid) out.push(["Lid", [S("round", [W, H, WALL], [0, 0, WALL / 2], { c: 10 }), ...four(X, Y, (a, b) => [S("cyl", [8.8, 8.8, 12], [a, b, 1.5], { h: 1 })])]]);
+    if (spec.lid) out.push(["Lid", [style ? S("round", [W - 12, H - 12, WALL], [0, 0, WALL / 2], { c: 16, g: 1 }) : S("round", [W, H, WALL], [0, 0, WALL / 2], { c: 10 }), ...spots.map(([a, b]) => S("cyl", [8.8, 8.8, 12], [a, b, 1.5], { h: 1 }))]]);
     const bars = ids.filter(k => BARS[k]).flatMap(k => Array(PARTS[k].bars).fill(k)), n = ids.reduce((s, k) => s + (PARTS[k].screws || 0), 0) + (spec.lid ? 4 : 0);
     if (n) { const small = []; let at = 0; for (const k of bars) { const b = BARS[k]; small.push(...b.at(0, at - b.d / 2)); at -= b.d + 4; } small.push(...screws(n + 1, at - 9)); out.push(["Bars and screws", small]); }
-    for (const [, l] of out) for (const a of l) { a.s = a.s.map(r1); a.p = a.p.map(r1); }
+    for (const [, l] of out) for (const a of l.flatMap(a => a.k ? [a, ...a.k] : a)) { a.s = a.s.map(r1); a.p = a.p.map(r1); }
     return out;
   }
   // plain words to parts, in English, Hindi and Gujarati
@@ -80,7 +89,9 @@
     const no = [], t = String(text).slice(0, 400).replace(/\b(?:no|without|don'?t (?:want|need|add)|remove)\s+(?:an?\s+|any\s+|the\s+)?([^,.;]+?)(?=$|[,.;]|\b(?:and|but|with)\b)/gi, (_, x) => { no.push(x); return " "; });
     const parts = Object.keys(WORDS).filter(k => WORDS[k].test(t) && !no.some(x => WORDS[k].test(x))), q = t.match(/["“']([^"”']{1,16})["”']/) || t.match(/\b(?:named|called|name is)\s+([\w-]{1,16})/i);
     if (!parts.some(k => PARTS[k]) && /\b(screen|display)\b|स्क्रीन|સ્ક્રીન/i.test(t)) parts.unshift("lcd");
-    return { parts, name: q ? q[1].trim() : "", lid: !no.some(x => /\blid\b|\bcover\b|ढक्कन|ઢાંકણ/i.test(x)) };
+    const style = /\bv\s?2\b|for stores?\b|store style/i.test(t) ? "stores" : /\bv\s?1\b|for homes?\b|home style|like (a |the |your )?frost\s?guard/i.test(t) ? "homes" : "";
+    if (style && !parts.length) parts.push(...[...STYLES[style].put.map(p => p[0]), ...Object.keys(SIDE)].filter(k => !no.some(x => WORDS[k].test(x))));
+    return { style, parts, name: q ? q[1].trim() : "", lid: !no.some(x => /\blid\b|\bcover\b|ढक्कन|ઢાંકણ/i.test(x)) };
   }
-  window.fgCase = { build, read, PARTS: [...Object.keys(PARTS), ...Object.keys(SIDE)] };
+  window.fgCase = { build, read, styleParts: s => STYLES[s] ? [...STYLES[s].put.map(p => p[0]), ...Object.keys(SIDE)] : null, PARTS: [...Object.keys(PARTS), ...Object.keys(SIDE)] };
 })();

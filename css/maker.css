@@ -29,3 +29,4 @@
 .saved3{display:flex;gap:6px;margin-bottom:6px}.maker .saved3 button{background:#0b0b0b;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:600 14px var(--text);cursor:pointer;min-height:44px}.saved3 button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:4px 8px;text-align:left}.saved3 button:last-child{width:44px;font-size:19px}.saved3 img{width:38px;height:38px;border-radius:8px}.saved3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .maker .set3[hidden]{display:none}.set3 button{flex:1}.ticks3{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0;min-width:0}.ticks3 legend{font-size:15px;font-weight:600;padding:0 6px}#caseTicks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}#caseHeard:empty{display:none}
 @media(min-width:1001px) and (max-width:1240px){.hist3{top:62px}}
+#caseTicks .dim{opacity:.4;cursor:default}

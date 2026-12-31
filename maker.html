@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css?v=16">
-<link rel="stylesheet" href="css/maker.css?v=4">
+<link rel="stylesheet" href="css/maker.css?v=5">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body class="maker">
@@ -116,6 +116,7 @@
     <label>Tell us what you need (optional)<textarea id="caseWords" rows="2" maxlength="400" placeholder="A case with a keypad, a small screen and a buzzer"></textarea></label>
     <button type="button" class="pill" id="caseRead">Pick the parts for me</button>
     <p class="note" id="caseHeard" role="status"></p>
+    <label>Style<select id="caseStyle"><option value="">Plain box, arranged for me</option><option value="homes">Like FrostGuard for Homes</option><option value="stores">Like FrostGuard for Stores</option></select></label>
     <fieldset class="ticks3"><legend>Parts in your case</legend><div id="caseTicks"></div></fieldset>
     <label>Name on the front (optional)<input id="caseName" maxlength="16" autocomplete="off"></label>
     <label class="check"><input type="checkbox" id="caseLid" checked>Lid with screws</label>
@@ -153,9 +154,9 @@
     <p class="err" id="sendSay" role="alert"></p>
   </form>
 </dialog>
-<script src="js/words.js?v=18"></script>
+<script src="js/words.js?v=19"></script>
 <script src="js/lang.js?v=1"></script>
-<script src="js/case.js?v=1"></script>
-<script type="module" src="js/maker.js?v=10"></script>
+<script src="js/case.js?v=2"></script>
+<script type="module" src="js/maker.js?v=11"></script>
 </body>
 </html>

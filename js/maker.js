@@ -482,19 +482,22 @@ function openPiece(i) {
   floor.userData.on = false; floor.position.set(0, 0, 0); floor.quaternion.identity(); redraw(); store(); panel(); look(new THREE.Vector3(...VIEWS.home).normalize()); setBar();
 }
 const ticks = $("caseTicks"); ticks.replaceChildren(...Object.entries(CASE).map(([id, n]) => { const l = document.createElement("label"), c = document.createElement("input"); l.className = "check"; c.type = "checkbox"; c.value = id; l.append(c, T(n)); return l; }));
+// a FrostGuard style has fixed places, so only its own parts can be ticked
+function dress(style, fill) { const l = fgCase.styleParts(style); $("caseStyle").value = l ? style : ""; ticks.querySelectorAll("input").forEach(c => { c.disabled = !!l && !l.includes(c.value); c.parentElement.classList.toggle("dim", c.disabled); if (c.disabled) c.checked = false; else if (l && fill) c.checked = true; }); }
+$("caseStyle").onchange = () => { $("caseHeard").textContent = ""; dress($("caseStyle").value, true); };
 const ticked = () => [...ticks.querySelectorAll(":checked")].map(c => c.value);
 $("caseWords").placeholder = T($("caseWords").placeholder);
 $("openCase").onclick = () => { $("caseSay").textContent = $("caseHeard").textContent = ""; $("caseBox").showModal(); };
 $("caseRead").onclick = () => {
   const r = fgCase.read($("caseWords").value); $("caseSay").textContent = "";
   if (!r.parts.length) { $("caseHeard").textContent = T("We couldn't find a part we know in that. Tick the parts you want below."); return; }
-  ticks.querySelectorAll("input").forEach(c => { c.checked = r.parts.includes(c.value); }); $("caseLid").checked = r.lid; if (r.name) $("caseName").value = r.name;
-  $("caseHeard").textContent = `${T("We chose")}: ${r.parts.map(p => T(CASE[p])).join(", ")}. ${T("Change anything below, then build it.")}`;
+  dress(r.style, false); ticks.querySelectorAll("input").forEach(c => { c.checked = !c.disabled && r.parts.includes(c.value); }); $("caseLid").checked = r.lid; if (r.name) $("caseName").value = r.name;
+  $("caseHeard").textContent = `${T("We chose")}: ${ticked().map(p => T(CASE[p])).join(", ")}. ${T("Change anything below, then build it.")}`;
 };
 $("caseForm").onsubmit = e => {
   e.preventDefault(); if (!M) return; const chosen = ticked(), name = $("caseName").value.trim(), no = t => { $("caseSay").textContent = T(t); };
   if (!chosen.length) return no("Tick at least one part."); if (name && [...name].some(c => c !== " " && !fonts[0].data.glyphs[c])) return no("3D text works with English letters and numbers.");
-  const l = fgCase.build({ parts: chosen, name, lid: $("caseLid").checked }, (x, high) => wide(x, high, 0)); if (!l) return no("Those parts don't fit in one case we can print. Try fewer parts.");
+  const l = fgCase.build({ parts: chosen, name, style: $("caseStyle").value, lid: $("caseLid").checked }, (x, high) => wide(x, high, 0)); if (!l) return no("Those parts don't fit in one case we can print. Try fewer parts.");
   if (parts.length && !set && !confirm(T("This replaces the design on the plate. Save it first if you want to keep it."))) return;
   set = { at: 0, l }; openPiece(0); if ($("caseOrder").checked) all("[data-part]").forEach(f => { if (chosen.some(c => CASE[c] === f.dataset.part)) f.value = Math.max(1, f.value); }); $("caseBox").close(); stage.scrollIntoView({ block: "center" });
 };
@@ -762,6 +765,6 @@ try {
   wasm.setup(); W = wasm; M = wasm.Manifold; CS = wasm.CrossSection; fonts = f;
   await open3D(); $("wait").hidden = true;
   all("#shapes button,#starts button,#holes button,#addFile,#openCase").forEach(b => b.disabled = false);
-  if (location.hash === "#case") $("openCase").click();
-  addEventListener("hashchange", () => { if (location.hash === "#case") $("openCase").click(); if (location.hash.startsWith("#d=")) open3D(); });
+  const byLink = () => { const m = location.hash.match(/^#case(?:-(homes|stores))?$/); if (m) { $("openCase").click(); if (m[1]) dress(m[1], true); } }; byLink();
+  addEventListener("hashchange", () => { byLink(); if (location.hash.startsWith("#d=")) open3D(); });
 } catch (e) { console.error(e); $("wait").textContent = T("The 3D tools couldn't load. Check your internet and refresh the page."); }

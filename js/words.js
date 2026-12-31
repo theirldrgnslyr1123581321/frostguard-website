@@ -779,7 +779,11 @@ window.fgWords = {
   "We'll reply with a picture and the price before we print anything.": "कुछ भी प्रिंट करने से पहले हम तस्वीर और कीमत भेजेंगे।",
   "Your idea": "आपका आइडिया",
   "Tell us a little more, so we know what to design.": "थोड़ा और बताएँ, ताकि हमें पता चले क्या डिज़ाइन करना है।",
-  "Can't find it? Describe it and we'll design it": "नहीं मिला? बताएँ, हम डिज़ाइन करेंगे"
+  "Can't find it? Describe it and we'll design it": "नहीं मिला? बताएँ, हम डिज़ाइन करेंगे",
+  "Style": "स्टाइल",
+  "Plain box, arranged for me": "सादा डिब्बा, हम जमाएँगे",
+  "Like FrostGuard for Homes": "FrostGuard for Homes जैसा",
+  "Like FrostGuard for Stores": "FrostGuard for Stores जैसा"
  },
  "gu": {
   "FrostGuard | Fridge and freezer door alarm": "FrostGuard | ફ્રિજ અને ફ્રીઝરના દરવાજાનું એલાર્મ",
@@ -1560,6 +1564,10 @@ window.fgWords = {
   "We'll reply with a picture and the price before we print anything.": "કંઈપણ પ્રિન્ટ કરતાં પહેલાં અમે ચિત્ર અને કિંમત મોકલીશું.",
   "Your idea": "તમારો આઇડિયા",
   "Tell us a little more, so we know what to design.": "થોડું વધુ જણાવો, જેથી અમને ખબર પડે શું ડિઝાઇન કરવું.",
-  "Can't find it? Describe it and we'll design it": "મળ્યું નહીં? જણાવો, અમે ડિઝાઇન કરીશું"
+  "Can't find it? Describe it and we'll design it": "મળ્યું નહીં? જણાવો, અમે ડિઝાઇન કરીશું",
+  "Style": "સ્ટાઇલ",
+  "Plain box, arranged for me": "સાદું બૉક્સ, અમે ગોઠવીશું",
+  "Like FrostGuard for Homes": "FrostGuard for Homes જેવું",
+  "Like FrostGuard for Stores": "FrostGuard for Stores જેવું"
  }
 };
