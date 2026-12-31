@@ -204,7 +204,7 @@ function show3d(canvas) {
   // Where the screens and keys sit on each model: left, bottom, right, top, height, part group
   const TOUCH = canvas.dataset.model === "2";
   const PLACES = TOUCH
-    ? { lcd: [-.64, .3609, .0382, .5914, .1596, 1], small: [.1709, -.113, .6371, .5863, .1271, 2], keys: [-.5864, -.4522, -.0153, .1193, .1711, 5], matrix: [.1668, -.5523, .462, -.2571, .2719, 6] }
+    ? { lcd: [-.64, .3609, .0382, .5914, .1596, 1], small: [.1709, -.1574, .6371, .5419, .1271, 2], keys: [-.5864, -.4522, -.0153, .1193, .1711, 5], matrix: [.1668, -.5523, .462, -.2571, .2719, 6] }
     : { lcd: [-.3562, .3388, .3558, .5809, .1672, 1], small: [.16, -.37, .4998, -.1398, .1353, 2], keys: [-.5303, -.3949, .0699, .205, .1791, 5], matrix: [-.0047, -.8346, .305, -.5252, .2852, 6] };
 
   // Part groups:   0 case, 1 LCD, 2 OLED or touch screen, 3 clamps, 4 clamp screws, 5 keypad, 6 matrix, 7 lid, 8 lid screws
@@ -448,7 +448,7 @@ function show3d(canvas) {
   new ResizeObserver(wake).observe(canvas);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; if (visible) wake(); }).observe(canvas);
 
-  (files[TOUCH] = files[TOUCH] || fetch(TOUCH ? "img/unit2.bin?v=4" : "img/unit.bin?v=6").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })).then(b => {
+  (files[TOUCH] = files[TOUCH] || fetch(TOUCH ? "img/unit2.bin?v=5" : "img/unit.bin?v=6").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })).then(b => {
     const [n, m] = new Uint32Array(b, 0, 2); let o = 8;
     const put = (target, view) => { gl.bindBuffer(target, gl.createBuffer()); gl.bufferData(target, view, gl.STATIC_DRAW); };
     const attr = (name, size, type) => { const l = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, type, true, 0, 0); };
