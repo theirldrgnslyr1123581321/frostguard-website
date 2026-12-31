@@ -66,10 +66,14 @@
   const appBox = $("openApp");
   if (appBox) {
     const form = appBox.querySelector("form"), id = form.elements.id;
-    document.querySelectorAll("button[data-app]").forEach(b => b.onclick = () => {
-      const [name, page] = APPS[b.dataset.app];
+    const openApp = k => {
+      const [name, page] = APPS[k]; if (appBox.open) appBox.close();
       $("appTitle").textContent = name; form.action = "https://theirldrgnslyr1123581321.github.io/fridge-os/" + page; appBox.showModal();
-    });
+    };
+    document.querySelectorAll("button[data-app]").forEach(b => b.onclick = () => openApp(b.dataset.app));
+    // the QR codes lead to #app-home and #app-store
+    const scanned = () => { const m = location.hash.match(/^#app-(home|store)$/); if (m) { $("apps").scrollIntoView({ behavior: "instant" }); openApp(m[1]); } };
+    scanned(); addEventListener("hashchange", scanned);
     id.oninput = () => id.setCustomValidity(id.value.trim().length < 3 ? T("Enter the Device ID from your FrostGuard") : "");
     form.onsubmit = () => { id.value = id.value.trim(); setTimeout(() => appBox.close()); };
     appBox.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => appBox.close()));

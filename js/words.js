@@ -783,7 +783,11 @@ window.fgWords = {
   "Style": "स्टाइल",
   "Plain box, arranged for me": "सादा डिब्बा, हम जमाएँगे",
   "Like FrostGuard for Homes": "FrostGuard for Homes जैसा",
-  "Like FrostGuard for Stores": "FrostGuard for Stores जैसा"
+  "Like FrostGuard for Stores": "FrostGuard for Stores जैसा",
+  "Scan with your phone": "फ़ोन से स्कैन करें",
+  "Scan a code with your phone's camera, or tap a button. Both apps open in your browser on iPhone, Android or a computer. You need the Device ID from your FrostGuard.": "फ़ोन के कैमरे से कोड स्कैन करें या बटन दबाएँ। दोनों ऐप iPhone, Android या कंप्यूटर के ब्राउज़र में खुलते हैं। आपको अपने FrostGuard की Device ID चाहिए।",
+  "QR code for the FrostGuard Home app": "FrostGuard Home ऐप का QR कोड",
+  "QR code for the FrostGuard Store app": "FrostGuard Store ऐप का QR कोड"
  },
  "gu": {
   "FrostGuard | Fridge and freezer door alarm": "FrostGuard | ફ્રિજ અને ફ્રીઝરના દરવાજાનું એલાર્મ",
@@ -1568,6 +1572,10 @@ window.fgWords = {
   "Style": "સ્ટાઇલ",
   "Plain box, arranged for me": "સાદું બૉક્સ, અમે ગોઠવીશું",
   "Like FrostGuard for Homes": "FrostGuard for Homes જેવું",
-  "Like FrostGuard for Stores": "FrostGuard for Stores જેવું"
+  "Like FrostGuard for Stores": "FrostGuard for Stores જેવું",
+  "Scan with your phone": "ફોનથી સ્કૅન કરો",
+  "Scan a code with your phone's camera, or tap a button. Both apps open in your browser on iPhone, Android or a computer. You need the Device ID from your FrostGuard.": "ફોનના કૅમેરાથી કોડ સ્કૅન કરો અથવા બટન દબાવો. બંને ઍપ iPhone, Android કે કમ્પ્યુટરના બ્રાઉઝરમાં ખૂલે છે. તમારે તમારા FrostGuard ની Device ID જોઈશે.",
+  "QR code for the FrostGuard Home app": "FrostGuard Home ઍપનો QR કોડ",
+  "QR code for the FrostGuard Store app": "FrostGuard Store ઍપનો QR કોડ"
  }
 };

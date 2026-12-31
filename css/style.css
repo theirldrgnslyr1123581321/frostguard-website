@@ -104,6 +104,8 @@ h3{font:400 30px/1.2 var(--big);text-transform:uppercase;letter-spacing:.01em}
 
 .apps{grid-template-columns:1fr 1fr;margin-top:40px;scroll-margin-top:100px}
 .apps .card{display:flex;gap:20px;align-items:flex-start}.apps img{border-radius:16px;flex:none}.apps p{margin:6px 0 18px}
+.qr{margin:0 0 0 auto;flex:none;width:148px;text-align:center}.apps .qr img{display:block;border-radius:10px}.qr figcaption{margin-top:8px;font-size:.85rem;color:var(--mute)}
+@media(max-width:1180px){.apps .card{flex-wrap:wrap}.apps .card>div{flex:1 1 200px}.apps .qr{margin:0 auto}}
 
 /* try the app: the phone uses the real app's colours */
 .picks{margin-bottom:16px}.linked{grid-template-columns:minmax(0,1.35fr) minmax(0,380px);justify-content:center}.linked .stage{height:100%}
