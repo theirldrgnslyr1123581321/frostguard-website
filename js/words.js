@@ -769,7 +769,17 @@ window.fgWords = {
   "See the front": "सामने से देखें",
   "Building your own gadget?": "अपना गैजेट बना रहे हैं?",
   "Tell us which screens and parts you're using. We'll make a case with the right openings, screw threads and a lid.": "बताएँ आप कौन सी स्क्रीन और पार्ट लगा रहे हैं। हम सही खुली जगहों, स्क्रू की चूड़ियों और ढक्कन वाला केस बनाएँगे।",
-  "A case for your own screens and parts, with screw threads and a lid": "आपकी अपनी स्क्रीन और पार्ट के लिए केस, स्क्रू की चूड़ियों और ढक्कन के साथ"
+  "A case for your own screens and parts, with screw threads and a lid": "आपकी अपनी स्क्रीन और पार्ट के लिए केस, स्क्रू की चूड़ियों और ढक्कन के साथ",
+  "Can't find it?": "नहीं मिला?",
+  "Describe it and we'll design it for you.": "बताएँ, हम आपके लिए डिज़ाइन करेंगे।",
+  "What do you need?": "आपको क्या चाहिए?",
+  "A holder for two keys that sticks to my fridge, about as big as my palm": "दो चाबियों का होल्डर जो फ्रिज पर चिपके, लगभग मेरी हथेली जितना",
+  "Tell us what it's for and how big it should be. You can add a photo or sketch to your message.": "बताएँ यह किस काम के लिए है और कितना बड़ा होना चाहिए। मैसेज में फ़ोटो या स्केच भी जोड़ सकते हैं।",
+  "Ask us to design it": "हमसे डिज़ाइन करवाएँ",
+  "We'll reply with a picture and the price before we print anything.": "कुछ भी प्रिंट करने से पहले हम तस्वीर और कीमत भेजेंगे।",
+  "Your idea": "आपका आइडिया",
+  "Tell us a little more, so we know what to design.": "थोड़ा और बताएँ, ताकि हमें पता चले क्या डिज़ाइन करना है।",
+  "Can't find it? Describe it and we'll design it": "नहीं मिला? बताएँ, हम डिज़ाइन करेंगे"
  },
  "gu": {
   "FrostGuard | Fridge and freezer door alarm": "FrostGuard | ફ્રિજ અને ફ્રીઝરના દરવાજાનું એલાર્મ",
@@ -1540,6 +1550,16 @@ window.fgWords = {
   "See the front": "આગળથી જુઓ",
   "Building your own gadget?": "તમારું પોતાનું ગેજેટ બનાવો છો?",
   "Tell us which screens and parts you're using. We'll make a case with the right openings, screw threads and a lid.": "જણાવો તમે કઈ સ્ક્રીન અને પાર્ટ વાપરો છો. અમે યોગ્ય ખુલ્લી જગ્યાઓ, સ્ક્રૂના આંટા અને ઢાંકણવાળો કેસ બનાવીશું.",
-  "A case for your own screens and parts, with screw threads and a lid": "તમારી પોતાની સ્ક્રીન અને પાર્ટ માટે કેસ, સ્ક્રૂના આંટા અને ઢાંકણ સાથે"
+  "A case for your own screens and parts, with screw threads and a lid": "તમારી પોતાની સ્ક્રીન અને પાર્ટ માટે કેસ, સ્ક્રૂના આંટા અને ઢાંકણ સાથે",
+  "Can't find it?": "મળ્યું નહીં?",
+  "Describe it and we'll design it for you.": "જણાવો, અમે તમારા માટે ડિઝાઇન કરીશું.",
+  "What do you need?": "તમારે શું જોઈએ છે?",
+  "A holder for two keys that sticks to my fridge, about as big as my palm": "બે ચાવીનું હોલ્ડર જે ફ્રિજ પર ચોંટે, લગભગ મારી હથેળી જેટલું",
+  "Tell us what it's for and how big it should be. You can add a photo or sketch to your message.": "જણાવો તે શેના માટે છે અને કેટલું મોટું જોઈએ. મેસેજ સાથે ફોટો કે સ્કેચ પણ જોડી શકો છો.",
+  "Ask us to design it": "અમારી પાસે ડિઝાઇન કરાવો",
+  "We'll reply with a picture and the price before we print anything.": "કંઈપણ પ્રિન્ટ કરતાં પહેલાં અમે ચિત્ર અને કિંમત મોકલીશું.",
+  "Your idea": "તમારો આઇડિયા",
+  "Tell us a little more, so we know what to design.": "થોડું વધુ જણાવો, જેથી અમને ખબર પડે શું ડિઝાઇન કરવું.",
+  "Can't find it? Describe it and we'll design it": "મળ્યું નહીં? જણાવો, અમે ડિઝાઇન કરીશું"
  }
 };

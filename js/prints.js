@@ -1,8 +1,9 @@
 (() => {
   const { ITEMS, can, link, TINTS, MAKER_COLOURS } = fgReady, PHONE = "917710807348", $ = id => document.getElementById(id), make = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
-  // what the visitor has picked: { id, text, pick, colour, n } or { file, colour, n }
-  let list = []; try { list = (JSON.parse(localStorage.getItem("fgsite.prints")) || []).filter(x => x && Object.hasOwn(ITEMS, x.id)).slice(0, 10); } catch {}
-  const whole = (v, a, b) => Math.min(b, Math.max(a, Math.floor(+v) || a)), valid = x => { const i = ITEMS[x.id]; return (!i.ask || (typeof x.text === "string" && x.text && x.text.length <= i.ask.max && can(x.text))) && (!i.pick || i.pick.of[x.pick]) && TINTS[x.colour]; };
+  // what the visitor has picked: { id, text, pick, colour, n } or { file, colour, n } or { idea, colour, n }
+  const isIdea = x => typeof x.idea === "string" && x.idea.length > 0 && x.idea.length <= 500;
+  let list = []; try { list = (JSON.parse(localStorage.getItem("fgsite.prints")) || []).filter(x => x && (Object.hasOwn(ITEMS, x.id) || isIdea(x))).slice(0, 10); } catch {}
+  const whole = (v, a, b) => Math.min(b, Math.max(a, Math.floor(+v) || a)), valid = x => { if (isIdea(x)) return TINTS[x.colour]; const i = ITEMS[x.id]; return (!i.ask || (typeof x.text === "string" && x.text && x.text.length <= i.ask.max && can(x.text))) && (!i.pick || i.pick.of[x.pick]) && TINTS[x.colour]; };
   list = list.filter(valid).map(x => ({ ...x, n: whole(x.n, 1, 50) }));
   const store = () => { try { localStorage.setItem("fgsite.prints", JSON.stringify(list.filter(x => !x.file))); } catch {} };
   const details = (x, t) => [x.text ? `"${x.text}"` : "", x.pick !== undefined ? t(ITEMS[x.id].pick.of[x.pick]) : "", t(MAKER_COLOURS[x.colour])].filter(Boolean).join(", ");
@@ -31,14 +32,14 @@
     row.append(addIt, see); f.append(say, row); return f;
   }
   function add(x, say) {
-    const same = !x.file && list.find(y => !y.file && y.id === x.id && y.text === x.text && y.pick === x.pick && y.colour === x.colour);
+    const same = !x.file && list.find(y => !y.file && y.idea === x.idea && y.id === x.id && y.text === x.text && y.pick === x.pick && y.colour === x.colour);
     if (same) same.n = Math.min(50, same.n + 1); else if (list.length >= 10) { say.textContent = T("Your list can hold 10 different prints. Send this one first."); return false; } else list.push(x);
     show(); return true;
   }
   function show() {
     store(); const n = list.reduce((a, x) => a + x.n, 0); $("bar").hidden = !n; $("barSay").textContent = n === 1 ? T("1 print in your list") : T(`${n} prints in your list`);
     $("lines").replaceChildren(...list.map(x => {
-      const l = make("li"), t = make("span"), q = make("input"), d = make("button", "", "×"), name = x.file ? x.file.name : T(ITEMS[x.id].name); t.append(make("b", "", name), make("small", "", x.file ? T(MAKER_COLOURS[x.colour]) : details(x, T)));
+      const l = make("li"), t = make("span"), q = make("input"), d = make("button", "", "×"), name = x.file ? x.file.name : x.idea ? T("Your idea") : T(ITEMS[x.id].name); t.append(make("b", "", name), make("small", "", x.file ? T(MAKER_COLOURS[x.colour]) : x.idea ? `${x.idea} (${T(MAKER_COLOURS[x.colour])})` : details(x, T)));
       q.type = "number"; q.min = 1; q.max = 50; q.value = x.n; q.setAttribute("aria-label", `${T("How many")}, ${name}`); q.onchange = () => { x.n = whole(q.value, 1, 50); show(); }; d.type = "button"; d.setAttribute("aria-label", `${T("Remove")} ${name}`); d.onclick = () => { list = list.filter(y => y !== x); show(); if (!list.length) $("askBox").close(); }; l.append(t, q, d); return l;
     }));
     const files = list.filter(x => x.file).map(x => x.file); $("attach").hidden = !files.length; $("attachName").textContent = files.map(f => f.name).join(", ");
@@ -53,6 +54,13 @@
     if (!f) say.textContent = T("Choose your file first."); else if (!/\.(stl|3mf|obj|glb|step|stp)$/i.test(f.name)) say.textContent = T("Use an STL, 3MF, OBJ, GLB or STEP file."); else if (!f.size) say.textContent = T("This file is empty."); else if (add({ file: f, colour: tint, n: 1 }, say)) { $("fileForm").reset(); ask(); }
   };
 
+  // ---------- the visitor's idea: we design it and reply ----------
+  $("ideaText").placeholder = T($("ideaText").placeholder); let shade = 0; $("ideaTint").append(dots(T("Your idea"), i => { shade = i; })); $("ideaText").oninput = () => { $("ideaSay").textContent = ""; };
+  $("ideaForm").onsubmit = e => {
+    e.preventDefault(); const say = $("ideaSay"), idea = $("ideaText").value.trim().slice(0, 500); say.textContent = "";
+    if (idea.length < 10) { say.textContent = T("Tell us a little more, so we know what to design."); $("ideaText").focus(); } else if (add({ idea, colour: shade, n: 1 }, say)) { $("ideaText").value = ""; ask(); }
+  };
+
   // ---------- asking for the price ----------
   const box = $("askBox"), form = $("askForm"), field = form.elements; let ticket = "";
   function ask() { $("askSay").textContent = ""; ticket = "FG-" + [...crypto.getRandomValues(new Uint8Array(5))].map(x => "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[x % 32]).join(""); box.showModal(); }
@@ -60,7 +68,7 @@
   // the message is in English so the team can read every order
   async function message() {
     const en = x => x, l = ["Hi FrostGuard, please send me a price for these prints.", `Request ${ticket}`, ""];
-    for (const x of list) l.push(...(x.file ? [`${x.n} x my own file: ${x.file.name}, ${MAKER_COLOURS[x.colour]}`, "I'm attaching the file.", ""] : [`${x.n} x ${ITEMS[x.id].name}, ${details(x, en)}`, await link(x.id, x, x.colour), ""]));
+    for (const x of list) l.push(...(x.file ? [`${x.n} x my own file: ${x.file.name}, ${MAKER_COLOURS[x.colour]}`, "I'm attaching the file.", ""] : x.idea ? [`${x.n} x please design this for me, ${MAKER_COLOURS[x.colour]}:`, x.idea, ""] : [`${x.n} x ${ITEMS[x.id].name}, ${details(x, en)}`, await link(x.id, x, x.colour), ""]));
     l.push(`Name: ${field.name.value.trim()}`); if (field.notes.value.trim()) l.push(`Notes: ${field.notes.value.trim()}`); return l.join("\n");
   }
   form.onsubmit = async e => {

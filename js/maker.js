@@ -483,6 +483,7 @@ function openPiece(i) {
 }
 const ticks = $("caseTicks"); ticks.replaceChildren(...Object.entries(CASE).map(([id, n]) => { const l = document.createElement("label"), c = document.createElement("input"); l.className = "check"; c.type = "checkbox"; c.value = id; l.append(c, T(n)); return l; }));
 const ticked = () => [...ticks.querySelectorAll(":checked")].map(c => c.value);
+$("caseWords").placeholder = T($("caseWords").placeholder);
 $("openCase").onclick = () => { $("caseSay").textContent = $("caseHeard").textContent = ""; $("caseBox").showModal(); };
 $("caseRead").onclick = () => {
   const r = fgCase.read($("caseWords").value); $("caseSay").textContent = "";
