@@ -448,7 +448,7 @@ function show3d(canvas) {
   new ResizeObserver(wake).observe(canvas);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; if (visible) wake(); }).observe(canvas);
 
-  (files[TOUCH] = files[TOUCH] || fetch(TOUCH ? "img/unit2.bin?v=3" : "img/unit.bin?v=5").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })).then(b => {
+  (files[TOUCH] = files[TOUCH] || fetch(TOUCH ? "img/unit2.bin?v=4" : "img/unit.bin?v=6").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })).then(b => {
     const [n, m] = new Uint32Array(b, 0, 2); let o = 8;
     const put = (target, view) => { gl.bindBuffer(target, gl.createBuffer()); gl.bufferData(target, view, gl.STATIC_DRAW); };
     const attr = (name, size, type) => { const l = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, type, true, 0, 0); };
