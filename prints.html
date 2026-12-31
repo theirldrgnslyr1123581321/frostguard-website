@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css?v=17">
-<link rel="stylesheet" href="css/prints.css?v=2">
+<link rel="stylesheet" href="css/prints.css?v=3">
 </head>
 <body>
 <a class="skip" href="#own">Skip to the prints</a>
@@ -20,6 +20,7 @@
   <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a>
   <select id="lang" aria-label="Language"><option>English</option></select>
   <a class="pill back" href="index.html">Back to site</a>
+  <button class="pill full cartbtn" id="cartBtn" data-nolang>Cart (0)</button>
 </nav>
 
 <main class="guide prints"><div class="wrap">
@@ -62,27 +63,56 @@
   <p class="limits"><b>Want to design something yourself?</b> Try our <a href="maker.html">3D maker</a>. It works in your browser and it's free.</p>
 </div></main>
 
-<div class="askbar" id="bar" hidden><span id="barSay" role="status"></span><button class="pill full" id="barGo">Ask for a price</button></div>
+<div class="askbar" id="bar" hidden><span id="barSay" role="status"></span><button class="pill full" id="barGo">Go to checkout</button></div>
 
-<dialog id="askBox" class="dlg" aria-labelledby="askTitle">
+<dialog id="askBox" class="dlg checkout" aria-label="Checkout">
   <button class="shut" data-close aria-label="Close">&times;</button>
-  <form id="askForm">
-    <h3 id="askTitle">Ask for a price</h3>
-    <ul id="lines"></ul>
+  <ol class="stepbar" id="steps"><li><button type="button" data-step="cart">Cart</button></li><li><button type="button" data-step="address">Address</button></li><li><button type="button" data-step="review">Review</button></li></ol>
+  <div id="step-cart">
+    <h3 id="cartHead" tabindex="-1">Your cart</h3>
+    <p id="empty">Your cart is empty. Add a print to start.</p>
+    <ul class="lines" id="lines"></ul>
+    <p class="total"><span id="cartSum" role="status"></span></p>
+    <div class="btnrow"><button class="pill full" type="button" id="toAddress" data-step="address">Continue to address</button><button class="pill" type="button" data-close>Keep shopping</button></div>
+  </div>
+  <div id="step-address" hidden>
+    <h3 tabindex="-1">Delivery address</h3>
+    <form id="addrForm">
+      <label>Full name<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>Phone or WhatsApp number<input name="phone" type="tel" required pattern="[+]?[0-9 \-]{10,16}" title="Enter a valid phone number, using digits only" autocomplete="tel"></label>
+      <label>House, street and area<textarea name="address" required rows="3" maxlength="300" autocomplete="street-address"></textarea></label>
+      <div class="two"><label>City<input name="city" required maxlength="80" autocomplete="address-level2"></label><label>PIN code<input name="pin" required pattern="[1-9][0-9]{5}" title="Enter a 6-digit PIN code" maxlength="6" inputmode="numeric" autocomplete="postal-code"></label></div>
+      <label>Anything else we should know? (optional)<textarea name="notes" rows="2" maxlength="400"></textarea></label>
+      <p class="note">This site doesn't save your address. It only goes in the message you send us.</p>
+      <div class="btnrow"><button class="pill full">Continue to review</button><button class="pill" type="button" data-step="cart">Back</button></div>
+    </form>
+  </div>
+  <div id="step-review" hidden>
+    <h3 tabindex="-1">Review your order</h3>
+    <div class="deliver"><div data-nolang><b id="toName"></b><span id="toPlace"></span><span id="toPhone"></span></div><button class="link" type="button" data-step="address">Change</button></div>
+    <ul class="lines" id="sumLines"></ul>
+    <button class="link" type="button" data-step="cart">Change items</button>
     <p class="soon" id="attach" hidden><b>Attach this file to your message:</b> <span id="attachName" data-nolang></span></p>
-    <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
-    <label>Anything else we should know? (optional)<textarea name="notes" rows="2" maxlength="400"></textarea></label>
+    <dl class="sums"><div><dt>Items</dt><dd id="sumCount"></dd></div><div><dt>Price and delivery</dt><dd>We'll confirm by message</dd></div><div><dt>To pay now</dt><dd>₹0</dd></div></dl>
+    <fieldset class="ways"><legend>Send your order with</legend><label class="check"><input type="radio" name="way" value="wa" checked>WhatsApp</label><label class="check"><input type="radio" name="way" value="sms">Text message</label><label class="check" id="shareWay" hidden><input type="radio" name="way" value="share">Share the file</label></fieldset>
+    <button class="pill full big" type="button" id="place">Place your order</button>
+    <p class="err" id="askSay" role="alert"></p>
     <p class="note">Your message opens ready to send to 77108 07348. We'll check it and reply with the final price. Nothing is printed until you agree.</p>
     <p class="note">We don't print weapons, weapon parts or copies of designs you don't have the right to use.</p>
-    <div class="btnrow"><button class="pill full" data-way="wa">WhatsApp</button><button class="pill" data-way="sms">Text message</button><button class="pill" data-way="share" id="askShare" hidden>Share the file</button></div>
-    <p class="err" id="askSay" role="alert"></p>
-  </form>
+  </div>
+  <div id="step-done" hidden>
+    <h3 tabindex="-1">One last step</h3>
+    <p>Press send in the message we opened. Your order only reaches us once you send it.</p>
+    <p class="total"><span>Your order number</span> <b id="orderNo" data-nolang></b></p>
+    <p class="note">We'll reply with the final price. Nothing is printed until you agree.</p>
+    <div class="btnrow"><button class="pill full" type="button" id="sent">I've sent it</button><button class="pill" type="button" data-step="review">It didn't open</button></div>
+  </div>
 </dialog>
 
 <footer><div class="wrap"><a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="34" height="34">FROSTGUARD</a><div class="foot"><a href="index.html#contact">Contact us</a></div><span>© 2026 FrostGuard</span></div></footer>
-<script src="js/words.js?v=21"></script>
+<script src="js/words.js?v=22"></script>
 <script src="js/lang.js?v=1"></script>
-<script src="js/ready.js?v=1"></script>
-<script src="js/prints.js?v=2"></script>
+<script src="js/ready.js?v=2"></script>
+<script src="js/prints.js?v=3"></script>
 </body>
 </html>
