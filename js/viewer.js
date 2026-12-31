@@ -204,7 +204,7 @@ function show3d(canvas) {
   // Where the screens and keys sit on each model: left, bottom, right, top, height, part group
   const TOUCH = canvas.dataset.model === "2";
   const PLACES = TOUCH
-    ? { lcd: [-.7041, .3942, -.0096, .6302, .1635, 1], small: [.1261, -.0917, .6039, .625, .1302, 2], keys: [-.6494, -.439, -.0643, .1464, .1754, 5], matrix: [.1217, -.5411, .4234, -.2393, .2785, 6] }
+    ? { lcd: [-.64, .3609, .0382, .5914, .1596, 1], small: [.1709, -.113, .6371, .5863, .1271, 2], keys: [-.5864, -.4522, -.0153, .1193, .1711, 5], matrix: [.1668, -.5523, .462, -.2571, .2719, 6] }
     : { lcd: [-.3562, .3388, .3558, .5809, .1672, 1], small: [.16, -.37, .4998, -.1398, .1353, 2], keys: [-.5303, -.3949, .0699, .205, .1791, 5], matrix: [-.0047, -.8346, .305, -.5252, .2852, 6] };
 
   // Part groups:   0 case, 1 LCD, 2 OLED or touch screen, 3 clamps, 4 clamp screws, 5 keypad, 6 matrix, 7 lid, 8 lid screws
@@ -214,11 +214,11 @@ function show3d(canvas) {
     { add: [0], yaw: FRONT, title: "Print the case", text: "The case, lid, clamps and screws are all 3D printed." },
     { add: [1, 2], yaw: BACK, title: "Fit the screens", text: "Both screens go in from the back and line up with their windows." },
     { add: [3], yaw: BACK, title: "Add the clamps", text: "Printed bars sit behind the screens to hold them flat." },
-    { add: [4], yaw: BACK, title: "Turn in the screws", text: "The clamp screws have wide heads, so you can turn them by hand." },
+    { add: [4], yaw: BACK, title: "Turn in the screws", text: "The clamp screws have tall grips, so you can turn them by hand." },
     { add: [5], yaw: FRONT, title: "Stick on the keypad", text: "It has a sticky back. Its cable goes in through the slot below." },
     { add: [6], yaw: FRONT, title: "Mount the LED matrix", text: "Thick double-sided tape holds it on the front, next to its wire hole." },
     { add: [], yaw: BACK, title: "Connect the wires", text: "The ESP32, buzzer and door sensors connect at this point. They aren't drawn in this model." },
-    { add: [7, 8], yaw: BACK, title: "Close the lid", text: "Four printed screws hold it on. A coin turns them." }
+    { add: [7, 8], yaw: BACK, title: "Close the lid", text: "Four printed screws hold it on. You can turn them with your fingers." }
   ];
 
   const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -448,7 +448,7 @@ function show3d(canvas) {
   new ResizeObserver(wake).observe(canvas);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; if (visible) wake(); }).observe(canvas);
 
-  (files[TOUCH] = files[TOUCH] || fetch(TOUCH ? "img/unit2.bin?v=1" : "img/unit.bin?v=3").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })).then(b => {
+  (files[TOUCH] = files[TOUCH] || fetch(TOUCH ? "img/unit2.bin?v=2" : "img/unit.bin?v=4").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })).then(b => {
     const [n, m] = new Uint32Array(b, 0, 2); let o = 8;
     const put = (target, view) => { gl.bindBuffer(target, gl.createBuffer()); gl.bufferData(target, view, gl.STATIC_DRAW); };
     const attr = (name, size, type) => { const l = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, type, true, 0, 0); };
